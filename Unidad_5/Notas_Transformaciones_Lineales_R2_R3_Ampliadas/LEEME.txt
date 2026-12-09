@@ -1,0 +1,19 @@
+UNIDAD 5 - TRANSFORMACIONES LINEALES
+VERSIÓN 3. ÉNFASIS EN ESPACIOS EUCLIDIANOS (R2 Y R3)
+
+Contenido:
+- Unidad5_Transformaciones_Lineales_Espacios_Euclideos.tex: notas completas, editable.
+- Unidad5_Transformaciones_Lineales_Espacios_Euclideos.pdf: versión profesor con soluciones impares.
+- Unidad5_Alumnos.tex: archivo lanzador para versión sin soluciones.
+- Unidad5_Alumnos.pdf: versión para estudiantes, sin respuestas de ejercicios impares.
+
+NUEVO: 12 EJEMPLOS COMPLETAMENTE DESARROLLADOS
+Espacios vectoriales en R2: rectas y subespacios; base y coordenadas; descomposición ortogonal.
+Espacios vectoriales en R3: recta generada; plano y normal; base de R3 y coordenadas.
+Transformaciones en R2: reflexión; proyección ortogonal; cizallamiento con cambio de base.
+Transformaciones en R3: proyección al plano xy; núcleo e imagen; rotación espacial y representación en otra base.
+
+NUEVO: 12 ejercicios complementarios (CE1 a CE12) en R2 y R3.
+Se conservan los 36 ejercicios originales y los ejemplos, demostraciones y capítulos previos.
+
+Compilación: pdflatex dos veces sobre el archivo principal; para la versión de alumnos, pdflatex dos veces sobre Unidad5_Alumnos.tex.

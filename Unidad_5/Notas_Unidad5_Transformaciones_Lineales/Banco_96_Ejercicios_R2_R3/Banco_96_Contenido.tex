@@ -1,0 +1,167 @@
+\section*{Presentación del banco de ejercicios}
+\addcontentsline{toc}{section}{Presentación del banco}
+Este material amplía la Unidad 5 del curso de Álgebra Lineal y se concentra en espacios euclidianos.
+Consta de \textbf{96 ejercicios originales}, distribuidos en \textbf{12 bloques de ocho}.
+Los primeros seis bloques trabajan en $\mathbb R^2$ y los siguientes seis estudian $\mathbb R^3$,
+incluyendo transformaciones con matrices rectangulares.
+
+\textbf{Método de trabajo.} Para cada ejercicio, escriba las operaciones y el razonamiento;
+indique las dimensiones del dominio y del codominio cuando corresponda;
+no confunda la matriz canónica con la matriz referida a bases distintas.
+Cuando se pida una base de la imagen, utilice las columnas de la \emph{matriz original}
+que corresponden a las columnas pivote de la forma reducida.
+
+\textbf{Niveles.} Los ejercicios 1--2 de cada bloque son básicos; 3--5, intermedios;
+6--8, de mayor complejidad. Se sugiere resolver primero los impares durante la clase y
+utilizar los pares para práctica individual, o viceversa. El solucionario del profesor desarrolla los impares.
+
+\section*{Bloque A. Operaciones, norma y geometría en $\mathbb R^2$}
+\addcontentsline{toc}{section}{Bloque A. Operaciones, norma y geometría en $\mathbb R^2$}
+\begin{enumerate}[label=\textbf{E\arabic*.},leftmargin=2.6em,itemsep=.86em,start=1]
+\item \textit{(Básico).} Para \(u=\begin{pmatrix}2\\-1\end{pmatrix}\) y \(v=\begin{pmatrix}-3\\4\end{pmatrix}\), determine \(u+v\), \(u-v\), \(2u-3v\), \(u\cdot v\) y las normas.
+\item \textit{(Básico).} Para \(u=\begin{pmatrix}4\\2\end{pmatrix}\) y \(v=\begin{pmatrix}1\\-3\end{pmatrix}\), determine \(u+v\), \(u-v\), \(2u-3v\), \(u\cdot v\) y las normas.
+\item \textit{(Intermedio).} Calcule el coseno del ángulo entre \(u=\begin{pmatrix}1\\2\end{pmatrix}\) y \(v=\begin{pmatrix}2\\-1\end{pmatrix}\). ¿Son ortogonales? Justifique.
+\item \textit{(Intermedio).} Calcule el coseno del ángulo entre \(u=\begin{pmatrix}3\\1\end{pmatrix}\) y \(v=\begin{pmatrix}1\\2\end{pmatrix}\). ¿Son ortogonales? Justifique.
+\item \textit{(Intermedio).} Encuentre las componentes paralela y perpendicular de \(u=\begin{pmatrix}4\\2\end{pmatrix}\) respecto de la dirección \(w=\begin{pmatrix}1\\1\end{pmatrix}\). Compruebe la ortogonalidad.
+\item \textit{(Avanzado).} Encuentre las componentes paralela y perpendicular de \(u=\begin{pmatrix}3\\-1\end{pmatrix}\) respecto de la dirección \(w=\begin{pmatrix}2\\1\end{pmatrix}\). Compruebe la ortogonalidad.
+\item \textit{(Avanzado).} Determine el área del paralelogramo generado por \(u=\begin{pmatrix}2\\1\end{pmatrix}\) y \(v=\begin{pmatrix}-1\\3\end{pmatrix}\); decida si forman una base de \(\mathbb R^2\).
+\item \textit{(Avanzado).} Determine el área del paralelogramo generado por \(u=\begin{pmatrix}3\\-2\end{pmatrix}\) y \(v=\begin{pmatrix}1\\4\end{pmatrix}\); decida si forman una base de \(\mathbb R^2\).
+\end{enumerate}
+\section*{Bloque B. Subespacios, rectas y conjuntos generados en $\mathbb R^2$}
+\addcontentsline{toc}{section}{Bloque B. Subespacios, rectas y conjuntos generados en $\mathbb R^2$}
+\begin{enumerate}[label=\textbf{E\arabic*.},leftmargin=2.6em,itemsep=.86em,start=9]
+\item \textit{(Básico).} Analice \(U=\{(x,y)\in\mathbb R^2:y=-2x\}\). Pruebe el criterio de subespacio y encuentre base, dimensión y ecuación paramétrica.
+\item \textit{(Básico).} Analice \(U=\{(x,y)\in\mathbb R^2:y=3x\}\). Pruebe el criterio de subespacio y encuentre base, dimensión y ecuación paramétrica.
+\item \textit{(Intermedio).} ¿Es subespacio \(H=\{(x,y)\in\mathbb R^2:y=2x+(1)\}\)? Si no lo es, explique qué condición falla y describa geométricamente el conjunto.
+\item \textit{(Intermedio).} ¿Es subespacio \(H=\{(x,y)\in\mathbb R^2:y=-1x+(2)\}\)? Si no lo es, explique qué condición falla y describa geométricamente el conjunto.
+\item \textit{(Intermedio).} Encuentre \(\operatorname{span}\{\begin{pmatrix}1\\2\end{pmatrix},\begin{pmatrix}-2\\-4\end{pmatrix}\}\), una base y su dimensión. Interprete el resultado en el plano.
+\item \textit{(Avanzado).} Encuentre \(\operatorname{span}\{\begin{pmatrix}2\\-1\end{pmatrix},\begin{pmatrix}1\\3\end{pmatrix}\}\), una base y su dimensión. Interprete el resultado en el plano.
+\item \textit{(Avanzado).} Sean \(U=\{(x,y):y=2x\}\) y \(W=\{(x,y):y=-3x\}\). Determine \(U\cap W\), \(U+W\) y sus dimensiones.
+\item \textit{(Avanzado).} Sean \(U=\{(x,y):y=-1x\}\) y \(W=\{(x,y):y=4x\}\). Determine \(U\cap W\), \(U+W\) y sus dimensiones.
+\end{enumerate}
+\section*{Bloque C. Bases, coordenadas y cambio de base en $\mathbb R^2$}
+\addcontentsline{toc}{section}{Bloque C. Bases, coordenadas y cambio de base en $\mathbb R^2$}
+\begin{enumerate}[label=\textbf{E\arabic*.},leftmargin=2.6em,itemsep=.86em,start=17]
+\item \textit{(Básico).} Sea \(\mathcal B=(\begin{pmatrix}1\\1\end{pmatrix},\begin{pmatrix}1\\-1\end{pmatrix})\) una base de \(\mathbb R^2\). Encuentre \([v]_{\mathcal B}\) para \(v=\begin{pmatrix}5\\1\end{pmatrix}\). Compruebe reconstruyendo el vector.
+\item \textit{(Básico).} Sea \(\mathcal B=(\begin{pmatrix}2\\1\end{pmatrix},\begin{pmatrix}1\\1\end{pmatrix})\) una base de \(\mathbb R^2\). Encuentre \([v]_{\mathcal B}\) para \(v=\begin{pmatrix}7\\4\end{pmatrix}\). Compruebe reconstruyendo el vector.
+\item \textit{(Intermedio).} Sea \(\mathcal B=(\begin{pmatrix}1\\0\end{pmatrix},\begin{pmatrix}2\\1\end{pmatrix})\) una base de \(\mathbb R^2\). Encuentre \([v]_{\mathcal B}\) para \(v=\begin{pmatrix}5\\3\end{pmatrix}\). Compruebe reconstruyendo el vector.
+\item \textit{(Intermedio).} Sea \(\mathcal B=(\begin{pmatrix}2\\1\end{pmatrix},\begin{pmatrix}-1\\2\end{pmatrix})\) una base de \(\mathbb R^2\). Encuentre \([v]_{\mathcal B}\) para \(v=\begin{pmatrix}1\\8\end{pmatrix}\). Compruebe reconstruyendo el vector.
+\item \textit{(Intermedio).} Para \(\mathcal B=(\begin{pmatrix}1\\1\end{pmatrix},\begin{pmatrix}1\\-1\end{pmatrix})\) y \(\mathcal C=(\begin{pmatrix}1\\1\end{pmatrix},\begin{pmatrix}0\\1\end{pmatrix})\), halle \(P_{\mathcal C\leftarrow\mathcal B}\) y transforme \([v]_{\mathcal B}=\begin{pmatrix}3\\1\end{pmatrix}\) a \([v]_{\mathcal C}\).
+\item \textit{(Avanzado).} Para \(\mathcal B=(\begin{pmatrix}2\\1\end{pmatrix},\begin{pmatrix}1\\1\end{pmatrix})\) y \(\mathcal C=(\begin{pmatrix}1\\0\end{pmatrix},\begin{pmatrix}1\\2\end{pmatrix})\), halle \(P_{\mathcal C\leftarrow\mathcal B}\) y transforme \([v]_{\mathcal B}=\begin{pmatrix}2\\-1\end{pmatrix}\) a \([v]_{\mathcal C}\).
+\item \textit{(Avanzado).} Para \(\mathcal B=(\begin{pmatrix}1\\0\end{pmatrix},\begin{pmatrix}2\\1\end{pmatrix})\) y \(\mathcal C=(\begin{pmatrix}0\\1\end{pmatrix},\begin{pmatrix}1\\1\end{pmatrix})\), halle \(P_{\mathcal C\leftarrow\mathcal B}\) y transforme \([v]_{\mathcal B}=\begin{pmatrix}-2\\4\end{pmatrix}\) a \([v]_{\mathcal C}\).
+\item \textit{(Avanzado).} Para \(\mathcal B=(\begin{pmatrix}2\\1\end{pmatrix},\begin{pmatrix}-1\\2\end{pmatrix})\) y \(\mathcal C=(\begin{pmatrix}1\\1\end{pmatrix},\begin{pmatrix}1\\-1\end{pmatrix})\), halle \(P_{\mathcal C\leftarrow\mathcal B}\) y transforme \([v]_{\mathcal B}=\begin{pmatrix}1\\2\end{pmatrix}\) a \([v]_{\mathcal C}\).
+\end{enumerate}
+\section*{Bloque D. Matrices asociadas y linealidad en $\mathbb R^2$}
+\addcontentsline{toc}{section}{Bloque D. Matrices asociadas y linealidad en $\mathbb R^2$}
+\begin{enumerate}[label=\textbf{E\arabic*.},leftmargin=2.6em,itemsep=.86em,start=25]
+\item \textit{(Básico).} Demuestre que \(T(x,y)=\begin{pmatrix}2 x - y\\x + 3 y\end{pmatrix}\) es lineal y calcule su matriz canónica a partir de \(T(e_1),T(e_2)\).
+\item \textit{(Básico).} Demuestre que \(T(x,y)=\begin{pmatrix}- y\\x\end{pmatrix}\) es lineal y calcule su matriz canónica a partir de \(T(e_1),T(e_2)\).
+\item \textit{(Intermedio).} Defina \(F(x,y)=(x+1,\,y+2)\). Determine si es lineal justificando mediante \(F(0,0)\).
+\item \textit{(Intermedio).} Defina \(F(x,y)=(x+0,\,y+1)\). Determine si es lineal justificando mediante \(F(0,0)\).
+\item \textit{(Intermedio).} Una transformación lineal \(T:\mathbb R^2\to\mathbb R^2\) satisface \(T(\begin{pmatrix}1\\1\end{pmatrix})=\begin{pmatrix}2\\1\end{pmatrix}\) y \(T(\begin{pmatrix}1\\-1\end{pmatrix})=\begin{pmatrix}0\\3\end{pmatrix}\). Determine su matriz canónica y su expresión \(T(x,y)\).
+\item \textit{(Avanzado).} Una transformación lineal \(T:\mathbb R^2\to\mathbb R^2\) satisface \(T(\begin{pmatrix}2\\1\end{pmatrix})=\begin{pmatrix}1\\2\end{pmatrix}\) y \(T(\begin{pmatrix}1\\1\end{pmatrix})=\begin{pmatrix}-1\\0\end{pmatrix}\). Determine su matriz canónica y su expresión \(T(x,y)\).
+\item \textit{(Avanzado).} Escriba la matriz de rotación antihoraria de \(90^\circ\), aplíquela a \(v=\begin{pmatrix}2\\-3\end{pmatrix}\) y compruebe que preserva la norma.
+\item \textit{(Avanzado).} Escriba la matriz de rotación antihoraria de \(180^\circ\), aplíquela a \(v=\begin{pmatrix}2\\-3\end{pmatrix}\) y compruebe que preserva la norma.
+\end{enumerate}
+\section*{Bloque E. Núcleo, imagen, rango y nulidad en $\mathbb R^2$}
+\addcontentsline{toc}{section}{Bloque E. Núcleo, imagen, rango y nulidad en $\mathbb R^2$}
+\begin{enumerate}[label=\textbf{E\arabic*.},leftmargin=2.6em,itemsep=.86em,start=33]
+\item \textit{(Básico).} Sea \(T:\mathbb R^2\to\mathbb R^2\) dada por \(T(\mathbf x)=A\mathbf x\) con \(A=\left[\begin{matrix}1 & 2\\2 & 4\end{matrix}\right]\). Determine el núcleo, la imagen, el rango y la nulidad; dé bases y compruebe rango--nulidad.
+\item \textit{(Básico).} Sea \(T:\mathbb R^2\to\mathbb R^2\) dada por \(T(\mathbf x)=A\mathbf x\) con \(A=\left[\begin{matrix}2 & 1\\1 & 1\end{matrix}\right]\). Determine el núcleo, la imagen, el rango y la nulidad; dé bases y compruebe rango--nulidad.
+\item \textit{(Intermedio).} Sea \(T:\mathbb R^2\to\mathbb R^2\) dada por \(T(\mathbf x)=A\mathbf x\) con \(A=\left[\begin{matrix}1 & -1\\-1 & 1\end{matrix}\right]\). Determine el núcleo, la imagen, el rango y la nulidad; dé bases y compruebe rango--nulidad.
+\item \textit{(Intermedio).} Sea \(T:\mathbb R^2\to\mathbb R^2\) dada por \(T(\mathbf x)=A\mathbf x\) con \(A=\left[\begin{matrix}0 & 1\\0 & 0\end{matrix}\right]\). Determine el núcleo, la imagen, el rango y la nulidad; dé bases y compruebe rango--nulidad.
+\item \textit{(Intermedio).} Sea \(T:\mathbb R^2\to\mathbb R^2\) dada por \(T(\mathbf x)=A\mathbf x\) con \(A=\left[\begin{matrix}3 & 0\\0 & 0\end{matrix}\right]\). Determine el núcleo, la imagen, el rango y la nulidad; dé bases y compruebe rango--nulidad.
+\item \textit{(Avanzado).} Sea \(T:\mathbb R^2\to\mathbb R^2\) dada por \(T(\mathbf x)=A\mathbf x\) con \(A=\left[\begin{matrix}1 & 1\\1 & 1\end{matrix}\right]\). Determine el núcleo, la imagen, el rango y la nulidad; dé bases y compruebe rango--nulidad.
+\item \textit{(Avanzado).} Sea \(T:\mathbb R^2\to\mathbb R^2\) dada por \(T(\mathbf x)=A\mathbf x\) con \(A=\left[\begin{matrix}1 & 0\\0 & 1\end{matrix}\right]\). Determine el núcleo, la imagen, el rango y la nulidad; dé bases y compruebe rango--nulidad.
+\item \textit{(Avanzado).} Sea \(T:\mathbb R^2\to\mathbb R^2\) dada por \(T(\mathbf x)=A\mathbf x\) con \(A=\left[\begin{matrix}0 & 0\\0 & 0\end{matrix}\right]\). Determine el núcleo, la imagen, el rango y la nulidad; dé bases y compruebe rango--nulidad.
+\end{enumerate}
+\section*{Bloque F. Composición, inversas y semejanza en $\mathbb R^2$}
+\addcontentsline{toc}{section}{Bloque F. Composición, inversas y semejanza en $\mathbb R^2$}
+\begin{enumerate}[label=\textbf{E\arabic*.},leftmargin=2.6em,itemsep=.86em,start=41]
+\item \textit{(Básico).} Sean \(T(v)=Av\), \(S(v)=Cv\), donde \(A=\left[\begin{matrix}1 & 1\\0 & 1\end{matrix}\right]\) y \(C=\left[\begin{matrix}0 & -1\\1 & 0\end{matrix}\right]\). Obtenga las matrices de \(S\circ T\) y \(T\circ S\). ¿Conmutan?
+\item \textit{(Básico).} Sean \(T(v)=Av\), \(S(v)=Cv\), donde \(A=\left[\begin{matrix}2 & 0\\0 & 1\end{matrix}\right]\) y \(C=\left[\begin{matrix}1 & 0\\1 & 1\end{matrix}\right]\). Obtenga las matrices de \(S\circ T\) y \(T\circ S\). ¿Conmutan?
+\item \textit{(Intermedio).} Para \(T(v)=Av\), con \(A=\left[\begin{matrix}2 & 1\\1 & 1\end{matrix}\right]\), decida si es un isomorfismo. Cuando exista, calcule la matriz de la inversa.
+\item \textit{(Intermedio).} Para \(T(v)=Av\), con \(A=\left[\begin{matrix}1 & 2\\2 & 4\end{matrix}\right]\), decida si es un isomorfismo. Cuando exista, calcule la matriz de la inversa.
+\item \textit{(Intermedio).} Sea \(T(v)=Av\) con \(A=\left[\begin{matrix}2 & 1\\0 & 3\end{matrix}\right]\) y base \(\mathcal B=(\begin{pmatrix}1\\1\end{pmatrix},\begin{pmatrix}1\\-1\end{pmatrix})\). Calcule \([T]_{\mathcal B\leftarrow\mathcal B}\) y compruebe el determinante.
+\item \textit{(Avanzado).} Sea \(T(v)=Av\) con \(A=\left[\begin{matrix}0 & -1\\1 & 0\end{matrix}\right]\) y base \(\mathcal B=(\begin{pmatrix}2\\1\end{pmatrix},\begin{pmatrix}1\\1\end{pmatrix})\). Calcule \([T]_{\mathcal B\leftarrow\mathcal B}\) y compruebe el determinante.
+\item \textit{(Avanzado).} Para la transformación con matriz \(A=\left[\begin{matrix}1 & 1\\0 & 1\end{matrix}\right]\), determine \(A^2\), \(A^3\) y decida si la transformación es una proyección (\(A^2=A\)).
+\item \textit{(Avanzado).} Para la transformación con matriz \(A=\left[\begin{matrix}1 & 0\\0 & 0\end{matrix}\right]\), determine \(A^2\), \(A^3\) y decida si la transformación es una proyección (\(A^2=A\)).
+\end{enumerate}
+\section*{Bloque G. Operaciones vectoriales y geometría en $\mathbb R^3$}
+\addcontentsline{toc}{section}{Bloque G. Operaciones vectoriales y geometría en $\mathbb R^3$}
+\begin{enumerate}[label=\textbf{E\arabic*.},leftmargin=2.6em,itemsep=.86em,start=49]
+\item \textit{(Básico).} Calcule \(u+v\), \(u\cdot v\), \(u\times v\), donde \(u=\begin{pmatrix}1\\2\\-1\end{pmatrix},\;v=\begin{pmatrix}2\\-1\\3\end{pmatrix}\). Verifique que el producto cruz es perpendicular a ambos.
+\item \textit{(Básico).} Calcule \(u+v\), \(u\cdot v\), \(u\times v\), donde \(u=\begin{pmatrix}2\\0\\1\end{pmatrix},\;v=\begin{pmatrix}-1\\3\\2\end{pmatrix}\). Verifique que el producto cruz es perpendicular a ambos.
+\item \textit{(Intermedio).} Encuentre el área del paralelogramo y el área del triángulo generados por \(u=\begin{pmatrix}1\\0\\2\end{pmatrix}\) y \(v=\begin{pmatrix}0\\3\\1\end{pmatrix}\).
+\item \textit{(Intermedio).} Encuentre el área del paralelogramo y el área del triángulo generados por \(u=\begin{pmatrix}1\\2\\0\end{pmatrix}\) y \(v=\begin{pmatrix}-2\\0\\2\end{pmatrix}\).
+\item \textit{(Intermedio).} Calcule la proyección ortogonal de \(v=\begin{pmatrix}2\\3\\4\end{pmatrix}\) sobre la recta generada por \(w=\begin{pmatrix}1\\1\\0\end{pmatrix}\). Obtenga el componente ortogonal.
+\item \textit{(Avanzado).} Calcule la proyección ortogonal de \(v=\begin{pmatrix}5\\0\\1\end{pmatrix}\) sobre la recta generada por \(w=\begin{pmatrix}1\\-1\\1\end{pmatrix}\). Obtenga el componente ortogonal.
+\item \textit{(Avanzado).} Determine el volumen del paralelepípedo generado por \(u=\begin{pmatrix}1\\0\\2\end{pmatrix},\;v=\begin{pmatrix}0\\1\\1\end{pmatrix},\;w=\begin{pmatrix}1\\2\\0\end{pmatrix}\) y decida si los tres forman una base de \(\mathbb R^3\).
+\item \textit{(Avanzado).} Determine el volumen del paralelepípedo generado por \(u=\begin{pmatrix}2\\1\\0\end{pmatrix},\;v=\begin{pmatrix}1\\1\\1\end{pmatrix},\;w=\begin{pmatrix}0\\2\\1\end{pmatrix}\) y decida si los tres forman una base de \(\mathbb R^3\).
+\end{enumerate}
+\section*{Bloque H. Rectas, planos y subespacios en $\mathbb R^3$}
+\addcontentsline{toc}{section}{Bloque H. Rectas, planos y subespacios en $\mathbb R^3$}
+\begin{enumerate}[label=\textbf{E\arabic*.},leftmargin=2.6em,itemsep=.86em,start=57]
+\item \textit{(Básico).} Pruebe que \(U=\{(x,y,z)\in\mathbb R^3:1x+(2)y+(-1)z=0\}\) es subespacio. Encuentre una base, dimensión y vector normal.
+\item \textit{(Básico).} Pruebe que \(U=\{(x,y,z)\in\mathbb R^3:2x+(-1)y+(1)z=0\}\) es subespacio. Encuentre una base, dimensión y vector normal.
+\item \textit{(Intermedio).} Analice \(H=\{(x,y,z):x-2y+3z=1\}\). ¿Es un subespacio? Explique geométricamente.
+\item \textit{(Intermedio).} Analice \(H=\{(x,y,z):x-2y+3z=-3\}\). ¿Es un subespacio? Explique geométricamente.
+\item \textit{(Intermedio).} Determine la intersección de planos definida por \(A\mathbf x=0\), con \(A=\left[\begin{matrix}1 & 1 & 0\\0 & 1 & 1\end{matrix}\right]\). Exprese el conjunto como espacio generado y determine su dimensión.
+\item \textit{(Avanzado).} Determine la intersección de planos definida por \(A\mathbf x=0\), con \(A=\left[\begin{matrix}1 & -1 & 2\\2 & -2 & 4\end{matrix}\right]\). Exprese el conjunto como espacio generado y determine su dimensión.
+\item \textit{(Avanzado).} Sea \(U=\operatorname{span}\{\begin{pmatrix}1\\0\\1\end{pmatrix},\begin{pmatrix}0\\1\\1\end{pmatrix}\}\). Determine la dimensión de \(U\) y una ecuación cartesiana del plano generado.
+\item \textit{(Avanzado).} Sea \(U=\operatorname{span}\{\begin{pmatrix}1\\1\\0\end{pmatrix},\begin{pmatrix}0\\1\\-1\end{pmatrix}\}\). Determine la dimensión de \(U\) y una ecuación cartesiana del plano generado.
+\end{enumerate}
+\section*{Bloque I. Bases, coordenadas y ortogonalidad en $\mathbb R^3$}
+\addcontentsline{toc}{section}{Bloque I. Bases, coordenadas y ortogonalidad en $\mathbb R^3$}
+\begin{enumerate}[label=\textbf{E\arabic*.},leftmargin=2.6em,itemsep=.86em,start=65]
+\item \textit{(Básico).} En la base \(\mathcal B=(\begin{pmatrix}1\\0\\0\end{pmatrix},\begin{pmatrix}0\\1\\0\end{pmatrix},\begin{pmatrix}1\\1\\1\end{pmatrix})\), calcule \([v]_\mathcal B\) para \(v=\begin{pmatrix}3\\2\\1\end{pmatrix}\) y reconstruya.
+\item \textit{(Básico).} En la base \(\mathcal B=(\begin{pmatrix}1\\0\\0\end{pmatrix},\begin{pmatrix}1\\1\\0\end{pmatrix},\begin{pmatrix}0\\1\\1\end{pmatrix})\), calcule \([v]_\mathcal B\) para \(v=\begin{pmatrix}2\\4\\1\end{pmatrix}\) y reconstruya.
+\item \textit{(Intermedio).} Compruebe si los vectores \(b_1=\begin{pmatrix}1\\0\\0\end{pmatrix}, b_2=\begin{pmatrix}1\\1\\0\end{pmatrix}, b_3=\begin{pmatrix}0\\1\\1\end{pmatrix}\) forman una base de \(\mathbb R^3\); interprete el determinante.
+\item \textit{(Intermedio).} Compruebe si los vectores \(b_1=\begin{pmatrix}1\\1\\0\end{pmatrix}, b_2=\begin{pmatrix}0\\1\\0\end{pmatrix}, b_3=\begin{pmatrix}1\\0\\1\end{pmatrix}\) forman una base de \(\mathbb R^3\); interprete el determinante.
+\item \textit{(Intermedio).} Para \(\mathcal B\) y \(\mathcal C\) con matrices de base \(P_\mathcal B=\left[\begin{matrix}1 & 0 & 1\\0 & 1 & 0\\0 & 0 & 1\end{matrix}\right]\) y \(P_\mathcal C=\left[\begin{matrix}1 & 1 & 0\\0 & 1 & 0\\0 & 0 & 1\end{matrix}\right]\), encuentre \(P_{\mathcal C\leftarrow\mathcal B}\) y \([v]_\mathcal C\) si \([v]_\mathcal B=\begin{pmatrix}2\\-1\\3\end{pmatrix}\).
+\item \textit{(Avanzado).} Para \(\mathcal B\) y \(\mathcal C\) con matrices de base \(P_\mathcal B=\left[\begin{matrix}1 & 1 & 0\\0 & 1 & 1\\0 & 0 & 1\end{matrix}\right]\) y \(P_\mathcal C=\left[\begin{matrix}1 & 0 & 0\\0 & 1 & 1\\0 & 0 & 1\end{matrix}\right]\), encuentre \(P_{\mathcal C\leftarrow\mathcal B}\) y \([v]_\mathcal C\) si \([v]_\mathcal B=\begin{pmatrix}1\\2\\-1\end{pmatrix}\).
+\item \textit{(Avanzado).} Aplique una etapa del procedimiento de Gram--Schmidt a \(u=\begin{pmatrix}1\\1\\0\end{pmatrix}, v=\begin{pmatrix}1\\-1\\0\end{pmatrix}\). Obtenga dos vectores ortogonales y verifique el producto punto.
+\item \textit{(Avanzado).} Aplique una etapa del procedimiento de Gram--Schmidt a \(u=\begin{pmatrix}1\\1\\1\end{pmatrix}, v=\begin{pmatrix}1\\0\\1\end{pmatrix}\). Obtenga dos vectores ortogonales y verifique el producto punto.
+\end{enumerate}
+\section*{Bloque J. Transformaciones geométricas y matrices en $\mathbb R^3$}
+\addcontentsline{toc}{section}{Bloque J. Transformaciones geométricas y matrices en $\mathbb R^3$}
+\begin{enumerate}[label=\textbf{E\arabic*.},leftmargin=2.6em,itemsep=.86em,start=73]
+\item \textit{(Básico).} Interprete geométricamente \(T(x,y,z)=A(x,y,z)^t\) con \(A=\left[\begin{matrix}1 & 0 & 0\\0 & 1 & 0\\0 & 0 & 0\end{matrix}\right]\). Calcule \(T(2,-1,3)\), núcleo e imagen.
+\item \textit{(Básico).} Interprete geométricamente \(T(x,y,z)=A(x,y,z)^t\) con \(A=\left[\begin{matrix}1 & 0 & 0\\0 & -1 & 0\\0 & 0 & 1\end{matrix}\right]\). Calcule \(T(2,-1,3)\), núcleo e imagen.
+\item \textit{(Intermedio).} Describa la rotación representada por \(R=\left[\begin{matrix}0 & -1 & 0\\1 & 0 & 0\\0 & 0 & 1\end{matrix}\right]\). Calcule \(R(1,2,3)^t\) y compruebe \(R^tR=I\).
+\item \textit{(Intermedio).} Describa la rotación representada por \(R=\left[\begin{matrix}1 & 0 & 0\\0 & 0 & -1\\0 & 1 & 0\end{matrix}\right]\). Calcule \(R(1,2,3)^t\) y compruebe \(R^tR=I\).
+\item \textit{(Intermedio).} Determine cómo transforma el cubo unidad la transformación \(T(v)=Av\) con \(A=\left[\begin{matrix}2 & 0 & 0\\0 & 1 & 0\\0 & 0 & 3\end{matrix}\right]\). Calcule las imágenes de los vectores de la base canónica y el factor de volumen.
+\item \textit{(Avanzado).} Determine cómo transforma el cubo unidad la transformación \(T(v)=Av\) con \(A=\left[\begin{matrix}1 & 0 & 1\\0 & 1 & 0\\0 & 0 & 1\end{matrix}\right]\). Calcule las imágenes de los vectores de la base canónica y el factor de volumen.
+\item \textit{(Avanzado).} Para \(T(v)=Av\), \(A=\left[\begin{matrix}1 & 0 & 0\\0 & 0 & 0\\0 & 0 & 1\end{matrix}\right]\), determine si \(T\) es idempotente (\(T^2=T\)) o una involución (\(T^2=I\)), y justifique mediante la matriz.
+\item \textit{(Avanzado).} Para \(T(v)=Av\), \(A=\left[\begin{matrix}1 & 0 & 0\\0 & 1 & 0\\0 & 0 & -1\end{matrix}\right]\), determine si \(T\) es idempotente (\(T^2=T\)) o una involución (\(T^2=I\)), y justifique mediante la matriz.
+\end{enumerate}
+\section*{Bloque K. Núcleo, imagen y rango de matrices rectangulares}
+\addcontentsline{toc}{section}{Bloque K. Núcleo, imagen y rango de matrices rectangulares}
+\begin{enumerate}[label=\textbf{E\arabic*.},leftmargin=2.6em,itemsep=.86em,start=81]
+\item \textit{(Básico).} Sea \(T:\mathbb R^3\to\mathbb R^2\) dada por \(T(\mathbf x)=A\mathbf x\) con \(A=\left[\begin{matrix}1 & 2 & 0\\0 & 1 & 1\end{matrix}\right]\). Determine el núcleo, la imagen, el rango y la nulidad; dé bases y compruebe rango--nulidad.
+\item \textit{(Básico).} Sea \(T:\mathbb R^3\to\mathbb R^2\) dada por \(T(\mathbf x)=A\mathbf x\) con \(A=\left[\begin{matrix}1 & 2 & 0\\2 & 4 & 0\end{matrix}\right]\). Determine el núcleo, la imagen, el rango y la nulidad; dé bases y compruebe rango--nulidad.
+\item \textit{(Intermedio).} Sea \(T:\mathbb R^3\to\mathbb R^3\) dada por \(T(\mathbf x)=A\mathbf x\) con \(A=\left[\begin{matrix}1 & 0 & 2\\0 & 1 & -1\\1 & 1 & 1\end{matrix}\right]\). Determine el núcleo, la imagen, el rango y la nulidad; dé bases y compruebe rango--nulidad.
+\item \textit{(Intermedio).} Sea \(T:\mathbb R^3\to\mathbb R^3\) dada por \(T(\mathbf x)=A\mathbf x\) con \(A=\left[\begin{matrix}1 & 0 & 0\\0 & 1 & 0\\0 & 0 & 1\end{matrix}\right]\). Determine el núcleo, la imagen, el rango y la nulidad; dé bases y compruebe rango--nulidad.
+\item \textit{(Intermedio).} Sea \(T:\mathbb R^4\to\mathbb R^3\) dada por \(T(\mathbf x)=A\mathbf x\) con \(A=\left[\begin{matrix}1 & 0 & 0 & 0\\0 & 0 & 1 & 0\\0 & 0 & 0 & 1\end{matrix}\right]\). Determine el núcleo, la imagen, el rango y la nulidad; dé bases y compruebe rango--nulidad.
+\item \textit{(Avanzado).} Sea \(T:\mathbb R^4\to\mathbb R^3\) dada por \(T(\mathbf x)=A\mathbf x\) con \(A=\left[\begin{matrix}1 & 2 & 0 & 0\\0 & 1 & 1 & 0\\0 & 0 & 0 & 0\end{matrix}\right]\). Determine el núcleo, la imagen, el rango y la nulidad; dé bases y compruebe rango--nulidad.
+\item \textit{(Avanzado).} Sea \(T:\mathbb R^3\to\mathbb R^4\) dada por \(T(\mathbf x)=A\mathbf x\) con \(A=\left[\begin{matrix}1 & 1 & 0\\0 & 1 & 1\\1 & 2 & 1\\0 & 0 & 0\end{matrix}\right]\). Determine el núcleo, la imagen, el rango y la nulidad; dé bases y compruebe rango--nulidad.
+\item \textit{(Avanzado).} Sea \(T:\mathbb R^3\to\mathbb R^3\) dada por \(T(\mathbf x)=A\mathbf x\) con \(A=\left[\begin{matrix}1 & 0 & 1\\0 & 1 & 2\\1 & 1 & 3\end{matrix}\right]\). Determine el núcleo, la imagen, el rango y la nulidad; dé bases y compruebe rango--nulidad.
+\end{enumerate}
+\section*{Bloque L. Cambios de base y matrices asociadas en $\mathbb R^3$}
+\addcontentsline{toc}{section}{Bloque L. Cambios de base y matrices asociadas en $\mathbb R^3$}
+\begin{enumerate}[label=\textbf{E\arabic*.},leftmargin=2.6em,itemsep=.86em,start=89]
+\item \textit{(Básico).} Sea \(T:\mathbb R^3\to\mathbb R^3\) con matriz canónica \(A=\left[\begin{matrix}1 & 0 & 0\\0 & 1 & 0\\0 & 0 & 0\end{matrix}\right]\). En la base \(\mathcal B\), con \(P_\mathcal B=\left[\begin{matrix}1 & 0 & 1\\0 & 1 & 1\\0 & 0 & 1\end{matrix}\right]\), obtenga la matriz asociada \([T]_{\mathcal B\leftarrow\mathcal B}\) y verifique una columna mediante \(T(b_i)\).
+\item \textit{(Básico).} Sea \(T:\mathbb R^3\to\mathbb R^3\) con matriz canónica \(A=\left[\begin{matrix}0 & -1 & 0\\1 & 0 & 0\\0 & 0 & 1\end{matrix}\right]\). En la base \(\mathcal B\), con \(P_\mathcal B=\left[\begin{matrix}1 & 1 & 0\\0 & 1 & 0\\0 & 0 & 1\end{matrix}\right]\), obtenga la matriz asociada \([T]_{\mathcal B\leftarrow\mathcal B}\) y verifique una columna mediante \(T(b_i)\).
+\item \textit{(Intermedio).} Para \(T:\mathbb R^3\to\mathbb R^2\), \(A=\left[\begin{matrix}1 & 2 & 0\\0 & 1 & -1\end{matrix}\right]\), base del dominio \(P_\mathcal B=\left[\begin{matrix}1 & 0 & 1\\0 & 1 & 1\\0 & 0 & 1\end{matrix}\right]\) y del codominio \(P_\mathcal C=\left[\begin{matrix}1 & 1\\0 & 1\end{matrix}\right]\), calcule \([T]_{\mathcal C\leftarrow\mathcal B}\).
+\item \textit{(Intermedio).} Para \(T:\mathbb R^3\to\mathbb R^2\), \(A=\left[\begin{matrix}2 & 0 & 1\\1 & 1 & 0\end{matrix}\right]\), base del dominio \(P_\mathcal B=\left[\begin{matrix}1 & 1 & 0\\0 & 1 & 0\\0 & 0 & 1\end{matrix}\right]\) y del codominio \(P_\mathcal C=\left[\begin{matrix}1 & 0\\1 & 1\end{matrix}\right]\), calcule \([T]_{\mathcal C\leftarrow\mathcal B}\).
+\item \textit{(Intermedio).} Para la proyección \(T(v)=Av\), con \(A=\left[\begin{matrix}1 & 0 & 0\\0 & 1 & 0\\0 & 0 & 0\end{matrix}\right]\), encuentre su matriz en la base \(\mathcal B\) de columnas \(P_\mathcal B=\left[\begin{matrix}1 & 0 & 1\\0 & 1 & 1\\0 & 0 & 1\end{matrix}\right]\). Compare los rangos de ambas representaciones.
+\item \textit{(Avanzado).} Para la proyección \(T(v)=Av\), con \(A=\left[\begin{matrix}1 & 0 & 0\\0 & 0 & 0\\0 & 0 & 1\end{matrix}\right]\), encuentre su matriz en la base \(\mathcal B\) de columnas \(P_\mathcal B=\left[\begin{matrix}1 & 1 & 0\\0 & 1 & 0\\0 & 0 & 1\end{matrix}\right]\). Compare los rangos de ambas representaciones.
+\item \textit{(Avanzado).} Para \(T(v)=Av\) y \(S(v)=Cv\), con \(A=\left[\begin{matrix}1 & 0 & 0\\0 & 0 & -1\\0 & 1 & 0\end{matrix}\right]\), \(C=\left[\begin{matrix}1 & 0 & 0\\0 & 1 & 0\\0 & 0 & 0\end{matrix}\right]\), calcule ambas composiciones y encuentre el kernel de \(S\circ T\).
+\item \textit{(Avanzado).} Para \(T(v)=Av\) y \(S(v)=Cv\), con \(A=\left[\begin{matrix}0 & -1 & 0\\1 & 0 & 0\\0 & 0 & 1\end{matrix}\right]\), \(C=\left[\begin{matrix}1 & 0 & 0\\0 & 0 & 1\\0 & 1 & 0\end{matrix}\right]\), calcule ambas composiciones y encuentre el kernel de \(S\circ T\).
+\end{enumerate}
+\section*{Lista de comprobación para el estudiante}
+\addcontentsline{toc}{section}{Lista de comprobación}
+Al terminar, compruebe que puede: reconocer subespacios; obtener bases en $\mathbb R^2$ y
+$\mathbb R^3$; calcular producto punto y cruz; hallar la matriz canónica de una transformación;
+reducir una matriz y determinar su núcleo e imagen; aplicar rango--nulidad; construir
+matrices de cambio de base y usar $P_\mathcal C^{-1}AP_\mathcal B$ con dimensiones compatibles.

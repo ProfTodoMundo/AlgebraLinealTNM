@@ -1,0 +1,228 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,mexico]{babel}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{enumitem,booktabs,array,xcolor,graphicx,hyperref,fancyhdr,microtype,longtable,multicol}
+\usepackage{tikz,pgfplots,float}
+\usetikzlibrary{arrows.meta,calc,patterns,angles,quotes,babel}
+\pgfplotsset{compat=1.18}
+\definecolor{region}{RGB}{65,125,170}
+\definecolor{corte}{RGB}{175,112,25}
+\pagestyle{fancy}\fancyhf{}\lhead{Cálculo integral}\rhead{Unidad 3: Aplicaciones}\cfoot{\thepage}\setlength{\headheight}{15pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\fig}[1]{\par\smallskip\begin{center}\small #1\end{center}\smallskip}
+\begin{document}
+\begin{center}{\LARGE\bfseries Volúmenes mediante integración}\\[4pt]{\large Método de rebanado y método de capas cilíndricas}\\[4pt] Desarrollo de dos ejemplos de Leithold\end{center}
+\tableofcontents
+\section{Ejemplo 6. Volumen de una cuña cilíndrica}
+\textbf{Enunciado original.} Se corta una cuña de un cilindro circular recto, cuyo radio es $r$ centímetros, mediante dos planos, uno perpendicular al eje del cilindro y el otro intersecta al primero a lo largo de un diámetro de la sección plana circular formando un ángulo de $60^\circ$. Calcule el volumen de la cuña.
+\subsection{Interpretación geométrica y sistema de coordenadas}
+Situamos el eje del cilindro sobre el eje $z$ y el centro de la sección circular en el origen. El plano perpendicular al eje del cilindro es $z=0$. El diámetro común a los dos planos coincide con el eje $x$. En el plano perpendicular a ese diámetro, la pendiente del plano inclinado es $\tan 60^\circ=\sqrt3$. Por tanto, las superficies son
+\[x^2+y^2=r^2,\qquad z=0,\qquad z=\sqrt3\,y.\]
+La cuña superior, que corresponde a la figura 26 de Leithold, es la región
+\[x^2+y^2\le r^2,\quad y\ge0,\quad 0\le z\le\sqrt3\,y.\]
+El cilindro solamente delimita lateralmente el sólido; no calculamos el volumen de todo el cilindro.
+\begin{center}
+\begin{tikzpicture}[x={(1cm,-.35cm)},y={(-.65cm,-.32cm)},z={(0cm,1cm)},scale=2.25,>=Latex]
+\draw[gray!60] plot[domain=0:360,samples=100,variable=\t] ({cos(\t)},{sin(\t)},-0.65);
+\draw[gray!60] plot[domain=0:360,samples=100,variable=\t] ({cos(\t)},{sin(\t)},1.9);
+\draw[gray!60] (-1,0,-.65)--(-1,0,1.9) (1,0,-.65)--(1,0,1.9);
+\filldraw[fill=region!12,draw=region] plot[domain=0:180,samples=80,variable=\t] ({cos(\t)},{sin(\t)},0)--cycle;
+\foreach \t in {0,5,...,175}{\pgfmathsetmacro{\u}{\t+5}\fill[region,opacity=.06] ({cos(\t)},{sin(\t)},0)--({cos(\u)},{sin(\u)},0)--({cos(\u)},{sin(\u)},{sqrt(3)*sin(\u)})--({cos(\t)},{sin(\t)},{sqrt(3)*sin(\t)})--cycle;}
+\filldraw[fill=region!25,fill opacity=.65,draw=region] plot[domain=0:180,samples=80,variable=\t] ({cos(\t)},{sin(\t)},{sqrt(3)*sin(\t)})--cycle;
+\draw[->] (-1.35,0,0)--(1.5,0,0) node[right]{$x$};\draw[->] (0,-1.3,0)--(0,1.5,0) node[left]{$y$};\draw[->] (0,0,-.8)--(0,0,2.2) node[above]{$z$};
+\filldraw[fill=corte!35,draw=corte,thick] (.4,0,0)--(.4,.9165,0)--(.4,.9165,1.58745)--cycle;
+\node[below] at (.4,0,0) {$w_i$};\node[left] at (.4,.9165,0) {$P$};\node[above left] at (.4,.9165,1.58745) {$Q$};\node[right] at (.4,.5,.45) {$A(w_i)$};
+\end{tikzpicture}
+\end{center}
+\fig{Figura 1. Reconstrucción de la cuña dentro del cilindro (radio normalizado a uno).}
+\subsection{Proyección sobre el plano $xy$ y límites de integración}
+De la ecuación de la circunferencia obtenemos
+\[x^2+y^2=r^2\Longrightarrow y^2=r^2-x^2\Longrightarrow y=\pm\sqrt{r^2-x^2}.\]
+Como la cuña superior ocupa la semicircunferencia $y\ge0$, tomamos
+\[\boxed{f(x)=\sqrt{r^2-x^2}}.\]
+Esta función mide la longitud de una semicuerda, no la cuerda completa. Para determinar los límites de integración hacemos $y=0$: $x^2=r^2$, de donde $x=-r$ o $x=r$.
+\[\boxed{-r\le x\le r}.\]
+\begin{center}
+\begin{tikzpicture}[scale=2.35,>=Latex]
+\fill[region!15] (-1,0) arc(180:0:1)--cycle;
+\draw[dashed,gray] (1,0) arc(0:-180:1);\draw[region,thick] (-1,0) arc(180:0:1);
+\draw[->] (-1.35,0)--(1.45,0) node[right]{$x$};\draw[->] (0,-1.15)--(0,1.25) node[above]{$y$};
+\draw[corte,very thick] (.4,0)--(.4,.9165) node[midway,right]{$f(w_i)$};\draw[dashed] (0,0)--(.4,.9165) node[midway,left]{$r$};
+\fill (.4,.9165) circle(.025) node[above right]{$P(w_i,f(w_i))$};\node[below] at (-1,0){$-r$};\node[below] at (1,0){$r$};\node[below left] at (0,0){$O$};\node[below] at (.4,0){$w_i$};
+\end{tikzpicture}
+\end{center}
+\fig{Figura 2. Vista superior. El segmento naranja es la base del triángulo.}
+\subsection{Sección transversal y deducción del área}
+Fijemos $x=w_i$. El corte perpendicular al eje $x$ es un triángulo rectángulo cuyos vértices son
+\[R=(w_i,0,0),\quad P=(w_i,f(w_i),0),\quad Q=(w_i,f(w_i),h(w_i)).\]
+Los triángulos obtenidos son semejantes, pues sus ángulos son $30^\circ$, $60^\circ$ y $90^\circ$.
+\begin{center}
+\begin{tikzpicture}[scale=1.45,>=Latex]
+\coordinate (R) at (0,0);\coordinate (P) at (2,0);\coordinate (Q) at (2,3.4641);
+\filldraw[fill=corte!15,draw=corte,thick] (R)--(P)--(Q)--cycle;
+\draw (1.8,0)--(1.8,.2)--(2,.2);\draw[region] (.5,0) arc(0:60:.5);\node[region] at (.65,.3){$60^\circ$};
+\node[below left] at (R){$R$};\node[below right] at (P){$P$};\node[above] at (Q){$Q$};\node[below] at (1,0){$f(w_i)$};\node[right] at (2,1.7){$h(w_i)=\sqrt3 f(w_i)$};\node at (1.5,1){$A(w_i)$};
+\end{tikzpicture}
+\end{center}
+\fig{Figura 3. Triángulo rectángulo aislado del sólido.}
+Por definición de tangente,
+\[\tan60^\circ=\frac{h(w_i)}{f(w_i)}=\sqrt3\quad\Longrightarrow\quad h(w_i)=\sqrt3 f(w_i).\]
+La base es $f(w_i)=\sqrt{r^2-w_i^2}$; la altura es $\sqrt3\sqrt{r^2-w_i^2}$. Aplicando la fórmula del área del triángulo,
+\begin{align*}A(w_i)&=\tfrac12 f(w_i)h(w_i)\\&=\tfrac12 f(w_i)\sqrt3 f(w_i)\\&=\tfrac{\sqrt3}{2}[f(w_i)]^2\\&=\tfrac{\sqrt3}{2}(r^2-w_i^2).\end{align*}
+En general, \[\boxed{A(x)=\frac{\sqrt3}{2}(r^2-x^2)}.\]
+\subsection{Elemento de volumen y suma de Riemann}
+Dividimos $[-r,r]$ mediante una partición $-r=x_0<x_1<\cdots<x_n=r$. Sea $\Delta_i x=x_i-x_{i-1}$ y sea $w_i\in[x_{i-1},x_i]$. Aproximamos cada rebanada por un prisma triangular de área de base $A(w_i)$ y espesor $\Delta_i x$.
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+\coordinate (R) at (0,0);\coordinate (P) at (2,0);\coordinate (Q) at (2,3.464);\coordinate (D) at (.75,.4);
+\filldraw[fill=corte!12,draw=corte] ($(R)+(D)$)--($(P)+(D)$)--($(Q)+(D)$)--cycle;
+\filldraw[fill=corte!28,draw=corte] (P)--($(P)+(D)$)--($(Q)+(D)$)--(Q)--cycle;
+\filldraw[fill=corte!20,draw=corte,thick] (R)--(P)--(Q)--cycle;
+\node[below] at (1,0){$f(w_i)$};\node at (1.45,.9){$A(w_i)$};\draw[<->] (2,-.23)--(2.75,.17) node[midway,below right]{$\Delta_i x$};
+\end{tikzpicture}
+\end{center}
+\fig{Figura 4. Prisma triangular que aproxima una rebanada.}
+Leithold emplea ``cilindro recto'' en sentido general: la base no necesita ser circular. Aquí es un prisma triangular. No debe confundirse la altura $h(w_i)$ del triángulo con el espesor $\Delta_i x$ del prisma.
+\[\Delta_i V\approx A(w_i)\Delta_i x=\frac{\sqrt3}{2}(r^2-w_i^2)\Delta_i x.\]
+Al sumar las aproximaciones y tomar el límite cuando la norma de la partición tiende a cero, obtenemos
+\begin{align*}V&=\lim_{\|\Delta\|\to0}\sum_{i=1}^{n}\frac{\sqrt3}{2}(r^2-w_i^2)\Delta_i x\\&=\frac{\sqrt3}{2}\int_{-r}^{r}(r^2-x^2)\dd x.\end{align*}
+\subsection{Evaluación de la integral}
+Como $r$ es constante,
+\begin{align*}V&=\frac{\sqrt3}{2}\left[r^2x-\frac{x^3}{3}\right]_{-r}^{r}\\&=\frac{\sqrt3}{2}\left[\left(r^3-\frac{r^3}{3}\right)-\left(-r^3+\frac{r^3}{3}\right)\right]\\&=\frac{\sqrt3}{2}\left(\frac{2r^3}{3}+\frac{2r^3}{3}\right)\\&=\boxed{\frac{2\sqrt3}{3}r^3\;\mathrm{cm}^3}.\end{align*}
+También podemos aprovechar la simetría: $A(-x)=A(x)$, por lo que $V=2\int_0^r A(x)\dd x$.
+\begin{center}
+\begin{tikzpicture}\begin{axis}[width=9cm,height=5cm,axis lines=middle,xmin=-1.25,xmax=1.25,ymin=0,ymax=1.05,xtick={-1,0,1},xticklabels={$-r$,$0$,$r$},ytick={.8660254},yticklabels={$\sqrt3 r^2/2$},xlabel={$x$},ylabel={$A(x)$},clip=false]
+\addplot[region!15,fill=region!15,draw=none,domain=-1:1,samples=100] {sqrt(3)/2*(1-x*x)}\closedcycle;
+\addplot[region,thick,domain=-1:1,samples=100] {sqrt(3)/2*(1-x*x)};
+\end{axis}\end{tikzpicture}
+\end{center}
+\fig{Figura 5. Área transversal: cero en los extremos y máxima en el centro. Escalas normalizadas.}
+\subsection{Generalización a un ángulo $\theta$}
+Si $0<\theta<90^\circ$, entonces $h(x)=f(x)\tan\theta$ y $A(x)=\tfrac12(r^2-x^2)\tan\theta$. En consecuencia,
+\[\boxed{V=\frac{2}{3}r^3\tan\theta}.\]
+Para $30^\circ$, $45^\circ$ y $60^\circ$ resultan, respectivamente, $2\sqrt3 r^3/9$, $2r^3/3$ y $2\sqrt3 r^3/3$. Por ejemplo, si $r=5$ cm y $\theta=60^\circ$, la altura máxima es $5\sqrt3$ cm, el área máxima es $25\sqrt3/2$ cm$^2$ y el volumen es $250\sqrt3/3\approx144.3376$ cm$^3$.
+\clearpage
+\section{Ejemplo 2. Método de capas cilíndricas}
+\textbf{Enunciado original.} Determine el volumen del sólido de revolución generado al girar alrededor del eje $y$ la región limitada por la gráfica de $y=3x-x^3$, el eje $y$ y la recta $y=2$.
+\subsection{Análisis de la región plana}
+Definimos $f(x)=3x-x^3$. Las fronteras son $y=f(x)$, $x=0$ y $y=2$. La tabla permite bosquejar la curva.
+\begin{center}\begin{tabular}{rr}\toprule $x$&$f(x)$\\\midrule 0&0\\ .25&.734375\\ .50&1.375\\ .75&1.828125\\ 1&2\\ 1.25&1.796875\\ 1.50&1.125\\ 2&$-2$\\\bottomrule\end{tabular}\end{center}
+Para obtener las intersecciones con $y=2$, igualamos y factorizamos:
+\begin{align*}3x-x^3&=2\\x^3-3x+2&=0\\(x-1)(x^2+x-2)&=0\\(x-1)^2(x+2)&=0.\end{align*}
+Por tanto, $x=1$ o $x=-2$. Los puntos de intersección son $(1,2)$ y $(-2,2)$. El enunciado aislado admite dos regiones acotadas; la figura 7 del libro identifica la región a la derecha del eje $y$. Trabajaremos exclusivamente con
+\[\boxed{R=\{(x,y):0\le x\le1,\ 3x-x^3\le y\le2\}}.\]
+\begin{center}
+\begin{tikzpicture}\begin{axis}[width=11cm,height=7cm,axis lines=middle,xmin=-.15,xmax=1.8,ymin=-.15,ymax=2.35,xlabel={$x$},ylabel={$y$},xtick={0,.5,1,1.5},ytick={0,1,2},clip=false]
+\addplot[fill=region!17,draw=none,domain=0:1,samples=100] {3*x-x^3} -- (axis cs:1,2)--(axis cs:0,2)--cycle;
+\addplot[region,very thick,domain=0:1.75,samples=120] {3*x-x^3};\addplot[corte,thick,domain=0:1.7] {2};
+\node[above right] at (axis cs:1,2){$(1,2)$};\node[region] at (axis cs:.25,1.65){$R$};\node[right,region] at (axis cs:1.33,1.55){$y=3x-x^3$};\node[above,corte] at (axis cs:1.6,2){$y=2$};
+\end{axis}\end{tikzpicture}
+\end{center}
+\fig{Figura 6. Región que gira alrededor del eje $y$.}
+\subsection{Elección del rectángulo generador}
+Para aplicar capas cilíndricas, escogemos un rectángulo vertical, paralelo al eje de revolución. Su distancia al eje $y$ es $x$, su extremo superior es $2$ y su extremo inferior es $f(x)$. Su altura es
+\[h(x)=y_{\mathrm{sup}}-y_{\mathrm{inf}}=2-(3x-x^3)=\boxed{2-3x+x^3}.\]
+El espesor es $\dd x$, de modo que $\dd A=h(x)\dd x$.
+\begin{center}
+\begin{tikzpicture}[x=6cm,y=2.4cm,>=Latex]
+\fill[region!12] (0,2)--(1,2)--plot[domain=1:0,samples=80] (\x,{3*\x-\x^3})--cycle;
+\draw[->] (-.08,0)--(1.25,0) node[right]{$x$};\draw[->] (0,-.12)--(0,2.32) node[above]{$y$};\draw[region,thick] plot[domain=0:1.12,samples=80] (\x,{3*\x-\x^3});\draw[region] (0,2)--(1.13,2);
+\filldraw[fill=corte!50,draw=corte] (.43,1.258875) rectangle (.47,2);
+\draw[dashed] (.45,0)--(.45,1.258875);\draw[<->,corte] (.51,1.258875)--(.51,2) node[midway,right]{$h(x)$};\draw[<->] (0,-.1)--(.45,-.1) node[midway,below]{radio $x$};\node[above,corte] at (.45,2){$\dd x$};\node[left] at (0,2){$2$};\node[below] at (1,0){$1$};
+\end{tikzpicture}
+\end{center}
+\fig{Figura 7. Rectángulo paralelo al eje de revolución, con altura $h(x)$ y espesor $\dd x$.}
+\subsection{Generación del sólido y de la capa cilíndrica}
+Al girar la región $360^\circ$ alrededor del eje $y$, obtenemos un sólido cuya apariencia recuerda un cono invertido. No es un cono circular recto: su generatriz es una curva cúbica, no una recta. Cada rectángulo vertical genera un cilindro hueco o cascarón cilíndrico.
+\begin{center}
+\begin{tikzpicture}[x={(2.6cm,0cm)},y={(0cm,2.4cm)},z={(0cm,.65cm)},>=Latex]
+\foreach \a in {0,15,...,345}{\draw[region!45,thin] plot[domain=0:1,samples=40,variable=\t] ({\t*cos(\a)},{3*\t-\t^3},{\t*sin(\a)});}
+\foreach \r in {.2,.4,.6,.8,1}{\draw[region!50] plot[domain=0:360,samples=70,variable=\t] ({\r*cos(\t)},{3*\r-\r^3},{\r*sin(\t)});}
+\filldraw[fill=region!12,fill opacity=.5,draw=region] plot[domain=0:360,samples=80,variable=\t] ({cos(\t)},2,{sin(\t)})--cycle;
+\foreach \a in {0,10,...,350}{\pgfmathsetmacro{\b}{\a+10}\fill[corte,opacity=.12] ({.6*cos(\a)},1.584,{.6*sin(\a)})--({.6*cos(\b)},1.584,{.6*sin(\b)})--({.6*cos(\b)},2,{.6*sin(\b)})--({.6*cos(\a)},2,{.6*sin(\a)})--cycle;}
+\foreach \r/\h in {.6/1.584,.6/2,.55/2}{\draw[corte,thick] plot[domain=0:360,samples=80,variable=\t] ({\r*cos(\t)},\h,{\r*sin(\t)});}
+\draw[corte] (.6,1.584,0)--(.6,2,0) (-.6,1.584,0)--(-.6,2,0);
+\draw[->,dashed] (0,-.12,0)--(0,2.4,0) node[above]{$y$};\draw[->,corte] (0,2,0)--(.6,2,0) node[midway,above]{$x$};\node[right,corte] at (.6,1.8,0){$h(x)$};
+\end{tikzpicture}
+\end{center}
+\fig{Figura 8. Sólido de revolución y capa cilíndrica aproximante.}
+\subsection{Deducción algebraica del volumen de una capa cilíndrica}
+Consideremos un cilindro hueco de radio interior $r_1$, radio exterior $r_2$ y altura constante $h$.
+\begin{center}
+\begin{tikzpicture}[>=Latex,scale=1.1]
+\filldraw[fill=corte!16,draw=corte] (-1.6,0) arc(180:360:1.6 and .4)--(1.6,2.5)--(-1.6,2.5)--cycle;
+\draw[corte,dashed] (-1.6,0) arc(180:0:1.6 and .4);
+\filldraw[fill=corte!35,draw=corte] (0,2.5) ellipse (1.6 and .4);
+\filldraw[fill=white,draw=corte] (0,2.5) ellipse (1.12 and .28);
+\draw[dashed,gray] (0,-.55)--(0,3.2);\draw[->,region] (0,2.5)--(1.6,2.5) node[midway,above]{$r_2$};\draw[->] (0,2.5)--(-1.12,2.5) node[midway,above]{$r_1$};
+\draw[<->] (1.9,0)--(1.9,2.5) node[midway,right]{$h$};\draw[<->,corte] (1.12,3.05)--(1.6,3.05) node[midway,above]{$\Delta_i x$};
+\end{tikzpicture}
+\end{center}
+\fig{Figura 9. Cilindro hueco de espesor $r_2-r_1$.}
+Restamos el volumen interior al exterior y factorizamos la diferencia de cuadrados:
+\begin{align*}\Delta V&=\pi r_2^2h-\pi r_1^2h\\&=\pi h(r_2^2-r_1^2)\\&=\pi h(r_2+r_1)(r_2-r_1).\end{align*}
+Definimos el radio medio $m_i=(r_1+r_2)/2$ y el espesor $\Delta_i x=r_2-r_1$. Sustituyendo,
+\[\boxed{\Delta_i V=2\pi m_i h\Delta_i x}.\]
+Esta fórmula es exacta para el cilindro hueco de altura constante. La capa del sólido original, cuya altura varía, se aproxima por dicho cilindro.
+\subsection{Interpretación alternativa: desenrollar la capa}
+\begin{center}
+\begin{tikzpicture}[>=Latex]
+\filldraw[fill=corte!20,draw=corte] (-1,0) arc(180:360:1 and .25)--(1,1.8)--(-1,1.8)--cycle;\filldraw[fill=corte!30,draw=corte] (0,1.8) ellipse(1 and .25);\filldraw[fill=white,draw=corte] (0,1.8) ellipse(.83 and .19);
+\draw[->] (1.3,.9)--(2.2,.9);\filldraw[fill=corte!15,draw=corte] (2.6,0) rectangle (6.6,1.8);\draw[fill=corte!25,draw=corte] (2.6,1.8)--(2.75,1.95)--(6.75,1.95)--(6.6,1.8)--cycle;\draw[fill=corte!35,draw=corte] (6.6,0)--(6.75,.15)--(6.75,1.95)--(6.6,1.8)--cycle;
+\draw[<->] (2.6,-.25)--(6.6,-.25) node[midway,below]{$2\pi x$};\draw[<->] (2.35,0)--(2.35,1.8) node[midway,left]{$h(x)$};\node[above] at (6.6,1.95){$\dd x$};
+\end{tikzpicture}
+\end{center}
+\fig{Figura 10. Interpretación de una capa delgada como una lámina rectangular.}
+La longitud de la circunferencia media es $2\pi x$, la altura es $h(x)$ y el espesor es $\dd x$. Por tanto,
+\[\boxed{\dd V=\underbrace{2\pi x}_{\text{circunferencia}}\underbrace{h(x)}_{\text{altura}}\underbrace{\dd x}_{\text{espesor}}}.\]
+\subsection{Construcción de la suma de Riemann}
+Tomamos una partición $0=x_0<x_1<\cdots<x_n=1$. En cada intervalo seleccionamos el punto medio $m_i=(x_{i-1}+x_i)/2$, con espesor $\Delta_i x=x_i-x_{i-1}$. La altura aproximante es $2-f(m_i)$. El volumen de la capa de altura constante es
+\[\Delta_i V=2\pi m_i[2-f(m_i)]\Delta_i x.\]
+Sumamos las capas y pasamos al límite:
+\begin{align*}V&=\lim_{\|\Delta\|\to0}\sum_{i=1}^{n}2\pi m_i[2-f(m_i)]\Delta_i x\\&=2\pi\int_0^1 x[2-f(x)]\dd x\\&=\boxed{2\pi\int_0^1 x(2-3x+x^3)\dd x}.\end{align*}
+\subsection{Evaluación detallada de la integral}
+\begin{align*}V&=2\pi\int_0^1(2x-3x^2+x^4)\dd x\\&=2\pi\left[\frac{2x^2}{2}-\frac{3x^3}{3}+\frac{x^5}{5}\right]_0^1\\&=2\pi\left[x^2-x^3+\frac{x^5}{5}\right]_0^1\\&=2\pi\left[\left(1-1+\frac15\right)-(0-0+0)\right]\\&=\boxed{\frac{2\pi}{5}\;\mathrm{u}^3}\approx1.25663706\;\mathrm{u}^3.\end{align*}
+\subsection{Aproximación numérica mediante capas}
+Para una partición uniforme, $\Delta x=1/n$ y $m_i=(i-1/2)/n$. La suma aproximante es
+\[S_n=\frac{2\pi}{n}\sum_{i=1}^n m_i(2-3m_i+m_i^3).\]
+\begin{center}
+\begin{tikzpicture}[x=7cm,y=2.3cm,>=Latex]
+\foreach \i in {0,...,7}{\pgfmathsetmacro{\a}{\i/8}\pgfmathsetmacro{\b}{(\i+1)/8}\pgfmathsetmacro{\m}{(\i+.5)/8}\pgfmathsetmacro{\h}{3*\m-\m^3}\filldraw[fill=corte!20,draw=corte] (\a,\h) rectangle (\b,2);}
+\draw[region,thick] plot[domain=0:1,samples=100] (\x,{3*\x-\x^3});\draw[->] (-.06,0)--(1.15,0) node[right]{$x$};\draw[->] (0,-.1)--(0,2.3) node[above]{$y$};\node[left] at (0,2){$2$};\node[below] at (1,0){$1$};
+\end{tikzpicture}
+\end{center}
+\fig{Figura 11. Ocho rectángulos de punto medio; al girar generan ocho capas.}
+\begin{center}\begin{tabular}{rrr}\toprule Capas $n$ & Aproximación $S_n$ & Error absoluto\\\midrule
+1 & 1.96349541 & 0.70685835\\
+4 & 1.29007784 & 0.03344078\\
+8 & 1.26486303 & 0.00822597\\
+16 & 1.25868517 & 0.00204810\\
+32 & 1.25714856 & 0.00051150\\
+100 & 1.25668942 & 0.00005236\\
+\bottomrule\end{tabular}\end{center}
+\subsection{Comprobación mediante el método de discos}
+Si escogemos rebanadas horizontales, perpendiculares al eje $y$, se generan discos. Para $0\le y\le2$, el radio del disco es $x=f^{-1}(y)$, considerando la restricción de $f$ al intervalo $[0,1]$. Esta restricción es estrictamente creciente porque $f'(x)=3-3x^2>0$ para $0\le x<1$. Por tanto existe la inversa.
+\begin{center}
+\begin{tikzpicture}[x=5cm,y=2cm,>=Latex]
+\fill[region!12] (0,2)--(1,2)--plot[domain=1:0,samples=80] (\x,{3*\x-\x^3})--cycle;
+\draw[->] (-.1,0)--(1.2,0) node[right]{$x$};\draw[->] (0,-.1)--(0,2.3) node[above]{$y$};\draw[region,thick] plot[domain=0:1,samples=80] (\x,{3*\x-\x^3});\draw[region] (0,2)--(1,2);\filldraw[fill=corte!45,draw=corte] (0,1.35) rectangle (.5,1.4);\node[above] at (.25,1.4){$x(y)$};\node[right,corte] at (.51,1.37){$\dd y$};
+\end{tikzpicture}\hspace{.8cm}
+\begin{tikzpicture}[>=Latex]
+\filldraw[fill=corte!20,draw=corte] (-1,0) arc(180:360:1 and .3)--(1,.16)--(-1,.16)--cycle;\filldraw[fill=corte!35,draw=corte] (0,.16) ellipse(1 and .3);\draw[->] (0,.16)--(1,.16) node[midway,above]{$x(y)$};\node[right] at (1,.0){$\dd y$};
+\end{tikzpicture}
+\end{center}
+\fig{Figura 12. Rectángulo horizontal y disco generado por rotación.}
+La integral del volumen es
+\[V=\pi\int_0^2[f^{-1}(y)]^2\dd y.\]
+No es necesario despejar explícitamente la función cúbica. Usamos el cambio de variable $y=3x-x^3$, $\dd y=(3-3x^2)\dd x$. Cuando $y=0$, $x=0$; cuando $y=2$, $x=1$.
+\begin{align*}V&=\pi\int_0^1 x^2(3-3x^2)\dd x\\&=3\pi\int_0^1(x^2-x^4)\dd x\\&=3\pi\left[\frac{x^3}{3}-\frac{x^5}{5}\right]_0^1\\&=3\pi\left(\frac13-\frac15\right)=\boxed{\frac{2\pi}{5}}.
+\end{align*}
+Ambos métodos conducen al mismo resultado. Las capas cilíndricas permiten plantear la integral directamente en la variable original $x$.
+\section{Comparación didáctica}
+\begin{center}\small\begin{tabular}{p{.29\linewidth}p{.31\linewidth}p{.30\linewidth}}\toprule Característica & Cuña cilíndrica & Sólido de revolución\\\midrule Método & Rebanado & Capas cilíndricas\\ Rotación & No & Sí\\ Elemento & Prisma triangular & Cilindro hueco\\ Orientación & Corte perpendicular a $x$ & Rectángulo paralelo a $y$\\ Dimensiones & $f(x)$ y $\sqrt3 f(x)$ & Radio $x$, altura $2-f(x)$\\ Elemento diferencial & $A(x)\dd x$ & $2\pi xh(x)\dd x$\\ Límites & $[-r,r]$ & $[0,1]$\\ Volumen & $2\sqrt3 r^3/3$ & $2\pi/5$\\\bottomrule\end{tabular}\end{center}
+\textbf{Idea central.} En el método de rebanado integramos el área de las secciones transversales, no directamente la función que describe la frontera. En el método de capas integramos el producto de la circunferencia media por la altura. En ambos casos, la fórmula debe surgir de la geometría y del paso al límite de una suma de volúmenes.
+\end{document}

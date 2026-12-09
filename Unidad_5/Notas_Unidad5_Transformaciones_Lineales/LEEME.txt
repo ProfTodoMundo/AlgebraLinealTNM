@@ -1,0 +1,22 @@
+NOTAS DE ALGEBRA LINEAL - UNIDAD 5: TRANSFORMACIONES LINEALES
+Tecnologico Nacional de Mexico, ACF-0903
+Carlos Ernesto Martinez, Agosto-Diciembre 2026
+
+Archivos:
+- Unidad5_Transformaciones_Lineales_Autocontenida.tex : fuente maestra completa.
+- Unidad5_Transformaciones_Lineales_Autocontenida.pdf : profesor, con soluciones impares.
+- Unidad5_Version_Alumnos.tex : archivo lanzador sin respuestas.
+- Unidad5_Version_Alumnos.pdf : estudiantes, sin soluciones.
+
+Para compilar (en una instalacion de TeX Live con tikz, amsmath, babel):
+  latexmk -pdf Unidad5_Transformaciones_Lineales_Autocontenida.tex
+  latexmk -pdf Unidad5_Version_Alumnos.tex
+
+La version de alumnos utiliza \def\sinrespuestas{1} e incluye el
+archivo maestro mediante \input; conserve ambos .tex en la misma carpeta.
+
+Contenido: introduccion breve a espacios vectoriales, bases y coordenadas;
+linealidad; matrices asociadas en distintas bases; nucleo e imagen;
+rango-nulidad con demostracion; transiciones de base y semejanza;
+composicion, inversas e isomorfismos; geometria y aplicacion a senales;
+36 ejercicios organizados en seis bloques y respuestas impares.

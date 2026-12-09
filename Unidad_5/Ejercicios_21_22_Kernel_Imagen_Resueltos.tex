@@ -1,0 +1,369 @@
+% =====================================================================
+% COMPLEMENTO DE LA UNIDAD 5: TRANSFORMACIONES LINEALES
+% Ejercicios 21 y 22: construccion de T a partir del nucleo o imagen.
+% FRAGMENTO: agregar con \input{Ejercicios_21_22_Kernel_Imagen_Resueltos}
+% NO incluir \documentclass, preambulo ni \begin{document}.
+% Utiliza macros ya definidas en las notas: \R, \Ker, \Ima, \Span.
+% Requiere amsmath, amssymb, amsthm y el entorno Ejer.
+% =====================================================================
+
+\subsection{Construcción de transformaciones lineales a partir del núcleo o la imagen}
+
+En los ejercicios anteriores partíamos de una transformación lineal y
+calculábamos su núcleo o imagen. Ahora resolveremos el problema inverso:
+\emph{construir una transformación lineal con un núcleo o una imagen
+prescritos}. En ambos casos puede haber infinitas respuestas correctas.
+
+Para toda transformación lineal $T:\R^3\to\R^3$ recordemos el teorema
+rango--nulidad:
+\[
+\dim\Ker(T)+\dim\Ima(T)=3.
+\]
+
+% ---------------------------------------------------------------------
+\begin{Ejer}[Núcleo prescrito; ejercicio 21 del texto]
+Encuentre una transformación lineal $T:\R^3\to\R^3$ tal que
+\[
+\Ker(T)=\bigl\{(x,y,z)\in\R^3:2x-y+z=0\bigr\}.
+\]
+\end{Ejer}
+
+\textbf{Solución paso a paso.}
+
+\paragraph{Paso 1. Interpretar el núcleo prescrito.}
+Por definición,
+\[
+\Ker(T)=\{\mathbf v\in\R^3:T(\mathbf v)=\mathbf0\}.
+\]
+La ecuación $2x-y+z=0$ representa un plano que pasa por el origen de
+$\R^3$. Despejando $y$ obtenemos
+\[
+y=2x+z.
+\]
+En consecuencia,
+\[
+\begin{aligned}
+(x,y,z)&=(x,2x+z,z)\\
+       &=x(1,2,0)+z(0,1,1).
+\end{aligned}
+\]
+De aquí se deduce que
+\[
+\Ker(T)=\Span\{(1,2,0),(0,1,1)\}.
+\]
+Los dos vectores son linealmente independientes: si
+$a(1,2,0)+b(0,1,1)=\mathbf0$, la primera coordenada obliga a $a=0$
+y la tercera a $b=0$. Por tanto,
+\[
+\boxed{\dim\Ker(T)=2.}
+\]
+
+\paragraph{Paso 2. Determinar la dimensión de la imagen.}
+Por el teorema rango--nulidad,
+\[
+2+\dim\Ima(T)=3,
+\qquad\text{de donde}\qquad
+\boxed{\dim\Ima(T)=1.}
+\]
+La imagen buscada debe ser una recta por el origen.
+
+\paragraph{Paso 3. Construir una transformación.}
+Queremos que $T(x,y,z)=\mathbf0$ ocurra exactamente cuando
+$2x-y+z=0$. Una elección sencilla consiste en usar esa expresión
+como primera coordenada y hacer nulas las demás:
+\[
+\boxed{T(x,y,z)=(2x-y+z,\,0,\,0).}
+\]
+No se exige que la respuesta sea única; basta construir una
+transformación que cumpla la condición solicitada.
+
+\paragraph{Paso 4. Verificar que $T$ es lineal.}
+La transformación puede representarse mediante la matriz fija
+\[
+A=\begin{pmatrix}
+2&-1&1\\
+0&0&0\\
+0&0&0
+\end{pmatrix},
+\qquad
+T\begin{pmatrix}x\\y\\z\end{pmatrix}
+=A\begin{pmatrix}x\\y\\z\end{pmatrix}.
+\]
+Para $\mathbf u,\mathbf v\in\R^3$ y $a,b\in\R$,
+\[
+T(a\mathbf u+b\mathbf v)
+=A(a\mathbf u+b\mathbf v)
+=aA\mathbf u+bA\mathbf v
+=aT(\mathbf u)+bT(\mathbf v).
+\]
+Así, $T$ es lineal.
+
+\paragraph{Paso 5. Comprobar que el núcleo coincide exactamente con el indicado.}
+Para hallar el núcleo resolvemos $A\mathbf v=\mathbf0$:
+\[
+\begin{pmatrix}
+2&-1&1\\
+0&0&0\\
+0&0&0
+\end{pmatrix}
+\begin{pmatrix}x\\y\\z\end{pmatrix}
+=\begin{pmatrix}0\\0\\0\end{pmatrix}
+\quad\Longleftrightarrow\quad
+\begin{cases}
+2x-y+z=0,\\0=0,\\0=0.
+\end{cases}
+\]
+Por consiguiente,
+\[
+\boxed{\Ker(T)=\{(x,y,z)\in\R^3:2x-y+z=0\}.}
+\]
+Esto prueba ambas inclusiones: no hay vectores adicionales en el
+núcleo y todos los del plano indicado pertenecen a él.
+
+\paragraph{Paso 6. Calcular y comprobar la imagen.}
+La matriz $A$ tiene un solo pivote; por tanto, $\operatorname{rg}(A)=1$.
+Además,
+\[
+\begin{aligned}
+\Ima(T)
+&=\{(2x-y+z,0,0):(x,y,z)\in\R^3\}\\
+&=\{(t,0,0):t\in\R\}
+ =\Span\{(1,0,0)\}.
+\end{aligned}
+\]
+La igualdad se justifica porque $t=2x-y+z$ puede ser cualquier número
+real (basta tomar $x=t/2$, $y=z=0$). Finalmente,
+\[
+\underbrace{2}_{\dim\Ker(T)}+
+\underbrace{1}_{\dim\Ima(T)}=3.
+\]
+
+\noindent\textbf{Respuesta del ejercicio 21:}
+\[
+\boxed{T(x,y,z)=(2x-y+z,0,0).}
+\]
+
+% ---------------------------------------------------------------------
+\begin{Ejer}[Imagen prescrita; ejercicio 22 del texto]
+Encuentre una transformación lineal $T:\R^3\to\R^3$ tal que
+\[
+\Ima(T)=\bigl\{(x,y,z)\in\R^3:3x+2y-5z=0\bigr\}.
+\]
+\end{Ejer}
+
+\textbf{Solución paso a paso.}
+
+\paragraph{Paso 1. Interpretar geométricamente la imagen.}
+La ecuación $3x+2y-5z=0$ representa un plano por el origen de
+$\R^3$. Despejando la tercera coordenada,
+\[
+5z=3x+2y,
+\qquad
+z=\frac35x+\frac25y.
+\]
+Por tanto, los vectores del plano son precisamente los de la forma
+\[
+\left(x,y,\frac35x+\frac25y\right).
+\]
+
+\paragraph{Paso 2. Obtener una base del plano.}
+Escribimos cada vector del plano como combinación lineal:
+\[
+\left(x,y,\frac35x+\frac25y\right)
+=x\left(1,0,\frac35\right)
++y\left(0,1,\frac25\right).
+\]
+Así,
+\[
+\Ima(T)=\Span\left\{
+\left(1,0,\frac35\right),
+\left(0,1,\frac25\right)
+\right\}.
+\]
+Los generadores son linealmente independientes, porque sus dos
+primeras coordenadas obligan a que cualquier combinación nula
+tenga ambos coeficientes iguales a cero. Por ello,
+\[
+\boxed{\dim\Ima(T)=2.}
+\]
+
+\paragraph{Paso 3. Aplicar rango--nulidad.}
+Como el dominio tiene dimensión tres,
+\[
+\dim\Ker(T)+2=3,
+\qquad\text{por tanto}\qquad
+\boxed{\dim\Ker(T)=1.}
+\]
+Construiremos una transformación de rango dos, con una variable libre
+en el sistema homogéneo.
+
+\paragraph{Paso 4. Construir la transformación y su matriz.}
+La expresión obtenida para los vectores del plano sugiere
+\[
+T(x,y,z)=\left(x,y,\frac{3x+2y}{5}\right).
+\]
+Para evitar fracciones, podemos multiplicar las tres componentes
+por cinco sin alterar el plano imagen. Proponemos
+\[
+\boxed{T(x,y,z)=(5x,5y,3x+2y).}
+\]
+La matriz asociada respecto de las bases canónicas es
+\[
+\boxed{
+A=\begin{pmatrix}
+5&0&0\\
+0&5&0\\
+3&2&0
+\end{pmatrix}.}
+\]
+Como $T(\mathbf v)=A\mathbf v$ para una matriz fija, $T$ es lineal.
+La tercera columna nula anticipa la existencia de una variable libre.
+
+\paragraph{Paso 5. Demostrar que cada imagen pertenece al plano.}
+Sea
+\[
+(u,v,w)=T(x,y,z)=(5x,5y,3x+2y).
+\]
+Entonces
+\[
+\begin{aligned}
+3u+2v-5w
+&=3(5x)+2(5y)-5(3x+2y)\\
+&=15x+10y-15x-10y\\
+&=0.
+\end{aligned}
+\]
+Por consiguiente,
+\[
+\Ima(T)\subseteq\{(u,v,w)\in\R^3:3u+2v-5w=0\}.
+\]
+Es importante advertir que esta inclusión no basta por sí sola para
+demostrar la igualdad solicitada.
+
+\paragraph{Paso 6. Demostrar que todo vector del plano es una imagen.}
+Tomemos cualquier $(a,b,c)\in\R^3$ que satisfaga
+\[
+3a+2b-5c=0
+\quad\Longleftrightarrow\quad
+c=\frac{3a+2b}{5}.
+\]
+Para encontrar una preimagen resolvemos
+\[
+T(x,y,z)=(a,b,c),
+\]
+que equivale al sistema
+\[
+\begin{cases}
+5x=a,\\
+5y=b,\\
+3x+2y=c.
+\end{cases}
+\]
+Las dos primeras ecuaciones dan
+\[
+x=\frac a5,\qquad y=\frac b5.
+\]
+Al sustituir en la tercera,
+\[
+3\left(\frac a5\right)+2\left(\frac b5\right)
+=\frac{3a+2b}{5}=c.
+\]
+La ecuación se cumple por la condición de pertenencia al plano, y
+$z$ puede tomar cualquier valor. Por tanto, todo vector del plano
+tiene una preimagen y hemos probado la inclusión inversa:
+\[
+\{(u,v,w)\in\R^3:3u+2v-5w=0\}\subseteq\Ima(T).
+\]
+Con ambas inclusiones se concluye que
+\[
+\boxed{\Ima(T)=\{(u,v,w)\in\R^3:3u+2v-5w=0\}.}
+\]
+
+\paragraph{Paso 7. Determinar el núcleo de la transformación.}
+Resolvemos
+\[
+\begin{pmatrix}
+5&0&0\\
+0&5&0\\
+3&2&0
+\end{pmatrix}
+\begin{pmatrix}x\\y\\z\end{pmatrix}
+=\begin{pmatrix}0\\0\\0\end{pmatrix},
+\]
+es decir,
+\[
+\begin{cases}
+5x=0,\\
+5y=0,\\
+3x+2y=0.
+\end{cases}
+\]
+Las dos primeras ecuaciones implican $x=y=0$, y la tercera se
+satisface automáticamente. La variable $z$ queda libre; si $z=t$,
+\[
+(x,y,z)=(0,0,t)=t(0,0,1).
+\]
+Por ello,
+\[
+\boxed{\Ker(T)=\Span\{(0,0,1)\}.}
+\]
+La comprobación de rango--nulidad es
+\[
+\underbrace{1}_{\dim\Ker(T)}+
+\underbrace{2}_{\dim\Ima(T)}=3.
+\]
+
+\noindent\textbf{Respuesta del ejercicio 22:}
+\[
+\boxed{T(x,y,z)=(5x,5y,3x+2y).}
+\]
+
+\subsubsection*{Comparación de los dos procedimientos}
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Característica} & \textbf{Ejercicio 21} & \textbf{Ejercicio 22}\\
+\midrule
+Dato proporcionado & Núcleo & Imagen\\
+Dimensión del dato & 2 & 2\\
+Dimensión del núcleo & 2 & 1\\
+Dimensión de la imagen & 1 & 2\\
+Rango & 1 & 2\\
+Nulidad & 2 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Las matrices que hemos construido son
+\[
+A_{21}=\begin{pmatrix}
+2&-1&1\\0&0&0\\0&0&0
+\end{pmatrix},
+\qquad
+A_{22}=\begin{pmatrix}
+5&0&0\\0&5&0\\3&2&0
+\end{pmatrix}.
+\]
+
+\textbf{Interpretación conceptual.}
+Cuando conocemos el núcleo, buscamos una matriz cuyo sistema
+homogéneo describa exactamente el subespacio prescrito. Cuando
+conocemos la imagen, buscamos una matriz cuyas columnas generen
+exactamente el subespacio indicado.
+
+En el ejercicio 22, las columnas de $A_{22}$ son
+\[
+\begin{pmatrix}5\\0\\3\end{pmatrix},\qquad
+\begin{pmatrix}0\\5\\2\end{pmatrix},\qquad
+\begin{pmatrix}0\\0\\0\end{pmatrix}.
+\]
+Las dos primeras son linealmente independientes y generan el plano
+$3x+2y-5z=0$; la tercera es nula.
+
+\textbf{Observación final.}
+No existe una única respuesta para ninguno de los dos problemas:
+infinitas transformaciones lineales satisfacen los requisitos de
+cada ejercicio. Lo esencial es construir una de ellas y demostrar
+rigurosamente que su núcleo o su imagen coincide con el subespacio
+prescrito.

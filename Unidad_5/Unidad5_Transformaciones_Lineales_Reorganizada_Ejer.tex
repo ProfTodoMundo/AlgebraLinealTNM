@@ -1,0 +1,2471 @@
+%<<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>>
+\documentclass[12pt,letterpaper]{article}
+%<<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>>
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,mexico]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{geometry,enumitem,booktabs,array,xcolor,graphicx,hyperref,fancyhdr,microtype,longtable,multicol}
+\usepackage{tikz}
+\usepackage{needspace}
+\usetikzlibrary{arrows.meta,calc,positioning}
+%<<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>>
+\geometry{top=2.3cm,bottom=2.35cm,left=2.45cm,right=2.45cm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.52em}
+\setlength{\headheight}{15pt}
+\setlength{\emergencystretch}{2em}
+\setlist[enumerate]{leftmargin=2.2em,itemsep=0.45em}
+\setlist[itemize]{leftmargin=1.7em,itemsep=0.2em}
+\definecolor{azul}{RGB}{22,72,120}
+\hypersetup{colorlinks=true,linkcolor=azul,urlcolor=azul,
+  pdftitle={Algebra Lineal - Unidad 5 - Transformaciones lineales},
+  pdfauthor={Carlos Ernesto Martinez}}
+  %<<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>>
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Tecnológico Nacional de México}
+\rhead{\small Álgebra Lineal -- Unidad 5}
+\lfoot{\footnotesize Carlos Ernesto Martínez}
+\cfoot{\footnotesize\thepage}
+\rfoot{\footnotesize mrdgzcarlose@gmail.com}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.3pt}
+%<<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>>
+\theoremstyle{definition}
+\newtheorem{definicion}{Definición}
+\newtheorem{ejemplo}{Ejemplo}
+% Cada reactivo constituye un ejercicio independiente, con numeración continua.
+\newtheorem{Ejer}{Ejercicio}
+\theoremstyle{plain}
+\newtheorem{teorema}{Teorema}
+\newtheorem{proposicion}{Proposición}
+\newtheorem{corolario}{Corolario}
+\newtheorem{Note}{Nota}
+\theoremstyle{remark}
+\newtheorem{observacion}{Observación}
+\newcommand{\R}{\mathbb R}
+\newcommand{\V}{\mathcal V}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Ker}{\operatorname{Ker}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\rg}{\operatorname{rg}}
+\newcommand{\nul}{\operatorname{nul}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\mat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+%<<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>>
+\newif\ifrespuestas
+\ifdefined\sinrespuestas\respuestasfalse\else\respuestastrue\fi
+%<<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>>
+\title{\textbf{Notas para el curso de Álgebra Lineal}\\[0.35cm]
+\Large Unidad 5: Transformaciones lineales}
+\author{Carlos Ernesto Martínez\\Tecnológico Nacional de México\\Clave ACF-0903}
+\date{Agosto--Diciembre 2026}
+%<<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>>
+\begin{document}
+%<<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>>
+\maketitle
+\tableofcontents
+%\newpage
+%<<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==
+\section{Introducción a los espacios vectoriales}
+%<<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==
+\subsection*{¿Qué tienen en común las flechas, las matrices y los polinomios?}
+%<<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==
+
+\begin{definicion}[Espacio vectorial real]
+Un conjunto no vacío $V$ dotado de una suma de vectores y de una multiplicación por números reales es un \emph{espacio vectorial} si, para $u,v,w\in V$ y $a,b\in\R$, se cumplen las propiedades habituales: suma asociativa y conmutativa; existencia de vector cero y de opuesto; $a(u+v)=au+av$; $(a+b)u=au+bu$; $a(bu)=(ab)u$ y $1u=u$.
+\end{definicion}
+
+\begin{Note}
+No todos los ``vectores'' tienen flechas dibujables. Para trabajar con transformaciones lineales, los ejemplos básicos serán:
+\begin{itemize}
+\item $\R^n$: listas ordenadas de $n$ números reales. Por ejemplo, $(2,-1,3)\in\R^3$.
+\item $M_{m\times n}(\R)$: matrices reales de orden $m\times n$.
+\item $\mathcal P_d$: polinomios reales de grado a lo sumo $d$. Por ejemplo, $1-2x+3x^2\in\mathcal P_2$.
+\item Conjuntos de funciones con suma y multiplicación por escalares definidas punto a punto.
+\end{itemize}
+En adelante, $\mathbf0$ denotará el vector cero correspondiente al espacio en cuestión; no necesariamente el número real cero.
+\end{Note}
+%<<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==
+\subsection*{Subespacios, combinaciones lineales y conjunto generado}
+%<<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==
+\begin{definicion}[Subespacio]
+Un subconjunto no vacío $U\subseteq V$ es un \emph{subespacio} si, para cualesquiera $u,v\in U$ y $a,b\in\R$, se cumple $au+bv\in U$. En particular, debe contener al vector cero.
+\end{definicion}
+
+\begin{definicion}[Combinación lineal y espacio generado]
+Una expresión $a_1v_1+\cdots+a_kv_k$ es una \emph{combinación lineal} de $v_1,\ldots,v_k$. El conjunto de todas esas combinaciones es
+\[
+\Span\{v_1,\ldots,v_k\}=\{a_1v_1+\cdots+a_kv_k:a_i\in\R\}.
+\]
+\end{definicion}
+
+\begin{ejemplo}[Plano que es subespacio]
+Sea $U=\{(x,y,z)\in\R^3:x+y+z=0\}$. De la ecuación obtenemos $x=-y-z$. Si $y=s$ y $z=t$, entonces
+\[
+(x,y,z)=s(-1,1,0)+t(-1,0,1).
+\]
+Por consiguiente, $U=\Span\{(-1,1,0),(-1,0,1)\}$. Es un subespacio porque toda combinación de vectores que satisfacen la ecuación vuelve a satisfacerla. En cambio $x+y+z=1$ \emph{no} define un subespacio: el vector cero no pertenece a ese conjunto.
+\end{ejemplo}
+%<<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>>
+\subsection*{Independencia lineal, base y dimensión}
+%<<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>>
+\begin{definicion}[Independencia lineal]
+Los vectores $v_1,\ldots,v_k$ son \emph{linealmente independientes} cuando
+\[
+a_1v_1+\cdots+a_kv_k=\mathbf0\quad\Longrightarrow\quad a_1=\cdots=a_k=0.
+\]
+Si existe una combinación nula con algún coeficiente distinto de cero, son dependientes.
+\end{definicion}
+\begin{definicion}[Base y dimensión]
+Una \emph{base} de $V$ es un conjunto de vectores linealmente independientes que genera todo $V$. Si $V$ tiene una base de $n$ vectores, su \emph{dimensión} es $n$.
+\end{definicion}
+
+La base canónica de $\R^3$ es $\mathcal E=\{(1,0,0),(0,1,0),(0,0,1)\}$, mientras que $\{1,x,x^2\}$ es la base habitual de $\mathcal P_2$. La dimensión de $\R^3$ y la de $\mathcal P_2$ es $3$, aunque sus elementos son de naturaleza distinta.
+
+\begin{proposicion}[Unicidad de coordenadas]
+Si $\mathcal B=(b_1,\ldots,b_n)$ es una base de $V$, cada $v\in V$ se escribe de \emph{una sola manera} como $v=c_1b_1+\cdots+c_nb_n$.
+\end{proposicion}
+\begin{proof}
+La base genera $V$, así que la expresión existe. Si hubiera dos expresiones, al restarlas tendríamos $\sum_i(c_i-d_i)b_i=\mathbf0$. La independencia obliga a que $c_i-d_i=0$ para todo $i$; luego son iguales.
+\end{proof}
+%<<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>>
+%%\subsubsection*{Tres ejemplos graduados: unicidad de coordenadas}
+%<<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>>
+\begin{ejemplo}
+En $\R^2$, sea $\mathcal E=((1,0),(0,1))$ y $v=(3,-2)$. Entonces
+\[v=3(1,0)-2(0,1),\qquad [v]_{\mathcal E}=\mat{3\\-2}.\]
+Para justificar que no hay otra representación, supongamos que $v=a(1,0)+b(0,1)$. Al comparar las componentes, $a=3$ y $b=-2$. Así se ilustra la unicidad sin resolver un sistema complicado.
+\end{ejemplo}
+\begin{ejemplo}
+Sea $\mathcal B=((1,1),(1,-1))$ y $v=(6,2)$. Buscamos $a,b$ tales que
+\[a(1,1)+b(1,-1)=(6,2)\quad\Longleftrightarrow\quad
+\begin{cases}a+b=6,\\a-b=2.\end{cases}\]
+Sumando las ecuaciones, $2a=8$, luego $a=4$ y $b=2$. Por tanto
+\[[v]_{\mathcal B}=\mat{4\\2}.\]
+La matriz $\mat{1&1\\1&-1}$ tiene determinante $-2\ne0$; el sistema tiene solución única para cualquier $v\in\R^2$.
+\end{ejemplo}
+\begin{ejemplo}
+Trabajemos en $\mathcal P_2$, con base $\mathcal B=(1,1+x,1+x+x^2)$ y $p(x)=4+3x+2x^2$. Escribimos
+\[p=a\cdot 1+b(1+x)+c(1+x+x^2)
+=(a+b+c)+(b+c)x+cx^2.\]
+La igualdad de polinomios obliga a resolver
+\[\begin{cases}a+b+c=4,\\ b+c=3,\\ c=2.\end{cases}
+\quad\Longrightarrow\quad c=2,\ b=1,\ a=1.\]
+Por ello $[p]_{\mathcal B}=(1,1,2)^t$. La triangularidad del sistema deja claro que ninguna otra terna de coordenadas describe el mismo polinomio en esa base.
+\end{ejemplo}
+%<<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>>
+\subsection*{Coordenadas de un vector respecto de una base}
+%<<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>>
+\begin{definicion}[Vector de coordenadas]
+Si $\mathcal B=(b_1,\ldots,b_n)$ es una base y $v=c_1b_1+\cdots+c_nb_n$, se escribe
+\[
+[v]_{\mathcal B}=\begin{pmatrix}c_1\\\vdots\\c_n\end{pmatrix}.
+\]
+El vector $v$ y el arreglo numérico $[v]_{\mathcal B}$ describen el mismo objeto en lenguajes diferentes. \emph{Las coordenadas dependen de la base}.
+\end{definicion}
+
+\begin{ejemplo}
+En $\R^2$, usemos $\mathcal B=((1,1),(1,-1))$. Para escribir $v=(4,2)$ como $a(1,1)+b(1,-1)$, resolvemos
+\[
+a+b=4,\qquad a-b=2.
+\]
+Sumando, $2a=6$, de modo que $a=3$ y $b=1$. Por tanto,
+\[
+[(4,2)]_{\mathcal B}=\begin{pmatrix}3\\1\end{pmatrix},
+\qquad [(4,2)]_{\mathcal E}=\begin{pmatrix}4\\2\end{pmatrix}.
+\]
+Son dos columnas distintas que describen el mismo vector geométrico.
+\end{ejemplo}
+
+\begin{Note}
+Una transformación lineal preservará combinaciones lineales. Por eso conocer su acción sobre los vectores de una base permitirá conocerla sobre \emph{todos} los vectores. Ésta es la razón por la cual necesitamos bases y coordenadas antes de construir matrices asociadas.
+\end{Note}
+%<<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>>
+\subsection*{Espacios euclidianos}
+%<<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>>
+Hasta aquí definimos los espacios vectoriales de manera general. El espacio euclidiano $\R^n$ tiene el producto punto usual
+\[
+u\cdot v=\sum_{i=1}^{n}u_iv_i,\qquad
+\|v\|=\sqrt{v\cdot v}.
+\]
+Dos vectores son ortogonales si su producto punto es cero. Estas herramientas
+permiten pasar de ecuaciones algebraicas a rectas, planos, distancias y
+proyecciones. 
+%<<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>>
+%\subsubsection*{Tres ejemplos resueltos en $\R^2$}
+%<<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>>
+\begin{ejemplo}
+Consideremos el conjunto $U=\{(x,y)\in\R^2:y=2x\}$. Decidiremos si es
+subespacio y obtendremos su base y dimensión.
+
+\textbf{Parametrizar.} Si $x=t$, necesariamente $y=2t$; por ello
+\[
+U=\{(t,2t):t\in\R\}=\Span\{(1,2)\}.
+\]
+\textbf{Verificar el criterio de subespacio.} Los vectores $u=(s,2s)$
+y $v=(t,2t)$ pertenecen a $U$. Para $a,b\in\R$,
+\[
+au+bv=(as+bt,\,2(as+bt))\in U.
+\]
+En particular, $(0,0)\in U$. Así, $U$ es subespacio.
+
+\textbf{Base y dimensión.} Como $(1,2)\ne(0,0)$, el conjunto
+$\{(1,2)\}$ es linealmente independiente y genera $U$. Por tanto,
+\[
+\boxed{\mathcal B_U=\{(1,2)\},\qquad\dim U=1.}
+\]
+\textbf{Contraste geométrico.} La recta $y=2x+1$ no es un subespacio,
+porque no contiene al origen: $(0,0)$ no satisface su ecuación.
+\begin{center}
+\begin{tikzpicture}[scale=.68,>=Stealth]
+\draw[->] (-3,0)--(3.4,0) node[right]{$x$};
+\draw[->] (0,-2.4)--(0,2.8) node[above]{$y$};
+\draw[thick,blue!70!black] (-1.15,-2.3)--(1.3,2.6) node[above]{$y=2x$};
+\draw[dashed,gray] (-1.6,-2.2)--(.65,2.3) node[right]{$y=2x+1$};
+\fill (0,0) circle(1.8pt);
+\draw[very thick,->,orange!85!black] (0,0)--(1,2);
+\end{tikzpicture}
+\end{center}
+\end{ejemplo}
+
+\begin{ejemplo}
+Sean $b_1=(1,1)$, $b_2=(2,-1)$ y $v=(4,1)$. Deseamos decidir si
+$\mathcal B=(b_1,b_2)$ es una base de $\R^2$ y hallar $[v]_{\mathcal B}$.
+
+\textbf{Formar la matriz de columnas.}
+\[
+P_{\mathcal B}=\mat{1&2\\1&-1},\qquad
+\det P_{\mathcal B}=(1)(-1)-(2)(1)=-3\ne0.
+\]
+Sus columnas son independientes; por ser dos vectores de $\R^2$, forman
+una base del plano.
+
+\textbf{Buscar los coeficientes.} Escribimos
+\[
+a(1,1)+b(2,-1)=(4,1)
+\quad\Longleftrightarrow\quad
+\begin{cases}a+2b=4,\\a-b=1.\end{cases}
+\]
+La segunda ecuación da $a=1+b$. Sustituyendo: $1+3b=4$,
+de donde $b=1$ y $a=2$. Por tanto,
+\[
+\boxed{[v]_{\mathcal B}=\mat{2\\1}},\qquad
+2b_1+b_2=(4,1).
+\]
+Las coordenadas $(2,1)$ no son otro vector
+en el plano: describen \emph{el mismo} vector $v$ usando dos direcciones
+diferentes de los ejes canónicos.
+\end{ejemplo}
+
+\begin{ejemplo}
+Tomemos $v=(3,4)$ y la recta $U=\Span\{w\}$, donde $w=(2,1)$.
+Descompondremos $v$ en una componente paralela a $U$ y otra perpendicular.
+
+\textbf{Producto punto.}
+\[
+v\cdot w=3(2)+4(1)=10,
+\qquad w\cdot w=2^2+1^2=5.
+\]
+\textbf{Proyección ortogonal.}
+\[
+\operatorname{proj}_U(v)=\frac{v\cdot w}{w\cdot w}\,w
+=\frac{10}{5}(2,1)=(4,2).
+\]
+\textbf{Componente perpendicular.}
+\[
+v-\operatorname{proj}_U(v)=(3,4)-(4,2)=(-1,2).
+\]
+La comprobación fundamental es
+\[
+(-1,2)\cdot(2,1)=-2+2=0.
+\]
+\Needspace{8\baselineskip}
+En consecuencia,
+\[
+\boxed{(3,4)=\underbrace{(4,2)}_{\in U}
++\underbrace{(-1,2)}_{\in U^\perp}.}
+\]
+Aquí $U^\perp=\Span\{(-1,2)\}$. La recta $U$ y su perpendicular
+son subespacios de dimensión uno, y juntos generan $\R^2$.
+\end{ejemplo}
+%<<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>>
+%\subsubsection*{Tres ejemplos resueltos en $\R^3$}
+%<<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>>
+\begin{ejemplo}
+Sea
+\[
+L=\{t(1,-1,2):t\in\R\}.
+\]
+Como $L=\Span\{(1,-1,2)\}$, es un subespacio de $\R^3$.
+La familia $\{(1,-1,2)\}$ es independiente, puesto que su único vector
+no es cero. En consecuencia,
+\[
+\boxed{\dim L=1,\quad\mathcal B_L=\{(1,-1,2)\}.}
+\]
+Para comprobar pertenencia, $(3,-3,6)=3(1,-1,2)\in L$.
+En cambio $(1,1,0)\notin L$, pues exigiría simultáneamente
+$t=1$ y $-t=1$, una contradicción. Geométricamente, $L$ es
+una recta que atraviesa el origen en la dirección $(1,-1,2)$.
+\end{ejemplo}
+
+\begin{ejemplo}
+Consideremos el plano
+\[
+U=\{(x,y,z)\in\R^3:x+y-z=0\}.
+\]
+\textbf{Parametrización.} Despejamos $x=-y+z$ y elegimos
+$y=s$, $z=t$:
+\[
+(x,y,z)=(-s+t,s,t)
+=s(-1,1,0)+t(1,0,1).
+\]
+Los vectores $b_1=(-1,1,0)$ y $b_2=(1,0,1)$ son independientes:
+si $ab_1+bb_2=0$, las componentes segunda y tercera dan $a=b=0$.
+Así,
+\[
+\boxed{U=\Span\{b_1,b_2\},\qquad\dim U=2.}
+\]
+\textbf{Interpretación del producto punto.}
+El vector $n=(1,1,-1)$ es normal al plano, porque
+\[
+n\cdot b_1=-1+1=0,\qquad n\cdot b_2=1-1=0.
+\]
+En efecto, la ecuación del plano puede escribirse $n\cdot(x,y,z)=0$.
+
+\textbf{Pertenencia y coordenadas.} Para $v=(2,-1,1)$:
+$2-1-1=0$, por lo que $v\in U$. Como $s=-1$ y $t=1$,
+\[
+v=-b_1+b_2,\qquad [v]_{(b_1,b_2)}=\mat{-1\\1}.
+\]
+A diferencia de un plano como $x+y-z=1$, éste sí contiene el origen.
+\end{ejemplo}
+
+\begin{ejemplo}
+Sean
+\[
+b_1=(1,1,0),\quad b_2=(0,1,1),\quad b_3=(1,0,1),
+\qquad v=(3,4,3).
+\]
+\textbf{Independencia y generación.} Colocamos los vectores
+como columnas:
+\[
+P_{\mathcal B}=\mat{1&0&1\\1&1&0\\0&1&1}.
+\]
+Calculamos $\det P_{\mathcal B}=2\ne0$. Por tanto,
+$\mathcal B=(b_1,b_2,b_3)$ es una base de todo $\R^3$.
+
+\textbf{Resolver las coordenadas.} Buscamos $a,b,c$ tales que
+\[
+a b_1+b b_2+c b_3=v
+\quad\Longleftrightarrow\quad
+\begin{cases}a+c=3,\\ a+b=4,\\ b+c=3.\end{cases}
+\]
+De $a=3-c$ y $b=3-c$, la segunda ecuación da
+$6-2c=4$, es decir, $c=1$, $a=2$ y $b=2$.
+
+\textbf{Reconstrucción.}
+\[
+\boxed{[v]_{\mathcal B}=\mat{2\\2\\1}},\qquad
+2(1,1,0)+2(0,1,1)+(1,0,1)=(3,4,3).
+\]
+El ejemplo muestra por qué en $\R^3$ tres vectores independientes
+permiten representar de manera única \emph{cualquier} vector espacial.
+\end{ejemplo}
+
+%<<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>>
+\section{Transformaciones entre espacios vectoriales}
+%<<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>>
+%<<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>>
+%\subsection*{Motivación: una regla que mueve vectores}
+%<<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>>
+Una aplicación $T:V\to W$ asigna a cada vector $v\in V$ un vector $T(v)\in W$. No se exige inicialmente que $V$ y $W$ tengan la misma dimensión. Por ejemplo, la regla $T(x,y,z)=(x+2y,\,y-z)$ transforma vectores de $\R^3$ en vectores de $\R^2$.
+
+La pregunta relevante es: \emph{¿transformar una suma es lo mismo que sumar los transformados?} ¿Y qué ocurre cuando multiplicamos el vector por un escalar?
+
+\begin{definicion}[Transformación lineal]
+Una aplicación $T:V\to W$ entre espacios vectoriales reales es \emph{lineal} si para todo $u,v\in V$ y todo $c\in\R$ satisface
+\[
+T(u+v)=T(u)+T(v),\qquad T(cv)=cT(v).
+\]
+Equivalente y frecuentemente más útil:
+\[
+\boxed{T(au+bv)=aT(u)+bT(v)}\qquad(a,b\in\R).
+\]
+\end{definicion}
+
+\begin{proposicion}
+Toda transformación lineal satisface $T(\mathbf0)=\mathbf0$, $T(-v)=-T(v)$ y
+\[
+T\bigl(a_1v_1+\cdots+a_kv_k\bigr)=a_1T(v_1)+\cdots+a_kT(v_k).
+\]
+\end{proposicion}
+\begin{proof}
+De $T(0v)=0T(v)$ resulta $T(\mathbf0)=\mathbf0$. Luego $T(-v)=T((-1)v)=-T(v)$. La fórmula para varias combinaciones se obtiene aplicando sucesivamente aditividad y homogeneidad.
+\end{proof}
+
+\begin{ejemplo}
+Sea $T:\R^2\to\R^2$ dada por $T(x,y)=(2x-y,x+3y)$. Tomemos $u=(x_1,y_1)$, $v=(x_2,y_2)$ y $a,b\in\R$. Entonces
+\[
+\begin{aligned}
+T(au+bv)
+&=T(ax_1+bx_2,ay_1+by_2)\\
+&=(2ax_1+2bx_2-ay_1-by_2,\, ax_1+bx_2+3ay_1+3by_2)\\
+&=a(2x_1-y_1,x_1+3y_1)+b(2x_2-y_2,x_2+3y_2)\\
+&=aT(u)+bT(v).
+\end{aligned}
+\]
+Por lo tanto, $T$ es lineal.
+\end{ejemplo}
+
+\begin{ejemplo}
+La regla $F(x,y)=(x+1,y)$ \emph{no} es lineal porque $F(0,0)=(1,0)\ne(0,0)$. Tampoco lo es $G(x,y)=(x^2,y)$: $G(2,0)=(4,0)$, pero $2G(1,0)=(2,0)$. Una traslación y el cuadrado de una componente no son transformaciones lineales.
+\end{ejemplo}
+
+\begin{ejemplo}
+Sea $D:\mathcal P_3\to\mathcal P_2$, $D(p)=p'$. Como $(p+q)'=p'+q'$ y $(cp)'=cp'$, la derivación es lineal. Si $p(x)=a+bx+cx^2+dx^3$, entonces $D(p)=b+2cx+3dx^2$.
+\end{ejemplo}
+
+%<<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>>
+%%\subsubsection*{Tres ejemplos graduados: propiedades de una transformación lineal}
+%<<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>>
+\begin{ejemplo}
+Sea $T(x,y)=(x+y,2y)$. Para $u=(2,-1)$ obtenemos $T(u)=(1,-2)$.
+Además $T(0,0)=(0,0)$, mientras que
+\[T(-u)=T(-2,1)=(-1,2)=-(1,-2)=-T(u).\]
+Estas igualdades son necesarias para que una transformación sea lineal; por sí solas no bastan para demostrar linealidad de una regla arbitraria.
+\end{ejemplo}
+\begin{ejemplo}
+Para $D:\mathcal P_3\to\mathcal P_2$, $D(p)=p'$, tomemos $p=1+x^2$ y $q=x^3$. Calculamos
+\[D(2p-3q)=D(2+2x^2-3x^3)=4x-9x^2.\]
+Por separado, $2D(p)-3D(q)=2(2x)-3(3x^2)=4x-9x^2$. La coincidencia concreta ilustra la identidad $D(ap+bq)=aD(p)+bD(q)$.
+\end{ejemplo}
+\begin{ejemplo}
+Sea $T:\R^3\to\R^2$ dada por $T(x,y,z)=(x-z,2y+z)$. Para $v=(2,-1,3)=2e_1-e_2+3e_3$,
+\[T(e_1)=(1,0),\quad T(e_2)=(0,2),\quad T(e_3)=(-1,1).\]
+Aplicando la conservación de combinaciones lineales,
+\[T(v)=2(1,0)-(0,2)+3(-1,1)=(-1,1).\]
+Comprobación directa: $T(2,-1,3)=(2-3,-2+3)=(-1,1)$.
+\end{ejemplo}
+%<<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>>
+\subsection*{Teorema: una base determina la transformación}
+%<<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>>
+\begin{teorema}
+Si $\mathcal B=(b_1,\ldots,b_n)$ es una base de $V$ y se fijan arbitrariamente vectores $w_1,\ldots,w_n\in W$, existe una \emph{única} transformación lineal $T:V\to W$ tal que $T(b_i)=w_i$ para cada $i$.
+\end{teorema}
+\begin{proof}
+Cada $v\in V$ tiene coordenadas únicas $v=\sum_i c_i b_i$. Definimos $T(v)=\sum_i c_i w_i$. La unicidad de coordenadas asegura que esta definición no es ambigua; además es lineal por las reglas de suma y multiplicación escalar. Cualquier otra transformación lineal con esos mismos valores en la base debe satisfacer la misma fórmula, así que coincide con $T$.
+\end{proof}
+
+\begin{ejemplo}
+Buscamos $T:\R^2\to\R^2$ lineal tal que $T(1,0)=(2,1)$ y $T(0,1)=(-1,3)$.
+Como $(x,y)=x(1,0)+y(0,1)$,
+\[T(x,y)=x(2,1)+y(-1,3)=(2x-y,x+3y).\]
+Para $v=(3,-1)$, $T(v)=(7,0)$. No puede existir otra transformación lineal con esas mismas imágenes de los dos vectores de la base.
+\end{ejemplo}
+
+\begin{ejemplo}
+Sea $\mathcal B=((1,1),(1,-1))$. Definimos $T(1,1)=(2,0)$ y $T(1,-1)=(0,4)$.
+Todo $(x,y)$ se expresa como
+\[(x,y)=\frac{x+y}{2}(1,1)+\frac{x-y}{2}(1,-1).\]
+Por lo tanto,
+\[T(x,y)=\frac{x+y}{2}(2,0)+\frac{x-y}{2}(0,4)
+=\bigl(x+y,2x-2y\bigr).\]
+En particular $T(4,2)=(6,4)$. El hecho de que las imágenes se proporcionen en una base no canónica no cambia el procedimiento: primero calculamos las coordenadas de entrada.
+\end{ejemplo}
+
+\begin{ejemplo}
+En $\mathcal P_2$ consideramos $\mathcal B=(1,1+x,x^2)$ y fijamos
+\[T(1)=(1,0,1),\quad T(1+x)=(0,2,1),\quad T(x^2)=(1,-1,0).\]
+Para $p(x)=a+bx+cx^2$ tenemos $p=(a-b)\,1+b(1+x)+cx^2$; por linealidad,
+\[T(p)=(a-b)(1,0,1)+b(0,2,1)+c(1,-1,0)
+=(a-b+c,2b-c,a).\]
+Si $p(x)=2+3x+x^2$, resulta $T(p)=(0,5,2)$. El teorema garantiza existencia y unicidad de esta regla $T:\mathcal P_2\to\R^3$.
+\end{ejemplo}
+%<<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>>
+\section{Matriz asociada a una transformación lineal}
+%<<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>>
+\subsection*{La matriz en bases canónicas}
+
+\begin{teorema}
+Si $T:\R^n\to\R^m$ es lineal, existe una única matriz $A\in M_{m\times n}(\R)$ tal que $T(x)=Ax$ para todo $x\in\R^n$. Sus columnas son $T(e_1),\ldots,T(e_n)$, donde $e_i$ son los vectores canónicos del dominio.
+\end{teorema}
+\begin{proof}
+Como $x=x_1e_1+\cdots+x_ne_n$, por linealidad
+\[
+T(x)=x_1T(e_1)+\cdots+x_nT(e_n)=\begin{pmatrix}|&&|\\T(e_1)&\cdots&T(e_n)\\|&&|\end{pmatrix}x.
+\]
+Esto demuestra existencia. Si otra matriz produjera los mismos valores, sus columnas tendrían que ser las mismas imágenes de los $e_i$; por tanto sería igual a $A$.
+\end{proof}
+
+%%\subsubsection*{Tres ejemplos graduados: matriz de una transformación}
+
+\begin{ejemplo}
+Para $T:\R^2\to\R^2$, $T(x,y)=(x+2y,3y)$, obtenemos
+\[T(e_1)=(1,0),\quad T(e_2)=(2,3),\quad
+A=\mat{1&2\\0&3}.\]
+Así, $T(2,-1)=A(2,-1)^t=(0,-3)^t$. La primera columna indica qué ocurre al vector $(1,0)$ y la segunda al vector $(0,1)$.
+\end{ejemplo}
+\begin{ejemplo}
+Sea $T:\R^3\to\R^2$, $T(x,y,z)=(x+2z,y-z)$. Las imágenes de los vectores canónicos son
+\[T(e_1)=\mat{1\\0},\quad T(e_2)=\mat{0\\1},\quad T(e_3)=\mat{2\\-1}.\]
+Por ello
+\[A=\mat{1&0&2\\0&1&-1},\qquad
+A\mat{-1\\2\\3}=\mat{5\\-1}.\]
+El tamaño $2\times3$ refleja el hecho de que el codominio tiene dimensión $2$ y el dominio dimensión $3$.
+\end{ejemplo}
+
+\begin{ejemplo}
+Usamos $D:\mathcal P_3\to\mathcal P_2$, $D(p)=p'$, con bases ordenadas
+$\mathcal B=(1,x,x^2,x^3)$ y $\mathcal C=(1,x,x^2)$. Las imágenes son
+\[D(1)=0,\quad D(x)=1,\quad D(x^2)=2x,\quad D(x^3)=3x^2.\]
+Sus coordenadas en $\mathcal C$ forman las columnas:
+\[[D]_{\mathcal C\leftarrow\mathcal B}=\mat{0&1&0&0\\0&0&2&0\\0&0&0&3}.\]
+Si $p=2-3x+4x^2-x^3$, entonces
+\[[D(p)]_{\mathcal C}=\mat{0&1&0&0\\0&0&2&0\\0&0&0&3}\mat{2\\-3\\4\\-1}=\mat{-3\\8\\-3},\]
+es decir, $D(p)=-3+8x-3x^2$.
+\end{ejemplo}
+
+\begin{ejemplo}
+Sea $T:\R^3\to\R^2$ definida por
+\[
+T(x,y,z)=(x+2y-z,\,3x+z).
+\]
+Calculamos
+\[
+T(e_1)=\mat{1\\3},\quad T(e_2)=\mat{2\\0},\quad T(e_3)=\mat{-1\\1}.
+\]
+Por lo tanto,
+\[
+A=\begin{pmatrix}1&2&-1\\3&0&1\end{pmatrix},\qquad
+T(x,y,z)=A\mat{x\\y\\z}.
+\]
+Obsérvese la consistencia entre dimensiones: tres columnas por las tres componentes del dominio y dos filas por las dos del codominio.
+\end{ejemplo}
+
+\begin{Note}[También funciona en sentido inverso]
+Cualquier matriz $A\in M_{m\times n}(\R)$ define una transformación lineal $T_A:\R^n\to\R^m$ mediante $T_A(x)=Ax$. Por tanto, estudiar matrices y estudiar transformaciones lineales entre espacios coordenados son dos caras de la misma idea.
+\end{Note}
+%<<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>>
+\subsection*{Matriz respecto de bases arbitrarias}
+%<<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>>
+\begin{definicion}[Matriz asociada a $T$ respecto de bases]
+Sean $T:V\to W$, $\mathcal B=(b_1,\ldots,b_n)$ una base de $V$ y $\mathcal C=(c_1,\ldots,c_m)$ una base de $W$. La matriz
+\[
+[T]_{\mathcal C\leftarrow\mathcal B}
+=\begin{pmatrix}|&&|\\{[T(b_1)]}_{\mathcal C}&\cdots&[T(b_n)]_{\mathcal C}\\|&&|\end{pmatrix}
+\]
+recibe el nombre de \emph{matriz asociada a $T$} en las bases indicadas y satisface
+\[
+\boxed{[T(v)]_{\mathcal C}=[T]_{\mathcal C\leftarrow\mathcal B}\,[v]_{\mathcal B}}.
+\]
+\end{definicion}
+
+La flecha $\mathcal C\leftarrow\mathcal B$ recuerda que la matriz recibe \emph{coordenadas en $\mathcal B$} y devuelve \emph{coordenadas en $\mathcal C$}. No modifica por sí sola el vector geométrico: codifica la acción de $T$ usando dos sistemas de referencia.
+
+\begin{ejemplo}[Una matriz asociada con dos bases no canónicas]
+Sea $T(x,y)=(2x+y,x-y)$. Tomemos la base de entrada
+$\mathcal B=((1,1),(1,-1))$ y la base de salida
+$\mathcal C=((1,0),(1,1))$.
+
+Imágenes de la base del dominio:
+\[
+T(1,1)=(3,0),\qquad T(1,-1)=(1,2).
+\]
+Coordenadas de esas imágenes en $\mathcal C$:
+\[
+(3,0)=3(1,0)+0(1,1),\quad
+(1,2)=-1(1,0)+2(1,1).
+\]
+Por tanto,
+\[
+[T(1,1)]_{\mathcal C}=\mat{3\\0},\qquad
+[T(1,-1)]_{\mathcal C}=\mat{-1\\2}.
+\]
+Construcción:
+\[
+\boxed{[T]_{\mathcal C\leftarrow\mathcal B}=\begin{pmatrix}3&-1\\0&2\end{pmatrix}}.
+\]
+Comprobación. Para $v=(4,2)$ sabemos que $[v]_{\mathcal B}=(3,1)^t$. Entonces
+\[
+[T(v)]_{\mathcal C}=\mat{3&-1\\0&2}\mat{3\\1}=\mat{8\\2}.
+\]
+Como $(8,2)_{\mathcal C}$ significa $8(1,0)+2(1,1)=(10,2)$, concluimos que $T(4,2)=(10,2)$, en acuerdo con la regla original.
+\end{ejemplo}
+%<<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>>
+\section{Núcleo (kernel), imagen, rango y nulidad}
+%<<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>>
+%<<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>>
+\subsection*{El núcleo: lo que se envía al cero}
+%<<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>>
+\begin{definicion}[Núcleo]
+El \emph{núcleo} de $T:V\to W$ es el conjunto
+\[
+\Ker(T)=\{v\in V:T(v)=\mathbf0_W\}.
+\]
+En el caso $T(x)=Ax$, el núcleo se encuentra resolviendo el sistema homogéneo $Ax=0$.
+\end{definicion}
+
+\begin{proposicion}
+El núcleo de una transformación lineal es un subespacio del dominio.
+\end{proposicion}
+\begin{proof}
+El cero pertenece al núcleo, pues $T(\mathbf0)=\mathbf0$. Si $u,v\in\Ker(T)$ y $a,b\in\R$, entonces $T(au+bv)=aT(u)+bT(v)=\mathbf0$, de modo que $au+bv\in\Ker(T)$.
+\end{proof}
+%<<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>>
+\subsection*{Imagen de una transformación}
+%<<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>>
+\begin{definicion}[Imagen]
+La \emph{imagen} de $T:V\to W$ es
+\[
+\Ima(T)=\{T(v):v\in V\}\subseteq W.
+\]
+Es el conjunto de \emph{resultados efectivamente alcanzables}. Si $T(x)=Ax$, la imagen es el espacio generado por las columnas de $A$.
+\end{definicion}
+\begin{proposicion}
+La imagen de una transformación lineal es un subespacio del codominio.
+\end{proposicion}
+\begin{proof}
+Si $w_1=T(u_1)$ y $w_2=T(u_2)$, entonces $aw_1+bw_2=T(au_1+bu_2)$ pertenece a $\Ima(T)$.
+\end{proof}
+
+%<<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>>
+%%\subsubsection*{Tres ejemplos graduados: núcleo e imagen son subespacios}
+%<<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>>
+\begin{ejemplo}
+Sea $T:\R^2\to\R^2$ definida por $T(x,y)=(x,0)$. La ecuación $T(x,y)=0$ exige $x=0$ y deja libre $y$, por lo que
+\[\Ker(T)=\{(0,t):t\in\R\}=\Span\{(0,1)\}.\]
+Por otro lado, todos los resultados son $(x,0)$, de modo que
+\[\Ima(T)=\Span\{(1,0)\}.\]
+Ambos conjuntos contienen el cero y son cerrados bajo combinaciones lineales.
+\end{ejemplo}
+
+\begin{ejemplo}
+Sea $T:\R^3\to\R^2$, $T(x,y,z)=(x+y,y+z)$. Resolver $T(x,y,z)=(0,0)$ da
+\[x=-y,\quad z=-y,\quad (x,y,z)=t(-1,1,-1).\]
+Así $\Ker(T)=\Span\{(-1,1,-1)\}$. Además, $T(1,0,0)=(1,0)$ y $T(0,0,1)=(0,1)$; estas imágenes generan $\R^2$. Por tanto $\Ima(T)=\R^2$.
+\end{ejemplo}
+
+\begin{ejemplo}
+Para $D:\mathcal P_2\to\mathcal P_1$, $D(a+bx+cx^2)=b+2cx$. Se tiene $D(p)=0$ si y sólo si $b=c=0$, de manera que
+\[\Ker(D)=\Span\{1\}.\]
+Dado cualquier $q(x)=u+vx\in\mathcal P_1$, el polinomio $p(x)=ux+\tfrac v2x^2$ cumple $D(p)=q$. En consecuencia $\Ima(D)=\mathcal P_1$. Aquí el cero del dominio es el polinomio nulo, no una columna de coordenadas determinada de antemano.
+\end{ejemplo}
+
+\begin{definicion}[Rango y nulidad]
+En dimensión finita se llama \emph{rango} a $\rg(T)=\dim\Ima(T)$ y \emph{nulidad} a $\nul(T)=\dim\Ker(T)$. Para una matriz $A$, $\rg(A)$ es el número de pivotes de una forma escalonada, y $\nul(A)$ es el número de variables libres en $Ax=0$.
+\end{definicion}
+
+\begin{ejemplo}
+Consideremos
+\[
+A=\begin{pmatrix}1&2&-1&0\\0&1&1&2\\1&3&0&2\end{pmatrix},\qquad
+T:\R^4\to\R^3,\quad T(x)=Ax.
+\]
+\textbf{Reducción por filas.} Aplicamos $R_3\leftarrow R_3-R_1$ y luego $R_3\leftarrow R_3-R_2$:
+\[
+A\sim\begin{pmatrix}1&2&-1&0\\0&1&1&2\\0&0&0&0\end{pmatrix}.
+\]
+Hay dos pivotes; por tanto $\rg(A)=2$.
+
+\textbf{Solución de $Ax=0$.} El sistema es
+\[
+x_1+2x_2-x_3=0,\qquad x_2+x_3+2x_4=0.
+\]
+Tomando $x_3=s$ y $x_4=t$, se obtiene $x_2=-s-2t$ y $x_1=3s+4t$. En consecuencia,
+\[
+\Ker(T)=\left\{s\mat{3\\-1\\1\\0}+t\mat{4\\-2\\0\\1}:s,t\in\R\right\}.
+\]
+Una base del núcleo es $\{(3,-1,1,0),(4,-2,0,1)\}$ y $\nul(T)=2$.
+
+\textbf{Imagen.} Las columnas pivote son la primera y la segunda. Debemos tomarlas de la \emph{matriz original}:
+\[
+\Ima(T)=\Span\left\{\mat{1\\0\\1},\mat{2\\1\\3}\right\},\qquad \dim\Ima(T)=2.
+\]
+Aquí la imagen es un plano que pasa por el origen dentro de $\R^3$. Comprobamos $\rg(T)+\nul(T)=2+2=4=\dim\R^4$.
+\end{ejemplo}
+
+\begin{Note}
+Las operaciones elementales por filas equivalen a multiplicar por matrices invertibles a la izquierda. Conservan las soluciones de $Ax=0$ y el rango, pero \emph{no conservan necesariamente el mismo subespacio imagen} dentro del codominio. Para una base de la imagen se toman las columnas de la matriz \textbf{original} situadas en posiciones pivote.
+\end{Note}
+
+\begin{ejemplo}
+Sea
+\[
+A=\begin{pmatrix}1&0&0&0\\0&0&1&0\\0&0&0&1\end{pmatrix}.
+\]
+De $Ax=0$ resulta $x_1=x_3=x_4=0$ y $x_2=t$. Así,
+\[
+\Ker(A)=\Span\{(0,1,0,0)\},\qquad \rg(A)=3,\quad \nul(A)=1.
+\]
+Como el rango es $3=\dim\R^3$, la transformación es sobreyectiva, pero no es inyectiva: todos los vectores $(0,t,0,0)$ llegan al cero. \emph{Una matriz con más columnas que filas necesariamente tiene núcleo no trivial}.
+\end{ejemplo}
+
+\begin{ejemplo}
+Para $D:\mathcal P_3\to\mathcal P_2$, $D(p)=p'$, se cumple $D(p)=0$ si y sólo si $p$ es constante. Por tanto,
+\[
+\Ker(D)=\Span\{1\},\quad \nul(D)=1.
+\]
+Todo $q(x)=a+bx+cx^2\in\mathcal P_2$ es la derivada de $p(x)=ax+\frac b2x^2+\frac c3x^3$. Luego $\Ima(D)=\mathcal P_2$, $\rg(D)=3$ y $1+3=\dim\mathcal P_3=4$.
+\end{ejemplo}
+%<<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>>
+\subsection*{Teorema fundamental del rango y la nulidad}
+%<<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>>
+\begin{teorema}[Rango--nulidad]
+Sea $T:V\to W$ una transformación lineal con $\dim V=n<\infty$. Entonces
+\[
+\boxed{\dim V=\dim\Ker(T)+\dim\Ima(T)}
+\qquad\text{o}\qquad\boxed{n=\nul(T)+\rg(T)}.
+\]
+\end{teorema}
+\begin{proof}
+Sea $(k_1,\ldots,k_r)$ una base del núcleo. Como estos vectores son independientes, pueden extenderse a una base $\mathcal B=(k_1,\ldots,k_r,v_1,\ldots,v_s)$ de $V$. Así, $n=r+s$.
+
+Demostraremos que $T(v_1),\ldots,T(v_s)$ es una base de $\Ima(T)$. Si $w\in\Ima(T)$, existe $x\in V$ con $w=T(x)$. Escribimos $x=\sum_i a_i k_i+\sum_j b_jv_j$. Como $T(k_i)=0$, se obtiene $w=\sum_j b_jT(v_j)$: generan la imagen.
+
+Si $\sum_j b_jT(v_j)=0$, entonces $\sum_j b_jv_j\in\Ker(T)$, así que ese vector también es combinación de los $k_i$. Por independencia de $\mathcal B$, todos los $b_j$ valen cero. Las imágenes son independientes. Luego $s=\dim\Ima(T)$ y $n=r+s$.
+\end{proof}
+
+%<<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>>
+%%\subsubsection*{Tres ejemplos graduados: aplicación del teorema rango--nulidad}
+%<<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>>
+\begin{ejemplo}
+Sea $A=\mat{1&2\\2&4}$. La segunda fila es el doble de la primera, así que $\rg(A)=1$. De $Ax=0$ resulta $x_1=-2x_2$ y, tomando $x_2=t$,
+\[\Ker(A)=\Span\{(-2,1)\},\qquad \nul(A)=1.\]
+El teorema se comprueba mediante $2=1+1$.
+\end{ejemplo}
+
+\begin{ejemplo}
+Sea
+\[A=\mat{1&0&1\\0&1&-1}:\R^3\to\R^2.\]
+Hay dos pivotes, por lo que $\rg(A)=2$. Para $Ax=0$:
+\[x_1=-x_3,\quad x_2=x_3\quad\Longrightarrow\quad
+\Ker(A)=\Span\{(-1,1,1)\}.\]
+Por tanto, $\nul(A)=1$ y $3=2+1$. La imagen llena $\R^2$, pero el núcleo impide la inyectividad.
+\end{ejemplo}
+
+\begin{ejemplo}
+Consideremos
+\[A=\mat{1&0&1&2&0\\0&1&-1&0&3\\1&1&0&2&3},\quad T:\R^5\to\R^3.\]
+Al sustituir $R_3\leftarrow R_3-R_1-R_2$ aparece una fila nula; las otras dos son independientes. Por tanto $\rg(A)=2$. El sistema $Ax=0$ es
+\[x_1+x_3+2x_4=0,\qquad x_2-x_3+3x_5=0.\]
+Sean $x_3=s$, $x_4=t$, $x_5=u$. Así, $x_1=-s-2t$, $x_2=s-3u$, y
+\[\Ker(A)=\Span\{(-1,1,1,0,0),(-2,0,0,1,0),(0,-3,0,0,1)\}.\]
+Hay tres parámetros independientes, de modo que $\nul(A)=3$ y $5=2+3$. Este ejemplo también explica por qué no basta contar las filas de una matriz para conocer su rango.
+\end{ejemplo}
+%<<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>>
+\subsection*{Inyectividad y suprayectividad}
+%<<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>>
+\begin{definicion}
+Una aplicación $T:V\to W$ es \emph{inyectiva} si $T(u)=T(v)$ implica $u=v$; es \emph{sobreyectiva} si $\Ima(T)=W$; es \emph{biyectiva} si cumple ambas propiedades.
+\end{definicion}
+\begin{teorema}[Criterios de linealidad y dimensión]
+Para una transformación lineal $T:V\to W$ con $\dim V=n$ y $\dim W=m$:
+\begin{enumerate}[label=\roman*)]
+\item $T$ es inyectiva si y sólo si $\Ker(T)=\{0\}$, equivalentemente $\rg(T)=n$.
+\item $T$ es sobreyectiva si y sólo si $\rg(T)=m$.
+\item Si $n=m$, inyectividad, sobreyectividad e invertibilidad son equivalentes.
+\end{enumerate}
+\end{teorema}
+\begin{proof}
+Si $T(u)=T(v)$, entonces $T(u-v)=0$. Por tanto, que dos vectores con la misma imagen deban ser iguales equivale a que el núcleo sea trivial. El criterio de rango se deduce de rango--nulidad. La sobreyectividad significa exactamente que la imagen tiene dimensión $m$. Cuando $n=m$, $\rg(T)=n$ es a la vez la condición de inyectividad y de sobreyectividad.
+\end{proof}
+
+\begin{ejemplo}
+Sea $T:\R^2\to\R^2$, $T(x,y)=(x+2y,2x+4y)$. Su matriz tiene segunda fila igual al doble de la primera, así que $\rg(T)=1<2$. Más aún,
+\[\Ker(T)=\Span\{(-2,1)\},\quad
+\Ima(T)=\Span\{(1,2)\}.\]
+Tiene núcleo no trivial y su imagen es una recta: no es inyectiva ni sobreyectiva.
+\end{ejemplo}
+
+\begin{ejemplo}
+Definamos $T:\R^2\to\R^3$ por $T(x,y)=(x,y,x+y)$. Si $T(x,y)=0$, las primeras dos coordenadas obligan a $x=y=0$. Luego $\Ker(T)=\{0\}$ y $T$ es inyectiva.
+Las columnas $(1,0,1)$ y $(0,1,1)$ son independientes, por lo que $\rg(T)=2$. Como $2<3=\dim\R^3$, no es sobreyectiva: por ejemplo $(0,0,1)$ no pertenece a su imagen.
+\end{ejemplo}
+
+\begin{ejemplo}
+Sea $T:\R^3\to\R^2$, $T(x,y,z)=(x+z,y)$. Su matriz es
+\[A=\mat{1&0&1\\0&1&0},\qquad \rg(A)=2=\dim\R^2.\]
+Por ello es sobreyectiva. En cambio, $T(x,y,z)=(0,0)$ equivale a $x=-z$ y $y=0$, con lo cual
+\[\Ker(T)=\Span\{(-1,0,1)\}\ne\{0\}.\]
+En consecuencia no es inyectiva; se comprueba $\nul(T)=3-2=1$.
+\end{ejemplo}
+%<<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>>
+\subsection*{Construcción de transformaciones lineales a partir del núcleo o la imagen}
+%<<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>><<>>==<<>>
+En los ejercicios anteriores partíamos de una transformación lineal y
+calculábamos su núcleo o imagen. Ahora resolveremos el problema inverso:
+\emph{construir una transformación lineal con un núcleo o una imagen
+prescritos}. En ambos casos puede haber infinitas respuestas correctas.
+
+Para toda transformación lineal $T:\R^3\to\R^3$ recordemos el teorema
+rango--nulidad:
+\[
+\dim\Ker(T)+\dim\Ima(T)=3.
+\]
+
+% ---------------------------------------------------------------------
+\begin{Ejer}[Núcleo prescrito; ejercicio 21 del texto]
+Encuentre una transformación lineal $T:\R^3\to\R^3$ tal que
+\[
+\Ker(T)=\bigl\{(x,y,z)\in\R^3:2x-y+z=0\bigr\}.
+\]
+\end{Ejer}
+
+\paragraph{Interpretar el núcleo prescrito.}
+Por definición,
+\[
+\Ker(T)=\{\mathbf v\in\R^3:T(\mathbf v)=\mathbf0\}.
+\]
+La ecuación $2x-y+z=0$ representa un plano que pasa por el origen de
+$\R^3$. Despejando $y$ obtenemos
+\[
+y=2x+z.
+\]
+En consecuencia,
+\[
+\begin{aligned}
+(x,y,z)&=(x,2x+z,z)\\
+       &=x(1,2,0)+z(0,1,1).
+\end{aligned}
+\]
+De aquí se deduce que
+\[
+\Ker(T)=\Span\{(1,2,0),(0,1,1)\}.
+\]
+Los dos vectores son linealmente independientes: si
+$a(1,2,0)+b(0,1,1)=\mathbf0$, la primera coordenada obliga a $a=0$
+y la tercera a $b=0$. Por tanto,
+\[
+\boxed{\dim\Ker(T)=2.}
+\]
+
+\paragraph{Determinar la dimensión de la imagen.}
+Por el teorema rango--nulidad,
+\[
+2+\dim\Ima(T)=3,
+\qquad\text{de donde}\qquad
+\boxed{\dim\Ima(T)=1.}
+\]
+La imagen buscada debe ser una recta por el origen.
+
+\paragraph{Construir una transformación.}
+Queremos que $T(x,y,z)=\mathbf0$ ocurra exactamente cuando
+$2x-y+z=0$. Una elección sencilla consiste en usar esa expresión
+como primera coordenada y hacer nulas las demás:
+\[
+\boxed{T(x,y,z)=(2x-y+z,\,0,\,0).}
+\]
+No se exige que la respuesta sea única; basta construir una
+transformación que cumpla la condición solicitada.
+
+\paragraph{Verificar que $T$ es lineal.}
+La transformación puede representarse mediante la matriz fija
+\[
+A=\begin{pmatrix}
+2&-1&1\\
+0&0&0\\
+0&0&0
+\end{pmatrix},
+\qquad
+T\begin{pmatrix}x\\y\\z\end{pmatrix}
+=A\begin{pmatrix}x\\y\\z\end{pmatrix}.
+\]
+Para $\mathbf u,\mathbf v\in\R^3$ y $a,b\in\R$,
+\[
+T(a\mathbf u+b\mathbf v)
+=A(a\mathbf u+b\mathbf v)
+=aA\mathbf u+bA\mathbf v
+=aT(\mathbf u)+bT(\mathbf v).
+\]
+Así, $T$ es lineal.
+
+\paragraph{Comprobar que el núcleo coincide exactamente con el indicado.}
+Para hallar el núcleo resolvemos $A\mathbf v=\mathbf0$:
+\[
+\begin{pmatrix}
+2&-1&1\\
+0&0&0\\
+0&0&0
+\end{pmatrix}
+\begin{pmatrix}x\\y\\z\end{pmatrix}
+=\begin{pmatrix}0\\0\\0\end{pmatrix}
+\quad\Longleftrightarrow\quad
+\begin{cases}
+2x-y+z=0,\\0=0,\\0=0.
+\end{cases}
+\]
+Por consiguiente,
+\[
+\boxed{\Ker(T)=\{(x,y,z)\in\R^3:2x-y+z=0\}.}
+\]
+Esto prueba ambas inclusiones: no hay vectores adicionales en el
+núcleo y todos los del plano indicado pertenecen a él.
+
+\paragraph{Calcular y comprobar la imagen.}
+La matriz $A$ tiene un solo pivote; por tanto, $\operatorname{rg}(A)=1$.
+Además,
+\[
+\begin{aligned}
+\Ima(T)
+&=\{(2x-y+z,0,0):(x,y,z)\in\R^3\}\\
+&=\{(t,0,0):t\in\R\}
+ =\Span\{(1,0,0)\}.
+\end{aligned}
+\]
+La igualdad se justifica porque $t=2x-y+z$ puede ser cualquier número
+real (basta tomar $x=t/2$, $y=z=0$). Finalmente,
+\[
+\underbrace{2}_{\dim\Ker(T)}+
+\underbrace{1}_{\dim\Ima(T)}=3.
+\]
+
+% ---------------------------------------------------------------------
+\begin{Ejer}
+Encuentre una transformación lineal $T:\R^3\to\R^3$ tal que
+\[
+\Ima(T)=\bigl\{(x,y,z)\in\R^3:3x+2y-5z=0\bigr\}.
+\]
+
+\paragraph{Interpretar geométricamente la imagen.}
+La ecuación $3x+2y-5z=0$ representa un plano por el origen de
+$\R^3$. Despejando la tercera coordenada,
+\[
+5z=3x+2y,
+\qquad
+z=\frac35x+\frac25y.
+\]
+Por tanto, los vectores del plano son precisamente los de la forma
+\[
+\left(x,y,\frac35x+\frac25y\right).
+\]
+
+\paragraph{Obtener una base del plano.}
+Escribimos cada vector del plano como combinación lineal:
+\[
+\left(x,y,\frac35x+\frac25y\right)
+=x\left(1,0,\frac35\right)
++y\left(0,1,\frac25\right).
+\]
+Así,
+\[
+\Ima(T)=\Span\left\{
+\left(1,0,\frac35\right),
+\left(0,1,\frac25\right)
+\right\}.
+\]
+Los generadores son linealmente independientes, porque sus dos
+primeras coordenadas obligan a que cualquier combinación nula
+tenga ambos coeficientes iguales a cero. Por ello,
+\[
+\boxed{\dim\Ima(T)=2.}
+\]
+
+\paragraph{Aplicar rango--nulidad.}
+Como el dominio tiene dimensión tres,
+\[
+\dim\Ker(T)+2=3,
+\qquad\text{por tanto}\qquad
+\boxed{\dim\Ker(T)=1.}
+\]
+Construiremos una transformación de rango dos, con una variable libre
+en el sistema homogéneo.
+
+\paragraph{Construir la transformación y su matriz.}
+La expresión obtenida para los vectores del plano sugiere
+\[
+T(x,y,z)=\left(x,y,\frac{3x+2y}{5}\right).
+\]
+Para evitar fracciones, podemos multiplicar las tres componentes
+por cinco sin alterar el plano imagen. Proponemos
+\[
+\boxed{T(x,y,z)=(5x,5y,3x+2y).}
+\]
+La matriz asociada respecto de las bases canónicas es
+\[
+\boxed{
+A=\begin{pmatrix}
+5&0&0\\
+0&5&0\\
+3&2&0
+\end{pmatrix}.}
+\]
+Como $T(\mathbf v)=A\mathbf v$ para una matriz fija, $T$ es lineal.
+La tercera columna nula anticipa la existencia de una variable libre.
+
+\paragraph{Demostrar que cada imagen pertenece al plano.}
+Sea
+\[
+(u,v,w)=T(x,y,z)=(5x,5y,3x+2y).
+\]
+Entonces
+\[
+\begin{aligned}
+3u+2v-5w
+&=3(5x)+2(5y)-5(3x+2y)\\
+&=15x+10y-15x-10y\\
+&=0.
+\end{aligned}
+\]
+Por consiguiente,
+\[
+\Ima(T)\subseteq\{(u,v,w)\in\R^3:3u+2v-5w=0\}.
+\]
+Es importante advertir que esta inclusión no basta por sí sola para
+demostrar la igualdad solicitada.
+
+\paragraph{Demostrar que todo vector del plano es una imagen.}
+Tomemos cualquier $(a,b,c)\in\R^3$ que satisfaga
+\[
+3a+2b-5c=0
+\quad\Longleftrightarrow\quad
+c=\frac{3a+2b}{5}.
+\]
+Para encontrar una preimagen resolvemos
+\[
+T(x,y,z)=(a,b,c),
+\]
+que equivale al sistema
+\[
+\begin{cases}
+5x=a,\\
+5y=b,\\
+3x+2y=c.
+\end{cases}
+\]
+Las dos primeras ecuaciones dan
+\[
+x=\frac a5,\qquad y=\frac b5.
+\]
+Al sustituir en la tercera,
+\[
+3\left(\frac a5\right)+2\left(\frac b5\right)
+=\frac{3a+2b}{5}=c.
+\]
+La ecuación se cumple por la condición de pertenencia al plano, y
+$z$ puede tomar cualquier valor. Por tanto, todo vector del plano
+tiene una preimagen y hemos probado la inclusión inversa:
+\[
+\{(u,v,w)\in\R^3:3u+2v-5w=0\}\subseteq\Ima(T).
+\]
+Con ambas inclusiones se concluye que
+\[
+\boxed{\Ima(T)=\{(u,v,w)\in\R^3:3u+2v-5w=0\}.}
+\]
+
+\paragraph{Determinar el núcleo de la transformación.}
+Resolvemos
+\[
+\begin{pmatrix}
+5&0&0\\
+0&5&0\\
+3&2&0
+\end{pmatrix}
+\begin{pmatrix}x\\y\\z\end{pmatrix}
+=\begin{pmatrix}0\\0\\0\end{pmatrix},
+\]
+es decir,
+\[
+\begin{cases}
+5x=0,\\
+5y=0,\\
+3x+2y=0.
+\end{cases}
+\]
+Las dos primeras ecuaciones implican $x=y=0$, y la tercera se
+satisface automáticamente. La variable $z$ queda libre; si $z=t$,
+\[
+(x,y,z)=(0,0,t)=t(0,0,1).
+\]
+Por ello,
+\[
+\boxed{\Ker(T)=\Span\{(0,0,1)\}.}
+\]
+La comprobación de rango--nulidad es
+\[
+\underbrace{1}_{\dim\Ker(T)}+
+\underbrace{2}_{\dim\Ima(T)}=3.
+\]
+\end{Ejer}
+%<<==>><<==>><<==>><<==>><<==>><<==>><<==>><<==>>
+\section{Cambio de base y matrices de transición}
+%<<==>><<==>><<==>><<==>><<==>><<==>><<==>><<==>>
+%<<==>><<==>><<==>><<==>><<==>><<==>><<==>><<==>>
+\subsection*{De coordenadas en una base a coordenadas canónicas}
+%<<==>><<==>><<==>><<==>><<==>><<==>><<==>><<==>>
+Sea $\mathcal B=(b_1,\ldots,b_n)$ una base de $\R^n$. Definimos su \emph{matriz de base} mediante
+\[
+P_{\mathcal B}=\begin{pmatrix}|&&|\\b_1&\cdots&b_n\\|&&|\end{pmatrix}.
+\]
+Sus columnas están escritas en coordenadas canónicas. Por la definición de coordenadas,
+\[
+\boxed{v=P_{\mathcal B}[v]_{\mathcal B}},\qquad
+\boxed{[v]_{\mathcal B}=P_{\mathcal B}^{-1}v}.
+\]
+La inversa existe porque las columnas forman una base.
+
+\begin{ejemplo}[Conversión de coordenadas a canónicas]
+Si $\mathcal B=((1,1),(1,-1))$, entonces
+\[
+P_{\mathcal B}=\mat{1&1\\1&-1},\qquad
+P_{\mathcal B}^{-1}=\frac12\mat{1&1\\1&-1}.
+\]
+Para $[v]_{\mathcal B}=(3,1)^t$ obtenemos
+\[
+v=P_{\mathcal B}\mat{3\\1}=\mat{4\\2}.
+\]
+\end{ejemplo}
+%<<==>><<==>><<==>><<==>><<==>><<==>><<==>><<==>>
+\subsection*{Matrices de cambio de base: notación que evita confusiones}
+%<<==>><<==>><<==>><<==>><<==>><<==>><<==>><<==>>
+
+Si $\mathcal B$ y $\mathcal C$ son dos bases del mismo $\R^n$, queremos calcular $[v]_{\mathcal C}$ a partir de $[v]_{\mathcal B}$. Como
+\[
+v=P_{\mathcal B}[v]_{\mathcal B}=P_{\mathcal C}[v]_{\mathcal C},
+\]
+resulta
+\[
+\boxed{[v]_{\mathcal C}=\underbrace{P_{\mathcal C}^{-1}P_{\mathcal B}}_{P_{\mathcal C\leftarrow\mathcal B}}[v]_{\mathcal B}.}
+\]
+La matriz $P_{\mathcal C\leftarrow\mathcal B}$ se llama \emph{matriz de cambio de base (o transición) de $\mathcal B$ a $\mathcal C$}. La dirección se indica siempre con la flecha.
+
+\begin{proposicion}[La vuelta y la composición de cambios de base]
+Para bases $\mathcal B,\mathcal C,\mathcal D$ del mismo espacio,
+\[
+P_{\mathcal B\leftarrow\mathcal C}=(P_{\mathcal C\leftarrow\mathcal B})^{-1},
+\qquad
+P_{\mathcal D\leftarrow\mathcal B}=P_{\mathcal D\leftarrow\mathcal C}P_{\mathcal C\leftarrow\mathcal B}.
+\]
+\end{proposicion}
+\begin{proof}
+Basta sustituir las definiciones y cancelar factores intermedios:
+$P_{\mathcal D}^{-1}P_{\mathcal C}\,P_{\mathcal C}^{-1}P_{\mathcal B}=P_{\mathcal D}^{-1}P_{\mathcal B}$.
+\end{proof}
+
+%<<==>><<==>><<==>><<==>><<==>><<==>><<==>><<==>>
+\begin{ejemplo}
+Sea $\mathcal B=((1,1),(1,-1))$ y $\mathcal E=((1,0),(0,1))$. Se tiene
+\[P_{\mathcal E\leftarrow\mathcal B}=\mat{1&1\\1&-1},\quad
+P_{\mathcal B\leftarrow\mathcal E}=\frac12\mat{1&1\\1&-1}.\]
+Si $[v]_{\mathcal B}=(3,1)^t$, entonces $[v]_{\mathcal E}=(4,2)^t$. Al multiplicar por la matriz inversa regresamos a $(3,1)^t$. La matriz inversa invierte el sentido del cambio de coordenadas.
+\end{ejemplo}
+
+\begin{ejemplo}
+Tomemos $\mathcal B=((1,0),(1,1))$ y $\mathcal C=((1,1),(0,1))$. Sus matrices son
+\[P_{\mathcal B}=\mat{1&1\\0&1},\qquad
+P_{\mathcal C}=\mat{1&0\\1&1},\quad
+P_{\mathcal C}^{-1}=\mat{1&0\\-1&1}.\]
+Así,
+\[P_{\mathcal C\leftarrow\mathcal B}
+=P_{\mathcal C}^{-1}P_{\mathcal B}=\mat{1&1\\-1&0}.\]
+Para $[v]_{\mathcal B}=(2,3)^t$ resulta $v=(5,3)$ y $[v]_{\mathcal C}=(5,-2)^t$. La comprobación es $5(1,1)-2(0,1)=(5,3)$.
+\end{ejemplo}
+\begin{ejemplo}
+Sean $\mathcal B=(e_1,e_2,(1,1,1))$, $\mathcal C=\mathcal E$ y $\mathcal D=(e_1,(1,1,0),e_3)$. Entonces
+\[P_{\mathcal C\leftarrow\mathcal B}=\mat{1&0&1\\0&1&1\\0&0&1},\quad
+P_{\mathcal D\leftarrow\mathcal C}=\mat{1&-1&0\\0&1&0\\0&0&1}.\]
+Multiplicando en el orden correcto,
+\[P_{\mathcal D\leftarrow\mathcal B}=\mat{1&-1&0\\0&1&1\\0&0&1}.\]
+Para $[v]_{\mathcal B}=(2,-1,3)^t$, tenemos $v=(5,2,3)$; por la matriz de transición obtenemos $[v]_{\mathcal D}=(3,2,3)^t$. En efecto, $3e_1+2(1,1,0)+3e_3=(5,2,3)$.
+\end{ejemplo}
+
+\begin{ejemplo}
+Tomemos $\mathcal B=((1,1),(1,-1))$ y $\mathcal C=((1,0),(1,1))$. Entonces
+\[
+P_{\mathcal B}=\mat{1&1\\1&-1},\quad
+P_{\mathcal C}=\mat{1&1\\0&1},\quad
+P_{\mathcal C}^{-1}=\mat{1&-1\\0&1}.
+\]
+Por lo tanto,
+\[
+\boxed{P_{\mathcal C\leftarrow\mathcal B}=P_{\mathcal C}^{-1}P_{\mathcal B}
+=\mat{0&2\\1&-1}}.
+\]
+Para $v=(4,2)$, teníamos $[v]_{\mathcal B}=(3,1)^t$, de manera que
+\[
+[v]_{\mathcal C}=\mat{0&2\\1&-1}\mat{3\\1}=\mat{2\\2}.
+\]
+Y, efectivamente, $2(1,0)+2(1,1)=(4,2)$.
+\end{ejemplo}
+%<<==>><<==>><<==>><<==>><<==>><<==>><<==>><<==>>
+\subsection*{Visualización de lo que realmente cambia}
+%<<==>><<==>><<==>><<==>><<==>><<==>><<==>><<==>>
+\begin{center}
+\begin{tikzpicture}[>=Stealth, every node/.style={font=\small}]
+\node[draw,rounded corners=2pt,minimum width=3.2cm,minimum height=.75cm] (v) at (0,0) {Vector $v\in\R^n$};
+\node[draw,rounded corners=2pt,minimum width=3.3cm,minimum height=.75cm] (b) at (-3,-1.8) {Coordenadas $[v]_{\mathcal B}$};
+\node[draw,rounded corners=2pt,minimum width=3.3cm,minimum height=.75cm] (c) at (3,-1.8) {Coordenadas $[v]_{\mathcal C}$};
+\draw[->] (b.north east) -- node[above left] {$P_{\mathcal B}$} (v.south west);
+\draw[->] (v.south east) -- node[above right] {$P_{\mathcal C}^{-1}$} (c.north west);
+\draw[->] (b.east) -- node[below] {$P_{\mathcal C\leftarrow\mathcal B}$} (c.west);
+\end{tikzpicture}
+\end{center}
+\textbf{Advertencia.} Cambiar la base no rota, desplaza ni modifica el vector del espacio original: sólo cambia la lista de números usada para describirlo.
+%<<==>><<==>><<==>><<==>><<==>><<==>><<==>><<==>>
+\subsection*{Cambio de base de una transformación lineal}
+%<<==>><<==>><<==>><<==>><<==>><<==>><<==>><<==>>
+Supongamos $T:\R^n\to\R^m$ y que $A$ es su matriz en bases canónicas. Sean $\mathcal B$ una base del dominio y $\mathcal C$ una base del codominio. Por una parte,
+\[
+T(v)=Av=A P_{\mathcal B}[v]_{\mathcal B}.
+\]
+Por otra, $[T(v)]_{\mathcal C}=P_{\mathcal C}^{-1}T(v)$. Sustituyendo:
+\[
+\boxed{[T]_{\mathcal C\leftarrow\mathcal B}=P_{\mathcal C}^{-1} A P_{\mathcal B}.}
+\]
+Esta ecuación resume la función de \emph{las dos} bases: $P_{\mathcal B}$ interpreta las coordenadas de entrada; $A$ transforma el vector; $P_{\mathcal C}^{-1}$ expresa el resultado en coordenadas de salida.
+
+
+\begin{ejemplo}
+Sea $T:\R^2\to\R^2$ con matriz canónica $A=\mat{2&0\\0&3}$. Tomemos $\mathcal B=((1,1),(0,1))$ como base del dominio y la base canónica en el codominio. Entonces
+\[[T]_{\mathcal E\leftarrow\mathcal B}=A P_{\mathcal B}
+=\mat{2&0\\0&3}\mat{1&0\\1&1}
+=\mat{2&0\\3&3}.\]
+Si $[v]_{\mathcal B}=(1,2)^t$, entonces $v=(1,3)$, y ambas rutas dan $T(v)=(2,9)$.
+\end{ejemplo}
+
+\begin{ejemplo}
+Sea $T(x,y)=(-y,x)$, es decir $A=\mat{0&-1\\1&0}$. Usemos $\mathcal B=((1,1),(1,-1))$ y $\mathcal C=((1,0),(1,1))$. Así,
+\[[T]_{\mathcal C\leftarrow\mathcal B}
+=\mat{1&-1\\0&1}\mat{0&-1\\1&0}\mat{1&1\\1&-1}
+=\mat{-2&0\\1&1}.\]
+Para $[v]_{\mathcal B}=(2,1)^t$, obtenemos $v=(3,1)$; su rotación es $(-1,3)$, que tiene coordenadas $(-4,3)^t$ en $\mathcal C$. También
+\[\mat{-2&0\\1&1}\mat{2\\1}=\mat{-4\\3}.\]
+\end{ejemplo}
+
+\begin{ejemplo}
+Sea $T:\R^3\to\R^2$ con matriz canónica $A=\mat{1&1&0\\0&1&1}$. Tomemos
+\[\mathcal B=(e_1,e_2,(1,1,1)),\qquad \mathcal C=((1,1),(1,-1)).\]
+Entonces $P_{\mathcal B}=\mat{1&0&1\\0&1&1\\0&0&1}$ y
+$P_{\mathcal C}^{-1}=\tfrac12\mat{1&1\\1&-1}$. Primero calculamos
+\[AP_{\mathcal B}=\mat{1&1&2\\0&1&2};\]
+después expresamos sus columnas en $\mathcal C$:
+\[[T]_{\mathcal C\leftarrow\mathcal B}=P_{\mathcal C}^{-1}AP_{\mathcal B}
+=\mat{\frac12&1&2\\\frac12&0&0}.\]
+Tomando $[v]_{\mathcal B}=(2,-1,1)^t$, la matriz produce $(2,1)^t$. La comprobación independiente es $v=(3,0,1)$, $T(v)=(3,1)=2(1,1)+(1,-1)$.
+\end{ejemplo}
+
+\begin{ejemplo}
+Recuperemos $T(x,y)=(2x+y,x-y)$, con
+$A=\mat{2&1\\1&-1}$ y las bases anteriores. Entonces
+\[
+\begin{aligned}
+[T]_{\mathcal C\leftarrow\mathcal B}
+&=\mat{1&-1\\0&1}\mat{2&1\\1&-1}\mat{1&1\\1&-1}\\
+&=\mat{3&-1\\0&2}.
+\end{aligned}
+\]
+Es la misma matriz que habíamos construido a partir de $T(b_1)$ y $T(b_2)$: los dos procedimientos deben coincidir.
+\end{ejemplo}
+%<<==>><<==>><<==>><<==>><<==>><<==>><<==>><<==>>
+\subsection*{Semejanza: una transformación del mismo espacio en bases distintas}
+%<<==>><<==>><<==>><<==>><<==>><<==>><<==>><<==>>
+Cuando $T:\R^n\to\R^n$ y usamos \emph{una misma base $\mathcal B$} para el dominio y el codominio, su matriz en esa base es
+\[
+\boxed{A_{\mathcal B}=P_{\mathcal B}^{-1} A P_{\mathcal B}}.
+\]
+Decimos que $A$ y $A_{\mathcal B}$ son \emph{semejantes}. Describen la misma transformación en diferentes coordenadas. En particular tienen el mismo determinante, rango y polinomio característico. No debe confundirse esta fórmula con $P_{\mathcal C}^{-1} A P_{\mathcal B}$, que permite bases \emph{diferentes} de entrada y salida.
+
+\begin{ejemplo}
+Sea $A=2I_2$ y cualquier base $\mathcal B$ de $\R^2$. Como $A$ conmuta con toda matriz,
+\[A_{\mathcal B}=P_{\mathcal B}^{-1}(2I_2)P_{\mathcal B}=2I_2.\]
+La transformación es duplicar todos los vectores, operación que tiene las mismas coordenadas en cualquier base si usamos esa base tanto a la entrada como a la salida.
+\end{ejemplo}
+
+\begin{ejemplo}
+Para $A=\mat{2&0\\0&3}$ y $\mathcal B=((1,1),(0,1))$, se tiene
+\[P_{\mathcal B}=\mat{1&0\\1&1},\quad P_{\mathcal B}^{-1}=\mat{1&0\\-1&1}.\]
+Luego
+\[A_{\mathcal B}=P_{\mathcal B}^{-1}AP_{\mathcal B}
+=\mat{2&0\\1&3}.\]
+Aunque cambió la apariencia de la matriz, ambas tienen determinante $6$ y representan la misma aplicación con coordenadas diferentes.
+\end{ejemplo}
+
+\begin{ejemplo}
+Tomemos $A=\mat{1&1\\0&1}$ y $\mathcal B=((1,0),(1,1))$. Entonces
+\[P_{\mathcal B}=\mat{1&1\\0&1},\quad P_{\mathcal B}^{-1}=\mat{1&-1\\0&1},\]
+y un cálculo directo da
+\[A_{\mathcal B}=P_{\mathcal B}^{-1}AP_{\mathcal B}=\mat{1&1\\0&1}=A.\]
+Este caso muestra que una transformación puede quedar con la misma matriz en dos bases distintas sin que ello implique que las bases coincidan; ocurre aquí porque $A=P_{\mathcal B}$ conmuta con $P_{\mathcal B}$.
+\end{ejemplo}
+%<<==>><<==>><<==>><<==>><<==>><<==>><<==>><<==>>
+\section{Composición, inversas e isomorfismos}
+%<<==>><<==>><<==>><<==>><<==>><<==>><<==>><<==>>
+%<<==>><<==>><<==>><<==>><<==>><<==>><<==>><<==>>
+\subsection*{Composición de aplicaciones y producto matricial}
+%<<==>><<==>><<==>><<==>><<==>><<==>><<==>><<==>>
+Si $T:V\to W$ y $S:W\to U$ son lineales, la composición $S\circ T:V\to U$, dada por $(S\circ T)(v)=S(T(v))$, también es lineal.
+
+\begin{teorema}[Matriz de una composición]
+Sean $\mathcal B,\mathcal C,\mathcal D$ bases de $V,W,U$, respectivamente. Entonces
+\[
+\boxed{[S\circ T]_{\mathcal D\leftarrow\mathcal B}=
+[S]_{\mathcal D\leftarrow\mathcal C}[T]_{\mathcal C\leftarrow\mathcal B}.}
+\]
+En particular, en bases canónicas la matriz de la composición es el producto de las matrices en el orden correspondiente.
+\end{teorema}
+\begin{proof}
+La primera matriz convierte $[v]_{\mathcal B}$ en $[T(v)]_{\mathcal C}$; la segunda convierte estas coordenadas en $[S(T(v))]_{\mathcal D}$. Multiplicando se obtiene la identidad para todo vector de coordenadas y, por tanto, la igualdad de matrices.
+\end{proof}
+
+
+\begin{ejemplo}
+Sean $T(x,y)=(x+y,y)$ y $S(u,v)=(u,2v)$. Sus matrices canónicas son
+\[A=\mat{1&1\\0&1},\qquad B=\mat{1&0\\0&2}.\]
+La matriz de $S\circ T$ es $BA=\mat{1&1\\0&2}$; por eso
+\[(S\circ T)(1,2)=(3,4).\]
+En efecto, $T(1,2)=(3,2)$ y después $S(3,2)=(3,4)$.
+\end{ejemplo}
+
+\begin{ejemplo}
+Tomemos $T:\R^3\to\R^2$, $T(x,y,z)=(x+z,y-z)$, y $S:\R^2\to\R^3$, $S(u,v)=(u,v,u+v)$. Entonces
+\[A=\mat{1&0&1\\0&1&-1},\quad B=\mat{1&0\\0&1\\1&1},\]
+\[BA=\mat{1&0&1\\0&1&-1\\1&1&0}.\]
+Para $(1,2,3)$: $T(1,2,3)=(4,-1)$ y $S(4,-1)=(4,-1,3)$, coincidiendo con el producto $BA(1,2,3)^t$.
+\end{ejemplo}
+
+\begin{ejemplo}
+Sean $\mathcal B,\mathcal C,\mathcal D$ bases de $V,W,U$, respectivamente, y supongamos que
+\[[T]_{\mathcal C\leftarrow\mathcal B}=M=\mat{1&2\\0&1},\quad
+[S]_{\mathcal D\leftarrow\mathcal C}=N=\mat{2&-1\\1&3}.\]
+La matriz asociada a la composición es
+\[[S\circ T]_{\mathcal D\leftarrow\mathcal B}=NM
+=\mat{2&3\\1&5}.\]
+Si $[v]_{\mathcal B}=(1,-1)^t$, primero $[T(v)]_{\mathcal C}=M(1,-1)^t=(-1,-1)^t$ y después $[S(T(v))]_{\mathcal D}=N(-1,-1)^t=(-1,-4)^t$. El producto único $NM(1,-1)^t$ da exactamente el mismo resultado.
+\end{ejemplo}
+
+\begin{ejemplo}
+Sean $T:\R^3\to\R^2$, $T(x,y,z)=(x+2y-z,3x+z)$, y $S:\R^2\to\R^2$, $S(u,v)=(u+v,2v)$. Sus matrices canónicas son
+\[
+A=\mat{1&2&-1\\3&0&1},\qquad B=\mat{1&1\\0&2}.
+\]
+La matriz de $S\circ T$ es
+\[
+BA=\mat{1&1\\0&2}\mat{1&2&-1\\3&0&1}=\mat{4&2&0\\6&0&2}.
+\]
+Así, $(S\circ T)(x,y,z)=(4x+2y,6x+2z)$. En general, $BA$ no puede cambiarse por $AB$; aquí $AB$ ni siquiera está definido.
+\end{ejemplo}
+%<<==>><<==>><<==>><<==>><<==>><<==>><<==>><<==>>
+\subsection*{Transformaciones invertibles e isomorfismos}
+%<<==>><<==>><<==>><<==>><<==>><<==>><<==>><<==>>
+
+\begin{definicion}[Inversa e isomorfismo]
+Una transformación lineal $T:V\to W$ es un \emph{isomorfismo} si es biyectiva. Entonces existe una transformación lineal inversa $T^{-1}:W\to V$ tal que $T^{-1}(T(v))=v$ y $T(T^{-1}(w))=w$.
+\end{definicion}
+
+\begin{teorema}[Criterios para una matriz cuadrada]
+Para $A\in M_{n\times n}(\R)$ son equivalentes: $A$ es invertible; $\det A\ne0$; $\rg(A)=n$; $\Ker(A)=\{0\}$; sus columnas forman una base de $\R^n$; la transformación $x\mapsto Ax$ es un isomorfismo.
+\end{teorema}
+
+\begin{ejemplo}
+Sea $A=\mat{2&0\\0&-3}$. Como $\det A=-6\ne0$, la transformación $T(x,y)=(2x,-3y)$ es invertible.
+Su inversa es
+\[T^{-1}(u,v)=\left(\frac u2,-\frac v3\right),\quad
+A^{-1}=\mat{\frac12&0\\0&-\frac13}.\]
+El rango es $2$ y el kernel es trivial: todos los criterios del teorema coinciden.
+\end{ejemplo}
+
+\begin{ejemplo}
+Sea $A=\mat{1&2\\2&4}$. Como $\det A=4-4=0$ y
+\[A\mat{-2\\1}=\mat{0\\0},\]
+la transformación no es inyectiva. Su rango es $1$, y por tanto sus columnas no forman una base de $\R^2$. No existe $A^{-1}$; resolver $Ax=b$ no siempre tendrá solución única.
+\end{ejemplo}
+
+\begin{ejemplo}
+Tomemos
+\[A=\mat{1&1&0\\0&1&1\\0&0&2}.\]
+Es triangular y $\det A=1\cdot1\cdot2=2\ne0$. Para encontrar la inversa, resolvemos
+\[x_1+x_2=b_1,\quad x_2+x_3=b_2,\quad 2x_3=b_3.\]
+De abajo hacia arriba, $x_3=b_3/2$, $x_2=b_2-b_3/2$ y $x_1=b_1-b_2+b_3/2$. Así
+\[A^{-1}=\mat{1&-1&\frac12\\0&1&-\frac12\\0&0&\frac12}.\]
+Esta fórmula ilustra el teorema sin calcular nueve cofactores: la no anulación del determinante garantiza que todos los pivotes necesarios existen.
+\end{ejemplo}
+
+\begin{ejemplo}
+Sea $T(x,y)=(2x+y,x-y)$. Si $(u,v)=T(x,y)$, entonces
+\[
+u=2x+y,\qquad v=x-y.
+\]
+De la segunda ecuación, $y=x-v$; sustituyendo en la primera, $u=3x-v$, así que $x=(u+v)/3$ y $y=(u-2v)/3$. Por lo tanto,
+\[
+\boxed{T^{-1}(u,v)=\left(\frac{u+v}{3},\frac{u-2v}{3}\right)}.
+\]
+Su matriz es $A^{-1}=\frac13\mat{1&1\\1&-2}$; puede comprobarse que $AA^{-1}=I_2$.
+\end{ejemplo}
+
+\begin{observacion}[Inversa en bases no canónicas]
+Si $T:V\to W$ es un isomorfismo, entonces
+\[
+[T^{-1}]_{\mathcal B\leftarrow\mathcal C}=
+\bigl([T]_{\mathcal C\leftarrow\mathcal B}\bigr)^{-1}.
+\]
+Cambian de lugar las bases porque el dominio de la inversa es el codominio de la transformación original.
+\end{observacion}
+%<<==>><<==>><<==>><<==>><<==>><<==>><<==>><<==>>
+\section{Transformaciones geométricas y aplicaciones}
+%<<==>><<==>><<==>><<==>><<==>><<==>><<==>><<==>>
+%<<==>><<==>><<==>><<==>><<==>><<==>><<==>><<==>>
+\subsection*{Reflexiones, escalas y proyecciones}
+%<<==>><<==>><<==>><<==>><<==>><<==>><<==>><<==>>
+Las reglas geométricas siguientes son transformaciones lineales de $\R^2$:
+\[
+\begin{array}{@{}ll@{}}
+\text{Reflexión respecto del eje }x:&\mat{1&0\\0&-1},\\[3pt]
+\text{Reflexión respecto del eje }y:&\mat{-1&0\\0&1},\\[3pt]
+\text{Reflexión respecto de }y=x:&\mat{0&1\\1&0},\\[3pt]
+\text{Escala horizontal y vertical:}&\mat{a&0\\0&b},\\[3pt]
+\text{Proyección sobre el eje }x:&\mat{1&0\\0&0}.
+\end{array}
+\]
+Una escala con $0<|a|<1$ contrae horizontalmente y con $|a|>1$ dilata. La proyección tiene núcleo igual al eje $y$ e imagen igual al eje $x$, ambas de dimensión $1$. Por ello no es invertible.
+%<<==>><<==>><<==>><<==>><<==>><<==>><<==>><<==>>
+\subsection*{Rotación en el plano}
+%<<==>><<==>><<==>><<==>><<==>><<==>><<==>><<==>>
+Consideremos $v=(x,y)$, de longitud $r$, que forma un ángulo $\alpha$ con el eje $x$. Sus componentes son $x=r\cos\alpha$, $y=r\sin\alpha$. Después de girarlo $\theta$ en sentido antihorario, la longitud es la misma y el ángulo es $\alpha+\theta$:
+\[
+x'=r\cos(\alpha+\theta),\quad y'=r\sin(\alpha+\theta).
+\]
+Aplicando las identidades trigonométricas de suma:
+\[
+\begin{aligned}
+x'&=r(\cos\alpha\cos\theta-\sin\alpha\sin\theta)
+=x\cos\theta-y\sin\theta,\\
+y'&=r(\sin\alpha\cos\theta+\cos\alpha\sin\theta)
+=x\sin\theta+y\cos\theta.
+\end{aligned}
+\]
+La matriz de rotación es, en consecuencia,
+\[
+\boxed{R_\theta=\mat{\cos\theta&-\sin\theta\\\sin\theta&\cos\theta}}.
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=.88,>=Stealth]
+\draw[->](-2.3,0)--(4.2,0)node[right]{$x$};
+\draw[->](0,-.5)--(0,3.55)node[above]{$y$};
+\draw[very thick,->] (0,0)--(3,1.5) node[right]{$v=(x,y)$};
+\draw[very thick,->] (0,0)--(-1.5,3) node[above]{$R_\theta v=(x',y')$};
+\draw[dashed] (3,1.5)--(3,0);
+\draw[dashed] (-1.5,3)--(-1.5,0);
+\draw (0.85,0) arc (0:26.565:.85);
+\node at (1.06,.23) {$\alpha$};
+\draw (1.32,0) arc (0:116.565:1.32);
+\node at (1.05,1.25) {$\alpha+\theta$};
+\draw[->] (1.6,.8) arc (26.565:116.565:1.78885);
+\node at (.15,1.84) {$\theta$};
+\end{tikzpicture}
+\end{center}
+
+\begin{ejemplo}[Rotación de $90^\circ$]
+Como $\cos(90^\circ)=0$ y $\sin(90^\circ)=1$,
+\[
+R_{90^\circ}=\mat{0&-1\\1&0},\qquad
+R_{90^\circ}\mat{3\\2}=\mat{-2\\3}.
+\]
+Las longitudes coinciden: $\sqrt{3^2+2^2}=\sqrt{(-2)^2+3^2}=\sqrt{13}$.
+\end{ejemplo}
+\begin{proposicion}[Las rotaciones preservan distancias y ángulos]
+Para todo $\theta$, $R_\theta^{t}R_\theta=I$. En consecuencia, para $u,v\in\R^2$,
+\[
+(R_\theta u)\cdot(R_\theta v)=u\cdot v,
+\quad \|R_\theta u\|=\|u\|.
+\]
+Además $\det(R_\theta)=1$.
+\end{proposicion}
+\begin{proof}
+Al multiplicar $R_\theta^tR_\theta$ las entradas diagonales se vuelven $\cos^2\theta+\sin^2\theta=1$ y las no diagonales son cero. Así,
+$(R_\theta u)^t(R_\theta v)=u^tR_\theta^tR_\theta v=u^tv$. El determinante vale $\cos^2\theta+\sin^2\theta=1$.
+\end{proof}
+
+
+%\subsubsection*{Tres ejemplos graduados: una rotación preserva producto punto y longitud}
+\begin{ejemplo}
+Tomemos $v=(2,0)$ y $\theta=30^\circ$. Entonces
+\[R_{30^\circ}\mat{2\\0}=\mat{\sqrt3\\1}.\]
+Las longitudes son iguales porque $\|(2,0)\|=2$ y
+$\|(\sqrt3,1)\|=\sqrt{3+1}=2$. El vector giró pero no cambió su magnitud.
+\end{ejemplo}
+
+\begin{ejemplo}
+Sean $u=(1,2)$ y $v=(2,-1)$. Originalmente $u\cdot v=2-2=0$, así que son perpendiculares.
+Tras una rotación de $90^\circ$,
+\[R_{90^\circ}u=(-2,1),\quad R_{90^\circ}v=(1,2).\]
+Su producto punto sigue siendo $(-2)(1)+(1)(2)=0$. La rotación conserva el ángulo recto.
+\end{ejemplo}
+
+\begin{ejemplo}
+Las identidades de suma de ángulos implican $R_{\alpha}R_{\beta}=R_{\alpha+\beta}$. En particular,
+\[R_{30^\circ}R_{60^\circ}=R_{90^\circ}=\mat{0&-1\\1&0}.\]
+Como $\det R_{30^\circ}=\det R_{60^\circ}=1$, la composición también tiene determinante $1$. Además,
+\[(R_{30^\circ}R_{60^\circ})^t(R_{30^\circ}R_{60^\circ})
+=R_{60^\circ}^{t}R_{30^\circ}^{t}R_{30^\circ}R_{60^\circ}=I.\]
+Por tanto la composición de dos rotaciones preserva longitudes, ángulos y orientación. Obsérvese que preservar longitud es una propiedad de ortogonalidad, mientras que el signo positivo del determinante asegura preservar la orientación.
+\end{ejemplo}
+
+
+\begin{ejemplo}
+Definimos $T:\R^2\to\R^2$ por $T(x,y)=(x,-y)$.
+
+\textbf{Linealidad.} Para $u=(u_1,u_2)$, $v=(v_1,v_2)$ y
+$a,b\in\R$,
+\[
+T(au+bv)=(au_1+bv_1,-au_2-bv_2)=aT(u)+bT(v).
+\]
+\textbf{Matriz canónica.} Como $T(e_1)=(1,0)$ y
+$T(e_2)=(0,-1)$,
+\[
+\boxed{A=\mat{1&0\\0&-1}}.
+\]
+\textbf{Geometría y propiedades.} Por ejemplo,
+$T(2,3)=(2,-3)$: el punto se refleja a través del eje $x$.
+Si $T(x,y)=(0,0)$, entonces $x=y=0$, así que
+$\Ker T=\{(0,0)\}$ y $\Ima T=\R^2$.
+Por tanto $\rg T=2$, $\nul T=0$ y $T$ es invertible.
+Además $\|T(x,y)\|^2=x^2+(-y)^2=x^2+y^2$;
+la reflexión conserva las longitudes, aunque invierte la orientación
+($\det A=-1$).
+\end{ejemplo}
+
+\begin{ejemplo}
+Sea $L=\Span\{(1,1)\}$. Para $v=(x,y)$,
+la proyección ortogonal sobre $L$ es
+\[
+T(v)=\frac{v\cdot(1,1)}{(1,1)\cdot(1,1)}(1,1)
+=\left(\frac{x+y}{2},\frac{x+y}{2}\right).
+\]
+\textbf{Matriz.} La fórmula es lineal y
+\[
+\boxed{A=\frac12\mat{1&1\\1&1}}.
+\]
+\textbf{Imagen y núcleo.} Como $T(x,y)$ siempre tiene
+las dos componentes iguales,
+$\Ima T=\Span\{(1,1)\}$. Para encontrar el núcleo,
+resolvemos $x+y=0$, es decir,
+$\Ker T=\Span\{(1,-1)\}$. Así,
+\[
+\boxed{\rg T=1,\quad\nul T=1,\quad 1+1=2.}
+\]
+\textbf{Interpretación.} Por ejemplo,
+$T(4,2)=(3,3)$. Su diferencia $(4,2)-(3,3)=(1,-1)$
+es perpendicular a la recta, pues $(1,-1)\cdot(1,1)=0$.
+Aplicar de nuevo la proyección no cambia el resultado:
+$T(T(v))=T(v)$, equivalentemente $A^2=A$.
+
+\begin{center}
+\begin{tikzpicture}[scale=.59,>=Stealth]
+\draw[->](-.5,0)--(5.2,0) node[right]{$x$};
+\draw[->](0,-.5)--(0,4.7) node[above]{$y$};
+\draw[thick,blue!70!black](-.2,-.2)--(4.5,4.5) node[above]{$y=x$};
+\draw[very thick,->,orange!85!black](0,0)--(4,2) node[right]{$v=(4,2)$};
+\draw[very thick,->,green!55!black](0,0)--(3,3) node[left]{$T(v)$};
+\draw[dashed,->](3,3)--(4,2) node[pos=.55,right]{$v-T(v)$};
+\end{tikzpicture}
+\end{center}
+\end{ejemplo}
+
+\Needspace{13\baselineskip}
+\begin{ejemplo}
+Consideremos $H:\R^2\to\R^2$ dado por
+\[
+H(x,y)=(x+2y,y),\qquad
+A=\mat{1&2\\0&1}.
+\]
+\textbf{Geometría e invertibilidad.}
+El punto $(2,1)$ se mueve a $H(2,1)=(4,1)$: conserva la altura,
+pero desplaza la coordenada horizontal.
+Como $\det A=1$, la transformación es invertible y
+\[
+H^{-1}(u,v)=(u-2v,v),\qquad A^{-1}=\mat{1&-2\\0&1}.
+\]
+Por tanto el núcleo es trivial y la imagen es todo $\R^2$.
+
+\textbf{Cambiar de base.} Sea
+$\mathcal B=((1,1),(1,-1))$. Entonces
+\[
+P_{\mathcal B}=\mat{1&1\\1&-1},\quad
+P_{\mathcal B}^{-1}=\tfrac12\mat{1&1\\1&-1}.
+\]
+Usamos la fórmula de semejanza:
+\[
+[H]_{\mathcal B\leftarrow\mathcal B}
+=P_{\mathcal B}^{-1}AP_{\mathcal B}
+=\tfrac12\mat{1&1\\1&-1}
+\mat{1&2\\0&1}\mat{1&1\\1&-1}
+=\boxed{\mat{2&-1\\1&0}}.
+\]
+\textbf{Comprobación con las columnas.}
+$H(1,1)=(3,1)=2(1,1)+(1,-1)$;
+$H(1,-1)=(-1,-1)=-(1,1)$.
+Sus coordenadas en $\mathcal B$ son precisamente $(2,1)$ y $(-1,0)$,
+las columnas de la nueva matriz.
+\textbf{Conclusión.} Cambió la matriz que describe a $H$,
+\emph{pero no la transformación geométrica}.
+\end{ejemplo}
+
+\begin{ejemplo}
+Sea $T:\R^3\to\R^3$ dada por $T(x,y,z)=(x,y,0)$.
+
+\textbf{Matriz canónica.} Aplicando $T$ a los tres
+vectores canónicos,
+\[
+T(e_1)=e_1,\quad T(e_2)=e_2,\quad T(e_3)=0,
+\quad\Longrightarrow\quad
+A=\mat{1&0&0\\0&1&0\\0&0&0}.
+\]
+\textbf{Núcleo.} De $T(x,y,z)=0$ se sigue
+$x=y=0$, mientras que $z$ queda libre. Por tanto
+$\Ker T=\Span\{(0,0,1)\}$.
+
+\textbf{Imagen.} Todo vector de la imagen tiene tercera
+coordenada cero, y todo $(a,b,0)$ se obtiene aplicando
+$T$ a $(a,b,0)$. Así,
+\[
+\Ima T=\Span\{(1,0,0),(0,1,0)\},
+\quad\rg T=2,\quad\nul T=1.
+\]
+La comprobación es $2+1=3$. Geométricamente se descarta la
+``altura'' $z$: por ejemplo, $(2,-1,5)$ pasa a $(2,-1,0)$.
+\end{ejemplo}
+
+\begin{ejemplo}
+Consideremos
+\[
+T(x,y,z)=(x+z,\ y-z,\ x+y),\qquad
+A=\mat{1&0&1\\0&1&-1\\1&1&0}.
+\]
+\textbf{Determinar el rango.} La tercera fila es
+la suma de las dos primeras: $R_3=R_1+R_2$.
+Las dos primeras son independientes, por lo que $\rg A=2$.
+
+\textbf{Resolver el sistema homogéneo.}
+\[
+Ax=0\quad\Longleftrightarrow\quad
+\begin{cases}x+z=0,\\y-z=0,\\x+y=0.\end{cases}
+\]
+Tomamos $z=t$: entonces $x=-t$ y $y=t$; la tercera ecuación
+se cumple automáticamente. Así,
+\[
+\boxed{\Ker T=\Span\{(-1,1,1)\},\qquad\nul T=1.}
+\]
+\textbf{Base de la imagen.} Las columnas pivote de la
+matriz original son $c_1=(1,0,1)$ y $c_2=(0,1,1)$, y
+\[
+\boxed{\Ima T=\Span\{(1,0,1),(0,1,1)\}}.
+\]
+Todos sus puntos satisfacen $w_3=w_1+w_2$, de modo que
+la imagen es un plano por el origen en $\R^3$.
+Comprobación: $T(2,3,1)=(3,2,5)$, y $5=3+2$.
+Por rango--nulidad, $2+1=3$.
+\end{ejemplo}
+
+\begin{ejemplo}
+Rotamos $90^\circ$ alrededor del eje $z$ en sentido positivo
+(regla de la mano derecha). La transformación es
+\[
+T(x,y,z)=(-y,x,z),\qquad
+A=\mat{0&-1&0\\1&0&0\\0&0&1}.
+\]
+\textbf{Aplicación y conservación de la norma.}
+Para $v=(2,1,3)$,
+\[
+T(v)=(-1,2,3),\qquad
+\|v\|^2=2^2+1^2+3^2=14
+=(-1)^2+2^2+3^2=\|T(v)\|^2.
+\]
+Además $A^tA=I_3$ y $\det A=1$, por lo que $T$ es
+invertible, $\Ker T=\{0\}$ y $\Ima T=\R^3$.
+Los vectores del eje $z$ permanecen fijos.
+
+\textbf{Elegir otra base.}
+Sea $\mathcal B=(b_1,b_2,b_3)$ con
+\[
+b_1=(1,1,0),\quad b_2=(1,-1,0),\quad b_3=(0,0,1).
+\]
+Entonces
+\[
+P_{\mathcal B}=\mat{1&1&0\\1&-1&0\\0&0&1},\qquad
+P_{\mathcal B}^{-1}=\mat{1/2&1/2&0\\1/2&-1/2&0\\0&0&1}.
+\]
+\textbf{Matriz asociada respecto de $\mathcal B$.}
+\[
+[T]_{\mathcal B\leftarrow\mathcal B}
+=P_{\mathcal B}^{-1}AP_{\mathcal B}
+=\boxed{\mat{0&1&0\\-1&0&0\\0&0&1}}.
+\]
+También se comprueba directamente:
+$T(b_1)=-b_2$, $T(b_2)=b_1$ y $T(b_3)=b_3$.
+Por tanto sus coordenadas forman las columnas de la matriz obtenida.
+\textbf{Conclusión.} La rotación espacial es la misma,
+aunque sus coordenadas cambien cuando elegimos otra base.
+\end{ejemplo}
+
+\section{Banco de ejercicios}
+En cada ejercicio, justifique los pasos, indique las dimensiones de los espacios relevantes y compruebe el teorema rango--nulidad cuando corresponda. Los reactivos se presentan de forma individual, en orden temático. Se incluyen soluciones comentadas de los ejercicios originalmente identificados con número impar en la versión del profesor.
+
+\medskip\noindent\textbf{Espacios vectoriales, bases y linealidad}
+\begin{Ejer}\label{u5:base:1}
+Pruebe que $U=\{(x,y,z)\in\R^3:x+y+z=0\}$ es subespacio. Encuentre una base y su dimensión.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:base:2}
+Explique por qué $H=\{(x,y,z)\in\R^3:x+y+z=1\}$ no es subespacio.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:base:3}
+Para $\mathcal B=((1,1),(1,-1))$ y $v=(5,1)$, determine $[v]_{\mathcal B}$ y compruebe la reconstrucción.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:base:4}
+En $\mathcal P_2$, encuentre las coordenadas de $p(x)=2+3x-x^2$ respecto de $\mathcal B=(1,1+x,1+x+x^2)$.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:base:5}
+Demuestre que $T:\R^2\to\R^2$, $T(x,y)=(2x-y,x+3y)$, es lineal y encuentre su matriz canónica.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:base:6}
+Demuestre que $F(x,y)=(x+1,y)$ no es lineal.
+\end{Ejer}
+
+\medskip\noindent\textbf{Kernel, imagen, rango y nulidad}%\par\nobreak\smallskip
+\begin{Ejer}\label{u5:base:7}
+Para $A=\mat{1&2&0\\0&1&1}$, determine $\Ker(A)$, $\Ima(A)$, rango y nulidad.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:base:8}
+Para $A=\mat{1&2\\2&4\\3&6}$, determine $\Ker(A)$, $\Ima(A)$, rango y nulidad.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:base:9}
+Para $A=\mat{1&0&0&0\\0&0&1&0\\0&0&0&1}$, encuentre una base del núcleo y de la imagen; decida si la aplicación es inyectiva o sobreyectiva.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:base:10}
+Para $A=\mat{1&2&1\\0&1&1\\1&3&2}$, encuentre bases del núcleo y de la imagen, rango y nulidad.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:base:11}
+Para $D:\mathcal P_2\to\mathcal P_1$, $D(p)=p'$, determine núcleo, imagen, rango, nulidad y matriz canónica en bases monomiales.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:base:12}
+Resuelva completamente el caso $A=\mat{1&2&-1&0\\0&1&1&2\\1&3&0&2}$.
+\end{Ejer}
+
+\medskip\noindent\textbf{Matrices asociadas a transformaciones}
+\begin{Ejer}\label{u5:base:13}
+Sea $T:\R^3\to\R^2$, $T(x,y,z)=(x-y,2y+z)$. Encuentre $[T]_{\mathcal E_2\leftarrow\mathcal E_3}$.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:base:14}
+Sea $T(x,y)=(x+2y,3x-y)$ y $\mathcal B=((1,1),(1,-1))$. Determine $[T]_{\mathcal B\leftarrow\mathcal B}$.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:base:15}
+Para $T(x,y)=(2x+y,x-y)$, $\mathcal B=((1,1),(1,-1))$ y $\mathcal C=((1,0),(1,1))$, determine $[T]_{\mathcal C\leftarrow\mathcal B}$ mediante imágenes de vectores de base.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:base:16}
+Sea $T:\mathcal P_2\to\mathcal P_2$, $T(p)=p+xp'$. Obtenga su matriz en la base $(1,x,x^2)$.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:base:17}
+Una transformación lineal $T:\R^2\to\R^2$ satisface $T(1,1)=(2,1)$ y $T(1,-1)=(-1,3)$. Deduzca una fórmula explícita para $T(x,y)$.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:base:18}
+Compruebe con $P_{\mathcal C}^{-1}AP_{\mathcal B}$ la matriz asociada del ejercicio \ref{u5:base:15}.
+\end{Ejer}
+
+\medskip\noindent\textbf{Coordenadas y cambio de base}
+\begin{Ejer}\label{u5:base:19}
+Con $\mathcal B=((1,1),(1,-1))$, halle la matriz $P_{\mathcal B}$, su inversa y las coordenadas de $v=(4,2)$.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:base:20}
+Para $\mathcal B=((1,1),(1,-1))$ y $\mathcal C=((1,0),(1,1))$, obtenga $P_{\mathcal C\leftarrow\mathcal B}$ y su inversa.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:base:21}
+Si $[v]_{\mathcal B}=(3,1)^t$, con las bases del ejercicio \ref{u5:base:18}, determine $[v]_{\mathcal C}$ y reconstruya $v$ en coordenadas canónicas.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:base:22}
+Para $A=\mat{1&2\\0&3}$ y $\mathcal B=((1,1),(1,-1))$, calcule $A_{\mathcal B}=P_{\mathcal B}^{-1}AP_{\mathcal B}$.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:base:23}
+Para $A=\mat{2&1\\1&-1}$ y $\mathcal B=((1,1),(1,-1))$, determine $A_{\mathcal B}$ y verifique que tiene el mismo determinante que $A$.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:base:24}
+Explique por qué $A$ y $P^{-1}AP$ representan la misma transformación con diferentes coordenadas, y verifique la identidad en un ejemplo numérico propio.
+\end{Ejer}
+
+\medskip\noindent\textbf{Composición, inversibilidad y geometría}
+\begin{Ejer}\label{u5:base:25}
+Para $T(x,y)=(2x+y,x-y)$, demuestre que $T$ es invertible y determine $T^{-1}$.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:base:26}
+Para $T(x,y)=(2x+y,x-y)$ y $S(u,v)=(u+v,2v)$, calcule $S\circ T$ y $T\circ S$; compare.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:base:27}
+Utilice la matriz de rotación para transformar $(3,2)$ mediante un giro antihorario de $90^\circ$. Compruebe que conserva la longitud.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:base:28}
+Para $P(x,y)=(x,0)$, calcule núcleo, imagen, rango, nulidad y decida si es invertible.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:base:29}
+Para $H_k(x,y)=(x+ky,y)$, determine la matriz, el determinante y la transformación inversa.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:base:30}
+Sea $T_a:\R^3\to\R^3$ con matriz $\operatorname{diag}(1,a,a-1)$. Clasifique el rango, el núcleo y la invertibilidad según $a$.
+\end{Ejer}
+
+\medskip\noindent\textbf{Integración y aplicaciones}
+\begin{Ejer}\label{u5:base:31}
+Demuestre directamente que el núcleo de cualquier transformación lineal es un subespacio del dominio.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:base:32}
+Demuestre directamente que la imagen de cualquier transformación lineal es un subespacio del codominio.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:base:33}
+Si $A$ es una matriz $3\times5$ de rango $2$, determine la nulidad y el número de variables libres de $Ax=0$. ¿Puede ser sobreyectiva como transformación $\R^5\to\R^3$?
+\end{Ejer}
+
+\begin{Ejer}\label{u5:base:34}
+Si $A$ es una matriz $4\times3$ con rango $3$, determine si $x\mapsto Ax$ es inyectiva, sobreyectiva o ambas.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:base:35}
+Un dispositivo produce $s_1=v_1+v_2$ y $s_2=v_1-v_2$. Escriba la matriz de la transformación y recupere $(v_1,v_2)$ a partir de $(s_1,s_2)$.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:base:36}
+Sea $T:\mathcal P_2\to\mathcal P_2$, $T(p)=p+p'$. Encuentre su matriz en $(1,x,x^2)$ y decida si es invertible.
+\end{Ejer}
+
+
+
+\begin{Ejer}\label{u5:comp:1}
+Pruebe que $U=\{(x,y):y=-3x\}$ es subespacio de $\R^2$; encuentre base y dimensión.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:comp:2}
+Explique por qué $H=\{(x,y):y=-3x+1\}$ no es subespacio de $\R^2$.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:comp:3}
+Para $\mathcal B=((2,1),(1,-1))$ y $v=(5,1)$, verifique que $\mathcal B$ es una base y encuentre $[v]_{\mathcal B}$.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:comp:4}
+Halle la matriz, el núcleo, la imagen y la nulidad de la proyección $T(x,y)=(0,y)$.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:comp:5}
+Para $S(x,y)=(x-y,x+y)$, determine la matriz y encuentre una fórmula explícita de $S^{-1}$.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:comp:6}
+Calcule $R_{180^\circ}(3,-2)$ y compruebe algebraicamente que conserva la norma.
+\end{Ejer}
+
+%\medskip\noindent\textbf{Seis ejercicios de $\R^3$}
+\begin{Ejer}\label{u5:comp:7}
+Para $U=\{(x,y,z):x-2y+z=0\}$, determine una base, su dimensión y un vector normal al plano.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:comp:8}
+Decida si $(1,1,0),(0,1,1),(1,0,1)$ forman una base de $\R^3$ usando un determinante.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:comp:9}
+Para $A=\mat{1&1&0\\0&1&1\\1&2&1}$, encuentre bases de $\Ker A$ y $\Ima A$ y verifique rango--nulidad.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:comp:10}
+Una rotación positiva de $90^\circ$ alrededor del eje $x$ tiene matriz
+$R_x=\mat{1&0&0\\0&0&-1\\0&1&0}$. Calcule $R_x(1,2,3)$.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:comp:11}
+Sea $P:\R^3\to\R^3$ la proyección ortogonal sobre la recta generada por $(1,1,1)$. Encuentre $P(x,y,z)$, su matriz, núcleo e imagen.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:comp:12}
+En $\R^3$, elija una base no canónica y obtenga la matriz de $T(x,y,z)=(-y,x,z)$ respecto de esa base. Compruebe su resultado aplicando $T$ a cada vector de base.
+\end{Ejer}
+
+\medskip\noindent\textbf{Operaciones, norma y geometría en $\mathbb R^2$}
+\begin{Ejer}\label{u5:ext:1}
+ Para \(u=\begin{pmatrix}2\\-1\end{pmatrix}\) y \(v=\begin{pmatrix}-3\\4\end{pmatrix}\), determine \(u+v\), \(u-v\), \(2u-3v\), \(u\cdot v\) y las normas.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:2}
+ Para \(u=\begin{pmatrix}4\\2\end{pmatrix}\) y \(v=\begin{pmatrix}1\\-3\end{pmatrix}\), determine \(u+v\), \(u-v\), \(2u-3v\), \(u\cdot v\) y las normas.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:3}
+ Calcule el coseno del ángulo entre \(u=\begin{pmatrix}1\\2\end{pmatrix}\) y \(v=\begin{pmatrix}2\\-1\end{pmatrix}\). ¿Son ortogonales? Justifique.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:4}
+ Calcule el coseno del ángulo entre \(u=\begin{pmatrix}3\\1\end{pmatrix}\) y \(v=\begin{pmatrix}1\\2\end{pmatrix}\). ¿Son ortogonales? Justifique.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:5}
+ Encuentre las componentes paralela y perpendicular de \(u=\begin{pmatrix}4\\2\end{pmatrix}\) respecto de la dirección \(w=\begin{pmatrix}1\\1\end{pmatrix}\). Compruebe la ortogonalidad.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:6}
+ Encuentre las componentes paralela y perpendicular de \(u=\begin{pmatrix}3\\-1\end{pmatrix}\) respecto de la dirección \(w=\begin{pmatrix}2\\1\end{pmatrix}\). Compruebe la ortogonalidad.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:7}
+ Determine el área del paralelogramo generado por \(u=\begin{pmatrix}2\\1\end{pmatrix}\) y \(v=\begin{pmatrix}-1\\3\end{pmatrix}\); decida si forman una base de \(\mathbb R^2\).
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:8}
+ Determine el área del paralelogramo generado por \(u=\begin{pmatrix}3\\-2\end{pmatrix}\) y \(v=\begin{pmatrix}1\\4\end{pmatrix}\); decida si forman una base de \(\mathbb R^2\).
+\end{Ejer}
+
+\medskip\noindent\textbf{Subespacios, rectas y conjuntos generados en $\mathbb R^2$}%\par\nobreak\smallskip
+\begin{Ejer}\label{u5:ext:9}
+ Analice \(U=\{(x,y)\in\mathbb R^2:y=-2x\}\). Pruebe el criterio de subespacio y encuentre base, dimensión y ecuación paramétrica.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:10}
+ Analice \(U=\{(x,y)\in\mathbb R^2:y=3x\}\). Pruebe el criterio de subespacio y encuentre base, dimensión y ecuación paramétrica.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:11}
+ ¿Es subespacio \(H=\{(x,y)\in\mathbb R^2:y=2x+(1)\}\)? Si no lo es, explique qué condición falla y describa geométricamente el conjunto.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:12}
+ ¿Es subespacio \(H=\{(x,y)\in\mathbb R^2:y=-1x+(2)\}\)? Si no lo es, explique qué condición falla y describa geométricamente el conjunto.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:13}
+ Encuentre \(\operatorname{span}\{\begin{pmatrix}1\\2\end{pmatrix},\begin{pmatrix}-2\\-4\end{pmatrix}\}\), una base y su dimensión. Interprete el resultado en el plano.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:14}
+ Encuentre \(\operatorname{span}\{\begin{pmatrix}2\\-1\end{pmatrix},\begin{pmatrix}1\\3\end{pmatrix}\}\), una base y su dimensión. Interprete el resultado en el plano.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:15}
+ Sean \(U=\{(x,y):y=2x\}\) y \(W=\{(x,y):y=-3x\}\). Determine \(U\cap W\), \(U+W\) y sus dimensiones.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:16}
+ Sean \(U=\{(x,y):y=-1x\}\) y \(W=\{(x,y):y=4x\}\). Determine \(U\cap W\), \(U+W\) y sus dimensiones.
+\end{Ejer}
+
+\medskip\noindent\textbf{Bases, coordenadas y cambio de base en $\mathbb R^2$}%\par\nobreak\smallskip
+\begin{Ejer}\label{u5:ext:17}
+ Sea \(\mathcal B=(\begin{pmatrix}1\\1\end{pmatrix},\begin{pmatrix}1\\-1\end{pmatrix})\) una base de \(\mathbb R^2\). Encuentre \([v]_{\mathcal B}\) para \(v=\begin{pmatrix}5\\1\end{pmatrix}\). Compruebe reconstruyendo el vector.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:18}
+ Sea \(\mathcal B=(\begin{pmatrix}2\\1\end{pmatrix},\begin{pmatrix}1\\1\end{pmatrix})\) una base de \(\mathbb R^2\). Encuentre \([v]_{\mathcal B}\) para \(v=\begin{pmatrix}7\\4\end{pmatrix}\). Compruebe reconstruyendo el vector.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:19}
+ Sea \(\mathcal B=(\begin{pmatrix}1\\0\end{pmatrix},\begin{pmatrix}2\\1\end{pmatrix})\) una base de \(\mathbb R^2\). Encuentre \([v]_{\mathcal B}\) para \(v=\begin{pmatrix}5\\3\end{pmatrix}\). Compruebe reconstruyendo el vector.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:20}
+ Sea \(\mathcal B=(\begin{pmatrix}2\\1\end{pmatrix},\begin{pmatrix}-1\\2\end{pmatrix})\) una base de \(\mathbb R^2\). Encuentre \([v]_{\mathcal B}\) para \(v=\begin{pmatrix}1\\8\end{pmatrix}\). Compruebe reconstruyendo el vector.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:21}
+ Para \(\mathcal B=(\begin{pmatrix}1\\1\end{pmatrix},\begin{pmatrix}1\\-1\end{pmatrix})\) y \(\mathcal C=(\begin{pmatrix}1\\1\end{pmatrix},\begin{pmatrix}0\\1\end{pmatrix})\), halle \(P_{\mathcal C\leftarrow\mathcal B}\) y transforme \([v]_{\mathcal B}=\begin{pmatrix}3\\1\end{pmatrix}\) a \([v]_{\mathcal C}\).
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:22}
+ Para \(\mathcal B=(\begin{pmatrix}2\\1\end{pmatrix},\begin{pmatrix}1\\1\end{pmatrix})\) y \(\mathcal C=(\begin{pmatrix}1\\0\end{pmatrix},\begin{pmatrix}1\\2\end{pmatrix})\), halle \(P_{\mathcal C\leftarrow\mathcal B}\) y transforme \([v]_{\mathcal B}=\begin{pmatrix}2\\-1\end{pmatrix}\) a \([v]_{\mathcal C}\).
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:23}
+ Para \(\mathcal B=(\begin{pmatrix}1\\0\end{pmatrix},\begin{pmatrix}2\\1\end{pmatrix})\) y \(\mathcal C=(\begin{pmatrix}0\\1\end{pmatrix},\begin{pmatrix}1\\1\end{pmatrix})\), halle \(P_{\mathcal C\leftarrow\mathcal B}\) y transforme \([v]_{\mathcal B}=\begin{pmatrix}-2\\4\end{pmatrix}\) a \([v]_{\mathcal C}\).
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:24}
+ Para \(\mathcal B=(\begin{pmatrix}2\\1\end{pmatrix},\begin{pmatrix}-1\\2\end{pmatrix})\) y \(\mathcal C=(\begin{pmatrix}1\\1\end{pmatrix},\begin{pmatrix}1\\-1\end{pmatrix})\), halle \(P_{\mathcal C\leftarrow\mathcal B}\) y transforme \([v]_{\mathcal B}=\begin{pmatrix}1\\2\end{pmatrix}\) a \([v]_{\mathcal C}\).
+\end{Ejer}
+
+\medskip\noindent\textbf{Matrices asociadas y linealidad en $\mathbb R^2$}%\par\nobreak\smallskip
+\begin{Ejer}\label{u5:ext:25}
+ Demuestre que \(T(x,y)=\begin{pmatrix}2 x - y\\x + 3 y\end{pmatrix}\) es lineal y calcule su matriz canónica a partir de \(T(e_1),T(e_2)\).
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:26}
+ Demuestre que \(T(x,y)=\begin{pmatrix}- y\\x\end{pmatrix}\) es lineal y calcule su matriz canónica a partir de \(T(e_1),T(e_2)\).
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:27}
+ Defina \(F(x,y)=(x+1,\,y+2)\). Determine si es lineal justificando mediante \(F(0,0)\).
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:28}
+ Defina \(F(x,y)=(x+0,\,y+1)\). Determine si es lineal justificando mediante \(F(0,0)\).
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:29}
+ Una transformación lineal \(T:\mathbb R^2\to\mathbb R^2\) satisface \(T(\begin{pmatrix}1\\1\end{pmatrix})=\begin{pmatrix}2\\1\end{pmatrix}\) y \(T(\begin{pmatrix}1\\-1\end{pmatrix})=\begin{pmatrix}0\\3\end{pmatrix}\). Determine su matriz canónica y su expresión \(T(x,y)\).
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:30}
+ Una transformación lineal \(T:\mathbb R^2\to\mathbb R^2\) satisface \(T(\begin{pmatrix}2\\1\end{pmatrix})=\begin{pmatrix}1\\2\end{pmatrix}\) y \(T(\begin{pmatrix}1\\1\end{pmatrix})=\begin{pmatrix}-1\\0\end{pmatrix}\). Determine su matriz canónica y su expresión \(T(x,y)\).
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:31}
+ Escriba la matriz de rotación antihoraria de \(90^\circ\), aplíquela a \(v=\begin{pmatrix}2\\-3\end{pmatrix}\) y compruebe que preserva la norma.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:32}
+ Escriba la matriz de rotación antihoraria de \(180^\circ\), aplíquela a \(v=\begin{pmatrix}2\\-3\end{pmatrix}\) y compruebe que preserva la norma.
+\end{Ejer}
+
+\medskip\noindent\textbf{Núcleo, imagen, rango y nulidad en $\mathbb R^2$}%\par\nobreak\smallskip
+\begin{Ejer}\label{u5:ext:33}
+ Sea \(T:\mathbb R^2\to\mathbb R^2\) dada por \(T(\mathbf x)=A\mathbf x\) con \(A=\left[\begin{matrix}1 & 2\\2 & 4\end{matrix}\right]\). Determine el núcleo, la imagen, el rango y la nulidad; dé bases y compruebe rango--nulidad.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:34}
+ Sea \(T:\mathbb R^2\to\mathbb R^2\) dada por \(T(\mathbf x)=A\mathbf x\) con \(A=\left[\begin{matrix}2 & 1\\1 & 1\end{matrix}\right]\). Determine el núcleo, la imagen, el rango y la nulidad; dé bases y compruebe rango--nulidad.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:35}
+ Sea \(T:\mathbb R^2\to\mathbb R^2\) dada por \(T(\mathbf x)=A\mathbf x\) con \(A=\left[\begin{matrix}1 & -1\\-1 & 1\end{matrix}\right]\). Determine el núcleo, la imagen, el rango y la nulidad; dé bases y compruebe rango--nulidad.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:36}
+ Sea \(T:\mathbb R^2\to\mathbb R^2\) dada por \(T(\mathbf x)=A\mathbf x\) con \(A=\left[\begin{matrix}0 & 1\\0 & 0\end{matrix}\right]\). Determine el núcleo, la imagen, el rango y la nulidad; dé bases y compruebe rango--nulidad.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:37}
+ Sea \(T:\mathbb R^2\to\mathbb R^2\) dada por \(T(\mathbf x)=A\mathbf x\) con \(A=\left[\begin{matrix}3 & 0\\0 & 0\end{matrix}\right]\). Determine el núcleo, la imagen, el rango y la nulidad; dé bases y compruebe rango--nulidad.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:38}
+ Sea \(T:\mathbb R^2\to\mathbb R^2\) dada por \(T(\mathbf x)=A\mathbf x\) con \(A=\left[\begin{matrix}1 & 1\\1 & 1\end{matrix}\right]\). Determine el núcleo, la imagen, el rango y la nulidad; dé bases y compruebe rango--nulidad.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:39}
+ Sea \(T:\mathbb R^2\to\mathbb R^2\) dada por \(T(\mathbf x)=A\mathbf x\) con \(A=\left[\begin{matrix}1 & 0\\0 & 1\end{matrix}\right]\). Determine el núcleo, la imagen, el rango y la nulidad; dé bases y compruebe rango--nulidad.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:40}
+ Sea \(T:\mathbb R^2\to\mathbb R^2\) dada por \(T(\mathbf x)=A\mathbf x\) con \(A=\left[\begin{matrix}0 & 0\\0 & 0\end{matrix}\right]\). Determine el núcleo, la imagen, el rango y la nulidad; dé bases y compruebe rango--nulidad.
+\end{Ejer}
+
+\medskip\noindent\textbf{Composición, inversas y semejanza en $\mathbb R^2$}%\par\nobreak\smallskip
+\begin{Ejer}\label{u5:ext:41}
+ Sean \(T(v)=Av\), \(S(v)=Cv\), donde \(A=\left[\begin{matrix}1 & 1\\0 & 1\end{matrix}\right]\) y \(C=\left[\begin{matrix}0 & -1\\1 & 0\end{matrix}\right]\). Obtenga las matrices de \(S\circ T\) y \(T\circ S\). ¿Conmutan?
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:42}
+ Sean \(T(v)=Av\), \(S(v)=Cv\), donde \(A=\left[\begin{matrix}2 & 0\\0 & 1\end{matrix}\right]\) y \(C=\left[\begin{matrix}1 & 0\\1 & 1\end{matrix}\right]\). Obtenga las matrices de \(S\circ T\) y \(T\circ S\). ¿Conmutan?
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:43}
+ Para \(T(v)=Av\), con \(A=\left[\begin{matrix}2 & 1\\1 & 1\end{matrix}\right]\), decida si es un isomorfismo. Cuando exista, calcule la matriz de la inversa.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:44}
+ Para \(T(v)=Av\), con \(A=\left[\begin{matrix}1 & 2\\2 & 4\end{matrix}\right]\), decida si es un isomorfismo. Cuando exista, calcule la matriz de la inversa.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:45}
+ Sea \(T(v)=Av\) con \(A=\left[\begin{matrix}2 & 1\\0 & 3\end{matrix}\right]\) y base \(\mathcal B=(\begin{pmatrix}1\\1\end{pmatrix},\begin{pmatrix}1\\-1\end{pmatrix})\). Calcule \([T]_{\mathcal B\leftarrow\mathcal B}\) y compruebe el determinante.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:46}
+ Sea \(T(v)=Av\) con \(A=\left[\begin{matrix}0 & -1\\1 & 0\end{matrix}\right]\) y base \(\mathcal B=(\begin{pmatrix}2\\1\end{pmatrix},\begin{pmatrix}1\\1\end{pmatrix})\). Calcule \([T]_{\mathcal B\leftarrow\mathcal B}\) y compruebe el determinante.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:47}
+ Para la transformación con matriz \(A=\left[\begin{matrix}1 & 1\\0 & 1\end{matrix}\right]\), determine \(A^2\), \(A^3\) y decida si la transformación es una proyección (\(A^2=A\)).
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:48}
+ Para la transformación con matriz \(A=\left[\begin{matrix}1 & 0\\0 & 0\end{matrix}\right]\), determine \(A^2\), \(A^3\) y decida si la transformación es una proyección (\(A^2=A\)).
+\end{Ejer}
+
+\medskip\noindent\textbf{Operaciones vectoriales y geometría en $\mathbb R^3$}%\par\nobreak\smallskip
+\begin{Ejer}\label{u5:ext:49}
+ Calcule \(u+v\), \(u\cdot v\), \(u\times v\), donde \(u=\begin{pmatrix}1\\2\\-1\end{pmatrix},\;v=\begin{pmatrix}2\\-1\\3\end{pmatrix}\). Verifique que el producto cruz es perpendicular a ambos.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:50}
+ Calcule \(u+v\), \(u\cdot v\), \(u\times v\), donde \(u=\begin{pmatrix}2\\0\\1\end{pmatrix},\;v=\begin{pmatrix}-1\\3\\2\end{pmatrix}\). Verifique que el producto cruz es perpendicular a ambos.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:51}
+ Encuentre el área del paralelogramo y el área del triángulo generados por \(u=\begin{pmatrix}1\\0\\2\end{pmatrix}\) y \(v=\begin{pmatrix}0\\3\\1\end{pmatrix}\).
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:52}
+ Encuentre el área del paralelogramo y el área del triángulo generados por \(u=\begin{pmatrix}1\\2\\0\end{pmatrix}\) y \(v=\begin{pmatrix}-2\\0\\2\end{pmatrix}\).
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:53}
+ Calcule la proyección ortogonal de \(v=\begin{pmatrix}2\\3\\4\end{pmatrix}\) sobre la recta generada por \(w=\begin{pmatrix}1\\1\\0\end{pmatrix}\). Obtenga el componente ortogonal.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:54}
+ Calcule la proyección ortogonal de \(v=\begin{pmatrix}5\\0\\1\end{pmatrix}\) sobre la recta generada por \(w=\begin{pmatrix}1\\-1\\1\end{pmatrix}\). Obtenga el componente ortogonal.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:55}
+ Determine el volumen del paralelepípedo generado por \(u=\begin{pmatrix}1\\0\\2\end{pmatrix},\;v=\begin{pmatrix}0\\1\\1\end{pmatrix},\;w=\begin{pmatrix}1\\2\\0\end{pmatrix}\) y decida si los tres forman una base de \(\mathbb R^3\).
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:56}
+ Determine el volumen del paralelepípedo generado por \(u=\begin{pmatrix}2\\1\\0\end{pmatrix},\;v=\begin{pmatrix}1\\1\\1\end{pmatrix},\;w=\begin{pmatrix}0\\2\\1\end{pmatrix}\) y decida si los tres forman una base de \(\mathbb R^3\).
+\end{Ejer}
+
+\medskip\noindent\textbf{Rectas, planos y subespacios en $\mathbb R^3$}%\par\nobreak\smallskip
+\begin{Ejer}\label{u5:ext:57}
+ Pruebe que \(U=\{(x,y,z)\in\mathbb R^3:1x+(2)y+(-1)z=0\}\) es subespacio. Encuentre una base, dimensión y vector normal.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:58}
+ Pruebe que \(U=\{(x,y,z)\in\mathbb R^3:2x+(-1)y+(1)z=0\}\) es subespacio. Encuentre una base, dimensión y vector normal.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:59}
+ Analice \(H=\{(x,y,z):x-2y+3z=1\}\). ¿Es un subespacio? Explique geométricamente.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:60}
+ Analice \(H=\{(x,y,z):x-2y+3z=-3\}\). ¿Es un subespacio? Explique geométricamente.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:61}
+ Determine la intersección de planos definida por \(A\mathbf x=0\), con \(A=\left[\begin{matrix}1 & 1 & 0\\0 & 1 & 1\end{matrix}\right]\). Exprese el conjunto como espacio generado y determine su dimensión.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:62}
+ Determine la intersección de planos definida por \(A\mathbf x=0\), con \(A=\left[\begin{matrix}1 & -1 & 2\\2 & -2 & 4\end{matrix}\right]\). Exprese el conjunto como espacio generado y determine su dimensión.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:63}
+ Sea \(U=\operatorname{span}\{\begin{pmatrix}1\\0\\1\end{pmatrix},\begin{pmatrix}0\\1\\1\end{pmatrix}\}\). Determine la dimensión de \(U\) y una ecuación cartesiana del plano generado.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:64}
+ Sea \(U=\operatorname{span}\{\begin{pmatrix}1\\1\\0\end{pmatrix},\begin{pmatrix}0\\1\\-1\end{pmatrix}\}\). Determine la dimensión de \(U\) y una ecuación cartesiana del plano generado.
+\end{Ejer}
+
+\medskip\noindent\textbf{Bases, coordenadas y ortogonalidad en $\mathbb R^3$}%\par\nobreak\smallskip
+\begin{Ejer}\label{u5:ext:65}
+ En la base \(\mathcal B=(\begin{pmatrix}1\\0\\0\end{pmatrix},\begin{pmatrix}0\\1\\0\end{pmatrix},\begin{pmatrix}1\\1\\1\end{pmatrix})\), calcule \([v]_\mathcal B\) para \(v=\begin{pmatrix}3\\2\\1\end{pmatrix}\) y reconstruya.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:66}
+ En la base \(\mathcal B=(\begin{pmatrix}1\\0\\0\end{pmatrix},\begin{pmatrix}1\\1\\0\end{pmatrix},\begin{pmatrix}0\\1\\1\end{pmatrix})\), calcule \([v]_\mathcal B\) para \(v=\begin{pmatrix}2\\4\\1\end{pmatrix}\) y reconstruya.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:67}
+ Compruebe si los vectores \(b_1=\begin{pmatrix}1\\0\\0\end{pmatrix}, b_2=\begin{pmatrix}1\\1\\0\end{pmatrix}, b_3=\begin{pmatrix}0\\1\\1\end{pmatrix}\) forman una base de \(\mathbb R^3\); interprete el determinante.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:68}
+ Compruebe si los vectores \(b_1=\begin{pmatrix}1\\1\\0\end{pmatrix}, b_2=\begin{pmatrix}0\\1\\0\end{pmatrix}, b_3=\begin{pmatrix}1\\0\\1\end{pmatrix}\) forman una base de \(\mathbb R^3\); interprete el determinante.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:69}
+ Para \(\mathcal B\) y \(\mathcal C\) con matrices de base \(P_\mathcal B=\left[\begin{matrix}1 & 0 & 1\\0 & 1 & 0\\0 & 0 & 1\end{matrix}\right]\) y \(P_\mathcal C=\left[\begin{matrix}1 & 1 & 0\\0 & 1 & 0\\0 & 0 & 1\end{matrix}\right]\), encuentre \(P_{\mathcal C\leftarrow\mathcal B}\) y \([v]_\mathcal C\) si \([v]_\mathcal B=\begin{pmatrix}2\\-1\\3\end{pmatrix}\).
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:70}
+ Para \(\mathcal B\) y \(\mathcal C\) con matrices de base \(P_\mathcal B=\left[\begin{matrix}1 & 1 & 0\\0 & 1 & 1\\0 & 0 & 1\end{matrix}\right]\) y \(P_\mathcal C=\left[\begin{matrix}1 & 0 & 0\\0 & 1 & 1\\0 & 0 & 1\end{matrix}\right]\), encuentre \(P_{\mathcal C\leftarrow\mathcal B}\) y \([v]_\mathcal C\) si \([v]_\mathcal B=\begin{pmatrix}1\\2\\-1\end{pmatrix}\).
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:71}
+ Aplique una etapa del procedimiento de Gram--Schmidt a \(u=\begin{pmatrix}1\\1\\0\end{pmatrix}, v=\begin{pmatrix}1\\-1\\0\end{pmatrix}\). Obtenga dos vectores ortogonales y verifique el producto punto.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:72}
+ Aplique una etapa del procedimiento de Gram--Schmidt a \(u=\begin{pmatrix}1\\1\\1\end{pmatrix}, v=\begin{pmatrix}1\\0\\1\end{pmatrix}\). Obtenga dos vectores ortogonales y verifique el producto punto.
+\end{Ejer}
+
+\medskip\noindent\textbf{Transformaciones geométricas y matrices en $\mathbb R^3$}%\par\nobreak\smallskip
+\begin{Ejer}\label{u5:ext:73}
+ Interprete geométricamente \(T(x,y,z)=A(x,y,z)^t\) con \(A=\left[\begin{matrix}1 & 0 & 0\\0 & 1 & 0\\0 & 0 & 0\end{matrix}\right]\). Calcule \(T(2,-1,3)\), núcleo e imagen.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:74}
+ Interprete geométricamente \(T(x,y,z)=A(x,y,z)^t\) con \(A=\left[\begin{matrix}1 & 0 & 0\\0 & -1 & 0\\0 & 0 & 1\end{matrix}\right]\). Calcule \(T(2,-1,3)\), núcleo e imagen.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:75}
+ Describa la rotación representada por \(R=\left[\begin{matrix}0 & -1 & 0\\1 & 0 & 0\\0 & 0 & 1\end{matrix}\right]\). Calcule \(R(1,2,3)^t\) y compruebe \(R^tR=I\).
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:76}
+ Describa la rotación representada por \(R=\left[\begin{matrix}1 & 0 & 0\\0 & 0 & -1\\0 & 1 & 0\end{matrix}\right]\). Calcule \(R(1,2,3)^t\) y compruebe \(R^tR=I\).
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:77}
+ Determine cómo transforma el cubo unidad la transformación \(T(v)=Av\) con \(A=\left[\begin{matrix}2 & 0 & 0\\0 & 1 & 0\\0 & 0 & 3\end{matrix}\right]\). Calcule las imágenes de los vectores de la base canónica y el factor de volumen.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:78}
+ Determine cómo transforma el cubo unidad la transformación \(T(v)=Av\) con \(A=\left[\begin{matrix}1 & 0 & 1\\0 & 1 & 0\\0 & 0 & 1\end{matrix}\right]\). Calcule las imágenes de los vectores de la base canónica y el factor de volumen.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:79}
+ Para \(T(v)=Av\), \(A=\left[\begin{matrix}1 & 0 & 0\\0 & 0 & 0\\0 & 0 & 1\end{matrix}\right]\), determine si \(T\) es idempotente (\(T^2=T\)) o una involución (\(T^2=I\)), y justifique mediante la matriz.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:80}
+ Para \(T(v)=Av\), \(A=\left[\begin{matrix}1 & 0 & 0\\0 & 1 & 0\\0 & 0 & -1\end{matrix}\right]\), determine si \(T\) es idempotente (\(T^2=T\)) o una involución (\(T^2=I\)), y justifique mediante la matriz.
+\end{Ejer}
+
+\medskip\noindent\textbf{Núcleo, imagen y rango de matrices rectangulares}%\par\nobreak\smallskip
+\begin{Ejer}\label{u5:ext:81}
+ Sea \(T:\mathbb R^3\to\mathbb R^2\) dada por \(T(\mathbf x)=A\mathbf x\) con \(A=\left[\begin{matrix}1 & 2 & 0\\0 & 1 & 1\end{matrix}\right]\). Determine el núcleo, la imagen, el rango y la nulidad; dé bases y compruebe rango--nulidad.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:82}
+ Sea \(T:\mathbb R^3\to\mathbb R^2\) dada por \(T(\mathbf x)=A\mathbf x\) con \(A=\left[\begin{matrix}1 & 2 & 0\\2 & 4 & 0\end{matrix}\right]\). Determine el núcleo, la imagen, el rango y la nulidad; dé bases y compruebe rango--nulidad.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:83}
+ Sea \(T:\mathbb R^3\to\mathbb R^3\) dada por \(T(\mathbf x)=A\mathbf x\) con \(A=\left[\begin{matrix}1 & 0 & 2\\0 & 1 & -1\\1 & 1 & 1\end{matrix}\right]\). Determine el núcleo, la imagen, el rango y la nulidad; dé bases y compruebe rango--nulidad.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:84}
+ Sea \(T:\mathbb R^3\to\mathbb R^3\) dada por \(T(\mathbf x)=A\mathbf x\) con \(A=\left[\begin{matrix}1 & 0 & 0\\0 & 1 & 0\\0 & 0 & 1\end{matrix}\right]\). Determine el núcleo, la imagen, el rango y la nulidad; dé bases y compruebe rango--nulidad.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:85}
+ Sea \(T:\mathbb R^4\to\mathbb R^3\) dada por \(T(\mathbf x)=A\mathbf x\) con \(A=\left[\begin{matrix}1 & 0 & 0 & 0\\0 & 0 & 1 & 0\\0 & 0 & 0 & 1\end{matrix}\right]\). Determine el núcleo, la imagen, el rango y la nulidad; dé bases y compruebe rango--nulidad.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:86}
+ Sea \(T:\mathbb R^4\to\mathbb R^3\) dada por \(T(\mathbf x)=A\mathbf x\) con \(A=\left[\begin{matrix}1 & 2 & 0 & 0\\0 & 1 & 1 & 0\\0 & 0 & 0 & 0\end{matrix}\right]\). Determine el núcleo, la imagen, el rango y la nulidad; dé bases y compruebe rango--nulidad.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:87}
+ Sea \(T:\mathbb R^3\to\mathbb R^4\) dada por \(T(\mathbf x)=A\mathbf x\) con \(A=\left[\begin{matrix}1 & 1 & 0\\0 & 1 & 1\\1 & 2 & 1\\0 & 0 & 0\end{matrix}\right]\). Determine el núcleo, la imagen, el rango y la nulidad; dé bases y compruebe rango--nulidad.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:88}
+ Sea \(T:\mathbb R^3\to\mathbb R^3\) dada por \(T(\mathbf x)=A\mathbf x\) con \(A=\left[\begin{matrix}1 & 0 & 1\\0 & 1 & 2\\1 & 1 & 3\end{matrix}\right]\). Determine el núcleo, la imagen, el rango y la nulidad; dé bases y compruebe rango--nulidad.
+\end{Ejer}
+
+\medskip\noindent\textbf{Cambios de base y matrices asociadas en $\mathbb R^3$}%\par\nobreak\smallskip
+\begin{Ejer}\label{u5:ext:89}
+ Sea \(T:\mathbb R^3\to\mathbb R^3\) con matriz canónica \(A=\left[\begin{matrix}1 & 0 & 0\\0 & 1 & 0\\0 & 0 & 0\end{matrix}\right]\). En la base \(\mathcal B\), con \(P_\mathcal B=\left[\begin{matrix}1 & 0 & 1\\0 & 1 & 1\\0 & 0 & 1\end{matrix}\right]\), obtenga la matriz asociada \([T]_{\mathcal B\leftarrow\mathcal B}\) y verifique una columna mediante \(T(b_i)\).
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:90}
+ Sea \(T:\mathbb R^3\to\mathbb R^3\) con matriz canónica \(A=\left[\begin{matrix}0 & -1 & 0\\1 & 0 & 0\\0 & 0 & 1\end{matrix}\right]\). En la base \(\mathcal B\), con \(P_\mathcal B=\left[\begin{matrix}1 & 1 & 0\\0 & 1 & 0\\0 & 0 & 1\end{matrix}\right]\), obtenga la matriz asociada \([T]_{\mathcal B\leftarrow\mathcal B}\) y verifique una columna mediante \(T(b_i)\).
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:91}
+ Para \(T:\mathbb R^3\to\mathbb R^2\), \(A=\left[\begin{matrix}1 & 2 & 0\\0 & 1 & -1\end{matrix}\right]\), base del dominio \(P_\mathcal B=\left[\begin{matrix}1 & 0 & 1\\0 & 1 & 1\\0 & 0 & 1\end{matrix}\right]\) y del codominio \(P_\mathcal C=\left[\begin{matrix}1 & 1\\0 & 1\end{matrix}\right]\), calcule \([T]_{\mathcal C\leftarrow\mathcal B}\).
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:92}
+ Para \(T:\mathbb R^3\to\mathbb R^2\), \(A=\left[\begin{matrix}2 & 0 & 1\\1 & 1 & 0\end{matrix}\right]\), base del dominio \(P_\mathcal B=\left[\begin{matrix}1 & 1 & 0\\0 & 1 & 0\\0 & 0 & 1\end{matrix}\right]\) y del codominio \(P_\mathcal C=\left[\begin{matrix}1 & 0\\1 & 1\end{matrix}\right]\), calcule \([T]_{\mathcal C\leftarrow\mathcal B}\).
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:93}
+ Para la proyección \(T(v)=Av\), con \(A=\left[\begin{matrix}1 & 0 & 0\\0 & 1 & 0\\0 & 0 & 0\end{matrix}\right]\), encuentre su matriz en la base \(\mathcal B\) de columnas \(P_\mathcal B=\left[\begin{matrix}1 & 0 & 1\\0 & 1 & 1\\0 & 0 & 1\end{matrix}\right]\). Compare los rangos de ambas representaciones.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:94}
+ Para la proyección \(T(v)=Av\), con \(A=\left[\begin{matrix}1 & 0 & 0\\0 & 0 & 0\\0 & 0 & 1\end{matrix}\right]\), encuentre su matriz en la base \(\mathcal B\) de columnas \(P_\mathcal B=\left[\begin{matrix}1 & 1 & 0\\0 & 1 & 0\\0 & 0 & 1\end{matrix}\right]\). Compare los rangos de ambas representaciones.
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:95}
+ Para \(T(v)=Av\) y \(S(v)=Cv\), con \(A=\left[\begin{matrix}1 & 0 & 0\\0 & 0 & -1\\0 & 1 & 0\end{matrix}\right]\), \(C=\left[\begin{matrix}1 & 0 & 0\\0 & 1 & 0\\0 & 0 & 0\end{matrix}\right]\), calcule ambas composiciones y encuentre el kernel de \(S\circ T\).
+\end{Ejer}
+
+\begin{Ejer}\label{u5:ext:96}
+ Para \(T(v)=Av\) y \(S(v)=Cv\), con \(A=\left[\begin{matrix}0 & -1 & 0\\1 & 0 & 0\\0 & 0 & 1\end{matrix}\right]\), \(C=\left[\begin{matrix}1 & 0 & 0\\0 & 0 & 1\\0 & 1 & 0\end{matrix}\right]\), calcule ambas composiciones y encuentre el kernel de \(S\circ T\).
+\end{Ejer}
+\end{document}
+
+\section{Síntesis para repaso}
+\begin{center}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{@{}p{.32\linewidth}p{.58\linewidth}@{}}
+\toprule
+Concepto & Fórmula o criterio esencial\\\midrule
+Transformación lineal & $T(au+bv)=aT(u)+bT(v)$\\
+Matriz canónica & $A=[T(e_1)\;\cdots\;T(e_n)]$\\
+Matriz entre bases & $[T(v)]_{\mathcal C}=[T]_{\mathcal C\leftarrow\mathcal B}[v]_{\mathcal B}$\\
+Núcleo & $\Ker(T)=\{v:T(v)=0\}$\\
+Imagen & $\Ima(T)=\{T(v):v\in V\}$\\
+Rango--nulidad & $\dim V=\rg(T)+\nul(T)$\\
+Cambio de coordenadas & $[v]_{\mathcal C}=P_{\mathcal C}^{-1}P_{\mathcal B}[v]_{\mathcal B}$\\
+Cambio en matriz de $T$ & $[T]_{\mathcal C\leftarrow\mathcal B}=P_{\mathcal C}^{-1}AP_{\mathcal B}$\\
+Semejanza & $A_{\mathcal B}=P_{\mathcal B}^{-1}AP_{\mathcal B}$\\
+Composición & $[S\circ T]=[S][T]$ (con bases compatibles)\\
+Inyectividad & $\Ker(T)=\{0\}$\\
+Sobreyectividad & $\Ima(T)=W$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\ifrespuestas
+\clearpage
+\section{Soluciones comentadas de ejercicios seleccionados (profesor)}
+Se presentan las soluciones de los reactivos impares del banco inicial y de algunos ejercicios complementarios. Los números remiten a la numeración continua de esta versión. En los problemas que se resuelven por eliminación, conviene exigir a los estudiantes la reducción o la verificación por sustitución, no sólo el resultado.
+
+\subsection*{Ejercicio \ref{u5:base:1} (banco inicial)}
+Si $u,v\in U$, $u_1+u_2+u_3=v_1+v_2+v_3=0$. Para $a,b\in\R$, la suma de componentes de $au+bv$ es $a\cdot0+b\cdot0=0$. Por tanto $U$ es subespacio. Escribiendo $x=-y-z$:
+\[
+(x,y,z)=y(-1,1,0)+z(-1,0,1).
+\]
+La base $\{(-1,1,0),(-1,0,1)\}$ es independiente (los coeficientes se leen en las componentes segunda y tercera), de modo que $\dim U=2$.
+
+\subsection*{Ejercicio \ref{u5:base:3} (banco inicial)}
+De $a+b=5$ y $a-b=1$ se obtiene $a=3$, $b=2$. Luego $[v]_{\mathcal B}=(3,2)^t$ y $3(1,1)+2(1,-1)=(5,1)$.
+
+\subsection*{Ejercicio \ref{u5:base:5} (banco inicial)}
+Al aplicar $T$ a $a(x_1,y_1)+b(x_2,y_2)$ cada componente se distribuye linealmente. En particular, $T(e_1)=(2,1)$ y $T(e_2)=(-1,3)$, por lo que la matriz es $\mat{2&-1\\1&3}$.
+
+\subsection*{Ejercicio \ref{u5:base:7} (banco inicial)}
+Resolver $Ax=0$ da $x_2+x_3=0$ y $x_1+2x_2=0$. Si $x_3=t$, entonces $(x_1,x_2,x_3)=t(2,-1,1)$. Hay pivotes en las dos primeras columnas, así que la imagen es $\Span\{(1,0),(2,1)\}=\R^2$. Por ello, $\rg(A)=2$, $\nul(A)=1$ y $2+1=3$.
+
+\subsection*{Ejercicio \ref{u5:base:9} (banco inicial)}
+Se obtiene $x_1=x_3=x_4=0$ y $x_2$ libre. Por tanto $\Ker(A)=\Span\{(0,1,0,0)\}$ y $\Ima(A)=\R^3$, ya que las columnas primera, tercera y cuarta son los vectores canónicos de $\R^3$. Es sobreyectiva, no inyectiva; $\rg(A)=3$, $\nul(A)=1$.
+
+\subsection*{Ejercicio \ref{u5:base:11} (banco inicial)}
+Para $p(x)=a+bx+cx^2$ se tiene $D(p)=b+2cx$. Así $\Ker(D)=\Span\{1\}$ y $\Ima(D)=\mathcal P_1$: para cualquier $u+vx$ basta tomar $p=ux+\frac v2x^2$. Su matriz en $(1,x,x^2)$ y $(1,x)$ es
+\[
+[D]_{(1,x)\leftarrow(1,x,x^2)}=\mat{0&1&0\\0&0&2}.
+\]
+Rango $2$, nulidad $1$, suma $3$.
+
+\subsection*{Ejercicio \ref{u5:base:13} (banco inicial)}
+$T(e_1)=(1,0)$, $T(e_2)=(-1,2)$ y $T(e_3)=(0,1)$. Al colocarlos como columnas:
+\[
+[T]_{\mathcal E_2\leftarrow\mathcal E_3}=\mat{1&-1&0\\0&2&1}.
+\]
+
+\subsection*{Ejercicio \ref{u5:base:15} (banco inicial)}
+$T(1,1)=(3,0)$ y $T(1,-1)=(1,2)$. En la base $\mathcal C$, esas imágenes tienen coordenadas $(3,0)$ y $(-1,2)$. Por tanto
+\[
+[T]_{\mathcal C\leftarrow\mathcal B}=\mat{3&-1\\0&2}.
+\]
+
+\subsection*{Ejercicio \ref{u5:base:17} (banco inicial)}
+Escribimos $(x,y)=a(1,1)+b(1,-1)$, de donde $a=(x+y)/2$ y $b=(x-y)/2$. La linealidad da
+\[
+T(x,y)=a(2,1)+b(-1,3)
+=\left(\frac{x+3y}{2},\,2x-y\right).
+\]
+Al sustituir $(1,1)$ y $(1,-1)$ se comprueban las dos condiciones.
+
+\subsection*{Ejercicio \ref{u5:base:19} (banco inicial)}
+\[
+P_{\mathcal B}=\mat{1&1\\1&-1},\qquad P_{\mathcal B}^{-1}=\frac12\mat{1&1\\1&-1}.
+\]
+Así, $[v]_{\mathcal B}=\frac12(6,2)^t=(3,1)^t$ para $v=(4,2)$.
+
+\subsection*{Ejercicio \ref{u5:base:21} (banco inicial)}
+La matriz $P_{\mathcal C\leftarrow\mathcal B}=\mat{0&2\\1&-1}$ transforma $[v]_{\mathcal B}=(3,1)^t$ en $[v]_{\mathcal C}=(2,2)^t$. Como $\mathcal C=((1,0),(1,1))$, recuperamos $v=2(1,0)+2(1,1)=(4,2)$.
+
+\subsection*{Ejercicio \ref{u5:base:23} (banco inicial)}
+Tenemos $P_{\mathcal B}=\mat{1&1\\1&-1}$ y $P_{\mathcal B}^{-1}=\frac12\mat{1&1\\1&-1}$. Por tanto
+\[
+A_{\mathcal B}=\frac12\mat{1&1\\1&-1}\mat{2&1\\1&-1}\mat{1&1\\1&-1}
+=\frac12\mat{3&3\\3&-1}
+=\mat{3/2&3/2\\3/2&-1/2}.
+\]
+El determinante de $A$ es $-3$; el de $A_{\mathcal B}$ es $(3/2)(-1/2)-(3/2)(3/2)=-3$.
+
+\subsection*{Ejercicio \ref{u5:base:25} (banco inicial)}
+La matriz de $T$ es $A=\mat{2&1\\1&-1}$, con determinante $-3\ne0$. Resolviendo $u=2x+y$, $v=x-y$, se encuentra $x=(u+v)/3$ y $y=(u-2v)/3$. Luego
+\[
+T^{-1}(u,v)=\left(\frac{u+v}{3},\frac{u-2v}{3}\right).
+\]
+
+\subsection*{Ejercicio \ref{u5:base:27} (banco inicial)}
+$R_{90^\circ}=\mat{0&-1\\1&0}$, de modo que $R_{90^\circ}(3,2)=(-2,3)$. Las normas son $\sqrt{13}$ en ambos casos. También $R_{90^\circ}^tR_{90^\circ}=I$.
+
+\subsection*{Ejercicio \ref{u5:base:29} (banco inicial)}
+Para $H_k(x,y)=(x+ky,y)$,
+\[
+[H_k]=\mat{1&k\\0&1},\qquad \det[H_k]=1.
+\]
+Es invertible para cualquier $k\in\R$ y $H_k^{-1}(u,v)=(u-kv,v)$, cuya matriz es $\mat{1&-k\\0&1}$.
+
+\subsection*{Ejercicio \ref{u5:base:31} (banco inicial)}
+Como $T(0)=0$, el núcleo contiene al cero. Si $u,v\in\Ker(T)$ y $a,b\in\R$, se tiene $T(au+bv)=aT(u)+bT(v)=0$. Por el criterio de subespacio, $\Ker(T)$ es subespacio de $V$.
+
+\subsection*{Ejercicio \ref{u5:base:33} (banco inicial)}
+La transformación actúa de $\R^5$ en $\R^3$. Por rango--nulidad, $5=2+\nul(A)$ y $\nul(A)=3$. Existen tres variables libres. Como el rango es $2<3$, la imagen es un subespacio propio de $\R^3$ y la aplicación no es sobreyectiva.
+
+\subsection*{Ejercicio \ref{u5:base:35} (banco inicial)}
+La matriz es $M=\mat{1&1\\1&-1}$, cuyo determinante es $-2$. En consecuencia existe inversa. Sumando las ecuaciones $s_1=v_1+v_2$ y $s_2=v_1-v_2$ resulta $2v_1=s_1+s_2$; restándolas, $2v_2=s_1-s_2$. Así
+\[
+v_1=\frac{s_1+s_2}{2},\qquad v_2=\frac{s_1-s_2}{2}.
+\]
+\fi
+\section*{Lista de comprobación para el estudiante}
+\addcontentsline{toc}{section}{Lista de comprobación}
+Al terminar, compruebe que puede: reconocer subespacios; obtener bases en $\mathbb R^2$ y
+$\mathbb R^3$; calcular producto punto y cruz; hallar la matriz canónica de una transformación;
+reducir una matriz y determinar su núcleo e imagen; aplicar rango--nulidad; construir
+matrices de cambio de base y usar $P_\mathcal C^{-1}AP_\mathcal B$ con dimensiones compatibles.
+
+
+\section*{Bibliografía de consulta}
+\addcontentsline{toc}{section}{Bibliografía de consulta}
+\begin{itemize}
+\item Larson, R. \emph{Fundamentos de álgebra lineal}, 8.ª edición.
+\item Grossman, S. I. \emph{Álgebra lineal}, 7.ª edición.
+\item Lay, D. C. \emph{Álgebra lineal y sus aplicaciones}.
+\item Poole, D. \emph{Álgebra lineal: una introducción moderna}.
+\end{itemize}
+\end{document}
+\ifrespuestas
+\subsection*{Respuestas seleccionadas a la práctica complementaria}
+\textbf{Ejercicio \ref{u5:comp:1}.} $U=\Span\{(1,-3)\}$. Una base es $\{(1,-3)\}$ y la dimensión es $1$.
+Para cualesquiera $s,t,a,b\in\R$, $a(s,-3s)+b(t,-3t)=(as+bt,-3(as+bt))\in U$.
+
+\textbf{Ejercicio \ref{u5:comp:3}.} $P_{\mathcal B}=\mat{2&1\\1&-1}$ tiene determinante $-3\ne0$.
+De $2a+b=5$, $a-b=1$ se obtiene $a=2$, $b=1$;
+$[v]_{\mathcal B}=(2,1)^t$.
+
+\textbf{Ejercicio \ref{u5:comp:5}.} $[S]=\mat{1&-1\\1&1}$, $\det[S]=2$ y
+$S^{-1}(u,v)=\bigl((u+v)/2,(v-u)/2\bigr)$.
+
+\textbf{Ejercicio \ref{u5:comp:7}.} $x=2y-z$, así
+$U=\Span\{(2,1,0),(-1,0,1)\}$, $\dim U=2$;
+un vector normal es $(1,-2,1)$.
+
+\textbf{Ejercicio \ref{u5:comp:9}.} La tercera fila es la suma de las dos primeras; el rango es $2$.
+$\Ker A=\Span\{(-1,1,-1)\}$ y
+$\Ima A=\Span\{(1,0,1),(1,1,2)\}$,
+correspondientes a las columnas pivote de la matriz original.
+Así $\nul A=1$ y $2+1=3$.
+
+\textbf{Ejercicio \ref{u5:comp:11}.} Para $w=(1,1,1)$,
+$P(v)=\tfrac{v\cdot w}{w\cdot w}\,w
+=\tfrac{x+y+z}{3}(1,1,1)$.
+Su matriz es $\frac13\mat{1&1&1\\1&1&1\\1&1&1}$.
+$\Ker P=\{(x,y,z):x+y+z=0\}$ (un plano de dimensión $2$)
+y $\Ima P=\Span\{(1,1,1)\}$ (una recta).
+\fi
+

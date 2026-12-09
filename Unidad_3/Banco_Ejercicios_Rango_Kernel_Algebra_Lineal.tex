@@ -1,0 +1,337 @@
+% ================================================================
+% Álgebra Lineal - Banco de ejercicios: rango y kernel de una matriz
+% Cambie \mostrarrespuestastrue por \mostrarrespuestasfalse para
+% obtener la versión de los estudiantes (sin clave de respuestas).
+% ================================================================
+\documentclass[12pt,letterpaper]{article}
+
+% Codificación, idioma y tipografía
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,mexico]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+
+% Diseño y utilidades
+\usepackage[letterpaper,margin=2.3cm,headheight=15pt]{geometry}
+\usepackage{enumitem,booktabs,array,longtable,multicol}
+\usepackage{xcolor,graphicx,hyperref,fancyhdr,microtype}
+\usepackage{parskip}
+\setlength{\parskip}{0.48em}
+\setlength{\parindent}{0pt}
+\definecolor{azulinstitucional}{RGB}{22,72,120}
+\hypersetup{colorlinks=true,linkcolor=azulinstitucional,urlcolor=azulinstitucional}
+
+% Encabezados y pies de página
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{azulinstitucional}{Álgebra Lineal}}
+\fancyhead[R]{\small Rango y núcleo de matrices}
+\fancyfoot[L]{\small Material de clase}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Elegir versión con/sin respuestas
+\newif\ifmostrarrespuestas
+\mostrarrespuestastrue   % Versión del profesor
+%\mostrarrespuestasfalse % Versión de los estudiantes
+
+% Entorno de ejercicio con numeración continua
+\newcounter{ejercicio}
+\newenvironment{ejercicio}{%
+  \refstepcounter{ejercicio}%
+  \par\medskip\noindent\textbf{\textcolor{azulinstitucional}{Ejercicio \theejercicio.}}\par\smallskip
+}{\par\medskip}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries\textcolor{azulinstitucional}{Banco de ejercicios}}\\[4pt]
+  {\large Rango y kernel (núcleo) de una matriz}\\[5pt]
+  \textit{Álgebra Lineal --- 18 ejercicios graduados}
+\end{center}
+\vspace{0.4em}
+
+\section*{1. Recordatorio teórico}
+Sea $A\in M_{m\times n}(\mathbb{R})$. El \emph{rango} de $A$ es el número de
+pivotes que se obtiene al reducir la matriz por filas y coincide con la
+dimensión de la imagen de la transformación lineal asociada:
+\[
+  \operatorname{rg}(A)=\dim\operatorname{Im}(A).
+\]
+El \emph{kernel} o \emph{núcleo} es el conjunto de soluciones del sistema
+homogéneo:
+\[
+  \ker(A)=\left\{\mathbf{x}\in\mathbb{R}^{n}:A\mathbf{x}=\mathbf{0}\right\}.
+\]
+Su dimensión se llama \emph{nulidad}. El teorema rango--nulidad establece:
+\[
+  \boxed{\operatorname{rg}(A)+\dim\ker(A)=n,}
+\]
+donde $n$ es el número de \textbf{columnas} de la matriz.
+
+\textbf{Instrucciones generales.} Para cada matriz, determine:
+\begin{enumerate}[label=\alph*),leftmargin=2.2em,itemsep=0pt]
+  \item su forma escalonada (o escalonada reducida), mediante operaciones elementales por filas;
+  \item su rango;
+  \item la solución general de $A\mathbf{x}=\mathbf{0}$ y la descripción paramétrica de $\ker(A)$;
+  \item una base de $\ker(A)$ y su dimensión;
+  \item la verificación del teorema rango--nulidad.
+\end{enumerate}
+
+\section*{2. Ejemplo resuelto en el pizarrón}
+Considere la matriz
+\[
+  A=\begin{pmatrix}
+    1&1&1\\
+    0&1&2\\
+    1&2&3
+  \end{pmatrix}.
+\]
+Aplicando $R_3\leftarrow R_3-R_1$ y, después,
+$R_3\leftarrow R_3-R_2$:
+\[
+  A\sim\begin{pmatrix}
+    1&1&1\\
+    0&1&2\\
+    0&0&0
+  \end{pmatrix}.
+\]
+Hay dos pivotes, por lo que $\operatorname{rg}(A)=2$.
+El sistema homogéneo equivalente es
+\[
+  \begin{cases}
+    x+y+z=0,\\
+    y+2z=0.
+  \end{cases}
+\]
+De la segunda ecuación, $y=-2z$, y de la primera, $x=z$.
+Al tomar $z=t$ se obtiene
+\[
+  \begin{pmatrix}x\\y\\z\end{pmatrix}
+   =t\begin{pmatrix}1\\-2\\1\end{pmatrix},\qquad t\in\mathbb{R}.
+\]
+Por lo tanto,
+\[
+ \ker(A)=\operatorname{span}\left\{\begin{pmatrix}1\\-2\\1\end{pmatrix}\right\},
+ \qquad \dim\ker(A)=1.
+\]
+Finalmente, $\operatorname{rg}(A)+\dim\ker(A)=2+1=3$, que es el número de
+columnas de $A$. Como complemento, una base de la imagen está formada por
+las columnas pivote \emph{de la matriz original}:
+\[
+  \mathcal B_{\operatorname{Im}(A)}=
+  \left\{\begin{pmatrix}1\\0\\1\end{pmatrix},
+  \begin{pmatrix}1\\1\\2\end{pmatrix}\right\}.
+\]
+
+\section*{3. Bloque A: nivel básico}
+\textit{Objetivo: identificar pivotes, variables libres y núcleos triviales y no triviales.}
+
+\begin{ejercicio}
+\[
+ A=\begin{pmatrix}1&2\\2&4\end{pmatrix}.
+\]
+\end{ejercicio}
+\begin{ejercicio}
+\[
+ A=\begin{pmatrix}1&2\\3&5\end{pmatrix}.
+\]
+\end{ejercicio}
+\begin{ejercicio}
+\[
+ A=\begin{pmatrix}1&2&3\\2&4&6\end{pmatrix}.
+\]
+\end{ejercicio}
+\begin{ejercicio}
+\[
+ A=\begin{pmatrix}1&0&2\\0&1&-1\end{pmatrix}.
+\]
+\end{ejercicio}
+\begin{ejercicio}
+\[
+ A=\begin{pmatrix}1&2\\0&1\\1&3\end{pmatrix}.
+\]
+\end{ejercicio}
+\begin{ejercicio}
+\[
+ A=\begin{pmatrix}1&2\\2&4\\3&6\end{pmatrix}.
+\]
+\end{ejercicio}
+
+\section*{4. Bloque B: nivel intermedio}
+\textit{Objetivo: reducir matrices de $3\times3$ y reconocer dependencias lineales.}
+
+\begin{ejercicio}
+\[
+ A=\begin{pmatrix}1&1&1\\0&1&2\\1&2&3\end{pmatrix}.
+\]
+\end{ejercicio}
+\begin{ejercicio}
+\[
+ A=\begin{pmatrix}1&2&0\\0&1&1\\0&0&1\end{pmatrix}.
+\]
+\end{ejercicio}
+\begin{ejercicio}
+\[
+ A=\begin{pmatrix}1&2&1\\2&4&2\\0&1&1\end{pmatrix}.
+\]
+\end{ejercicio}
+\begin{ejercicio}
+\[
+ A=\begin{pmatrix}1&1&0\\0&0&0\\0&0&1\end{pmatrix}.
+\]
+\end{ejercicio}
+\begin{ejercicio}
+\[
+ A=\begin{pmatrix}1&2&-1\\2&4&-2\\-1&-2&1\end{pmatrix}.
+\]
+\end{ejercicio}
+\begin{ejercicio}
+\[
+ A=\begin{pmatrix}2&1&0\\0&1&1\\2&2&1\end{pmatrix}.
+\]
+\end{ejercicio}
+
+\section*{5. Bloque C: nivel avanzado}
+\textit{Objetivo: trabajar con matrices rectangulares y varias variables libres.}
+
+\begin{ejercicio}
+\[
+ A=\begin{pmatrix}1&0&2&-1\\0&1&-1&3\\0&0&0&0\end{pmatrix}.
+\]
+\end{ejercicio}
+\begin{ejercicio}
+\[
+ A=\begin{pmatrix}1&2&0&1\\0&1&1&-1\\0&0&1&2\end{pmatrix}.
+\]
+\end{ejercicio}
+\begin{ejercicio}
+\[
+ A=\begin{pmatrix}1&0&1\\0&1&1\\1&1&2\\2&1&3\end{pmatrix}.
+\]
+\end{ejercicio}
+\begin{ejercicio}
+\[
+ A=\begin{pmatrix}1&0&1&2\\0&1&-1&0\\0&0&0&0\\0&0&0&0\end{pmatrix}.
+\]
+\end{ejercicio}
+
+\section*{6. Bloque D: análisis y aplicación}
+
+\begin{ejercicio}
+\textbf{Rango y núcleo en función de un parámetro.}
+Sea
+\[
+ A=\begin{pmatrix}1&2&0\\0&a&1\\0&0&a-1\end{pmatrix}.
+\]
+Determine los valores de $a\in\mathbb{R}$ para los cuales el kernel es
+trivial y aquellos para los que no lo es. Calcule una base de $\ker(A)$ en
+cada caso y justifique el rango de $A$.
+\end{ejercicio}
+
+\begin{ejercicio}
+\textbf{Imagen y kernel de una transformación lineal.}
+Sea $T:\mathbb{R}^4\to\mathbb{R}^3$, definida por $T(\mathbf x)=A\mathbf x$,
+con
+\[
+ A=\begin{pmatrix}1&0&1&0\\0&1&0&1\\1&1&1&1\end{pmatrix}.
+\]
+Determine $\operatorname{rg}(A)$, una base de $\operatorname{Im}(T)$, una
+base de $\ker(T)$ y compruebe el teorema rango--nulidad.
+\end{ejercicio}
+
+\ifmostrarrespuestas
+\clearpage
+\section*{7. Clave de respuestas para el profesor}
+\textbf{Convención:} las tuplas de la última columna forman una base del
+kernel. La base $\varnothing$ corresponde al subespacio trivial
+$\ker(A)=\{\mathbf0\}$.
+
+\small
+\renewcommand{\arraystretch}{1.19}
+\begin{longtable}{@{}rccp{9.2cm}@{}}
+\toprule
+\textbf{Ej.} & \textbf{Rango} & \textbf{Nulidad} & \textbf{Base de $\ker(A)$}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Ej.} & \textbf{Rango} & \textbf{Nulidad} & \textbf{Base de $\ker(A)$}\\
+\midrule
+\endhead
+1 & 1 & 1 & $\{(-2,1)\}$\\
+2 & 2 & 0 & $\varnothing$\\
+3 & 1 & 2 & $\{(-2,1,0),\,(-3,0,1)\}$\\
+4 & 2 & 1 & $\{(-2,1,1)\}$\\
+5 & 2 & 0 & $\varnothing$\\
+6 & 1 & 1 & $\{(-2,1)\}$\\
+7 & 2 & 1 & $\{(1,-2,1)\}$\\
+8 & 3 & 0 & $\varnothing$\\
+9 & 2 & 1 & $\{(1,-1,1)\}$\\
+10 & 2 & 1 & $\{(-1,1,0)\}$\\
+11 & 1 & 2 & $\{(-2,1,0),\,(1,0,1)\}$\\
+12 & 2 & 1 & $\{(-1,2,-2)\}$\\
+13 & 2 & 2 & $\{(-2,1,1,0),\,(1,-3,0,1)\}$\\
+14 & 3 & 1 & $\{(-7,3,-2,1)\}$\\
+15 & 2 & 1 & $\{(-1,-1,1)\}$\\
+16 & 2 & 2 & $\{(-1,1,1,0),\,(-2,0,0,1)\}$\\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\subsection*{Solución del ejercicio 17}
+Por tratarse de una matriz triangular,
+\[
+  \det(A)=a(a-1).
+\]
+Se distinguen tres casos:
+\[
+\begin{array}{c|c|l}
+\text{Valor de }a & \operatorname{rg}(A) & \ker(A)\\\hline
+ a=0 & 2 & \operatorname{span}\{(-2,1,0)\}\\
+ a=1 & 2 & \operatorname{span}\{(2,-1,1)\}\\
+ a\notin\{0,1\} & 3 & \{\mathbf0\}
+\end{array}
+\]
+En particular, el kernel es trivial si, y solo si, $a\notin\{0,1\}$.
+
+\subsection*{Solución del ejercicio 18}
+La tercera fila es la suma de las dos primeras; estas dos son linealmente
+independientes. Por tanto,
+\[
+ \operatorname{rg}(A)=2,\qquad \dim\ker(A)=4-2=2.
+\]
+Una base de la imagen está dada por las columnas pivote de $A$:
+\[
+ \mathcal B_{\operatorname{Im}(T)}
+   =\big\{(1,0,1),\,(0,1,1)\big\}.
+\]
+Las ecuaciones independientes del sistema homogéneo son $x_1+x_3=0$ y
+$x_2+x_4=0$. Tomando $x_3=s$ y $x_4=t$ se obtiene
+\[
+ (x_1,x_2,x_3,x_4)=s(-1,0,1,0)+t(0,-1,0,1),
+\]
+de donde
+\[
+ \mathcal B_{\ker(T)}
+   =\big\{(-1,0,1,0),\,(0,-1,0,1)\big\},
+\]
+y se verifica $2+2=4$.
+
+\subsection*{Propuesta de distribución de la clase (60 minutos)}
+\begin{center}
+\begin{tabular}{@{}p{2.1cm}p{12.8cm}@{}}
+\toprule
+\textbf{Tiempo} & \textbf{Actividad}\\\midrule
+10 minutos & Recordatorio del rango, el kernel y el teorema rango--nulidad.\\
+15 minutos & Resolución guiada de los ejercicios 1, 3 y 7.\\
+20 minutos & Trabajo de los estudiantes: ejercicios 9, 11 y 13.\\
+10 minutos & Discusión de variables libres y bases del kernel.\\
+5 minutos  & Cierre conceptual con el ejercicio 17.\\
+\bottomrule
+\end{tabular}
+\end{center}
+\fi
+
+\end{document}

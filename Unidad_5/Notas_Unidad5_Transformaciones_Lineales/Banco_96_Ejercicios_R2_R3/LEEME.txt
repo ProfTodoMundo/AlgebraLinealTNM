@@ -1,0 +1,23 @@
+BANCO AMPLIADO DE EJERCICIOS - ALGEBRA LINEAL ACF-0903
+Carlos Ernesto Martinez | Tecnologico Nacional de Mexico
+Version: diciembre 2026
+
+CONTENIDO Y USO
+1. Banco_96_Estudiantes.pdf: problemario independiente con 96 ejercicios nuevos, sin respuestas (13 paginas).
+2. Banco_96_Profesor.pdf: mismos 96 ejercicios y solucionario comentado de los 48 impares (23 paginas).
+3. Unidad5_Notas_Alumnos_Banco96.pdf: notas de transformaciones lineales, 48 ejercicios anteriores y banco ampliado de 96, sin solucionarios (52 paginas).
+4. Unidad5_Notas_Ampliadas_Banco96.pdf: notas completas de profesor con soluciones impares de los bancos (67 paginas).
+5. Archivos .tex: fuentes editables. Los archivos principales requieren Banco_96_Contenido.tex y Banco_96_Soluciones_Impares.tex en la misma carpeta.
+
+ORGANIZACION NUEVO BANCO
+A-F: R2: operaciones y geometria, subespacios, bases, matriz asociada, nucleo e imagen, composicion y semejanza.
+G-L: R3: producto punto/cruz, planos, bases, transformaciones geometricas, matrices rectangulares, y cambio de base.
+Cada bloque tiene 8 ejercicios: 2 basicos, 3 intermedios, 3 avanzados. Total: 96.
+
+COMPILACION
+- pdflatex Banco_96_Estudiantes.tex (dos veces) / latexmk -pdf Banco_96_Estudiantes.tex
+- pdflatex Banco_96_Profesor.tex
+- pdflatex Unidad5_Notas_Alumnos_Banco96.tex
+- pdflatex Unidad5_Notas_Ampliadas_Banco96.tex
+
+Se usa la convencion [v]_C = P_C^{-1} P_B [v]_B y [T]_(C<-B)=P_C^{-1} A P_B.

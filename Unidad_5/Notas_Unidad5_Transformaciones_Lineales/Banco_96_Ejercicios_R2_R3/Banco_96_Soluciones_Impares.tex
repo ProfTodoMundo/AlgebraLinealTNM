@@ -1,0 +1,162 @@
+\section*{Solucionario comentado: ejercicios impares del banco nuevo}
+\addcontentsline{toc}{section}{Solucionario del banco nuevo}
+Los números corresponden exclusivamente al presente banco de 96 ejercicios.
+Se desarrollan los ejercicios impares; la verificación de los pares se deja para
+retroalimentación en clase. Las matrices de cambio de base usan siempre la convención
+$P_{\mathcal C\leftarrow\mathcal B}=P_\mathcal C^{-1}P_\mathcal B$.
+\subsection*{Bloque A. Operaciones, norma y geometría en $\mathbb R^2$}
+\paragraph{Ejercicio E1 (básico).}
+Operando componente a componente: \(u+v=\begin{pmatrix}-1\\3\end{pmatrix}\), \(u-v=\begin{pmatrix}5\\-5\end{pmatrix}\), \(2u-3v=\begin{pmatrix}13\\-14\end{pmatrix}\). El producto escalar es \(u\cdot v=-10\), y las normas son \(\|u\|=\sqrt{5}\), \(\|v\|=5\).
+
+\paragraph{Ejercicio E3 (intermedio).}
+Usando \(\cos\theta=\frac{u\cdot v}{\|u\|\|v\|}\) se obtiene \(u\cdot v=0\), \(\|u\|=\sqrt{5}\), \(\|v\|=\sqrt{5}\); así \(\cos\theta=0\). Como el producto punto es cero, los vectores son ortogonales.
+
+\paragraph{Ejercicio E5 (intermedio).}
+La proyección ortogonal es \(u_\parallel=\frac{u\cdot w}{w\cdot w}w=\begin{pmatrix}3\\3\end{pmatrix}\). La componente perpendicular es \(u_\perp=u-u_\parallel=\begin{pmatrix}1\\-1\end{pmatrix}\). En efecto, \(u_\perp\cdot w=0=0\).
+
+\paragraph{Ejercicio E7 (avanzado).}
+El determinante es \(\det[u\ v]=7\). El área es su valor absoluto, \(7\). Como el determinante no es cero, son independientes y forman una base.
+
+\subsection*{Bloque B. Subespacios, rectas y conjuntos generados en $\mathbb R^2$}
+\paragraph{Ejercicio E9 (básico).}
+Todos sus elementos son \((t,-2t)=t(1,-2)\). Es el espacio generado por \((1,-2)\), contiene el cero y es cerrado bajo combinaciones lineales: \(\lambda(t,-2t)+\mu(s,-2s)=(\lambda t+\mu s,-2(\lambda t+\mu s))\). Una base es \(\{(1,-2)\}\), su dimensión es \(1\).
+
+\paragraph{Ejercicio E11 (intermedio).}
+El vector cero no pertenece a \(H\), ya que \(0\ne 1\). Por ello no es subespacio; geométricamente es una recta afín que no pasa por el origen.
+
+\paragraph{Ejercicio E13 (intermedio).}
+La matriz de vectores es \(\left[\begin{matrix}1 & -2\\2 & -4\end{matrix}\right]\) y su rango es \(1\). Una base puede tomarse de las columnas originales pivote: \(\operatorname{span}\left\{\begin{pmatrix}1\\2\end{pmatrix}\right\}\). El generado es una recta que pasa por el origen.
+
+\paragraph{Ejercicio E15 (avanzado).}
+Si \((x,y)\in U\cap W\), entonces \(2x=-3x\); como las pendientes son distintas, \(x=y=0\). Así \(U\cap W=\{0\}\). Los vectores \((1,2)\) y \((1,-3)\) tienen determinante \(-5\ne0\), de modo que \(U+W=\mathbb R^2\) y \(\dim(U+W)=2\).
+
+\subsection*{Bloque C. Bases, coordenadas y cambio de base en $\mathbb R^2$}
+\paragraph{Ejercicio E17 (básico).}
+La matriz de base es \(P_{\mathcal B}=\left[\begin{matrix}1 & 1\\1 & -1\end{matrix}\right]\), con \(\det P_{\mathcal B}=-2\neq0\). Resolvemos \(P_{\mathcal B}c=v\): \[c=P_{\mathcal B}^{-1}v=\left[\begin{matrix}\frac{1}{2} & \frac{1}{2}\\\frac{1}{2} & - \frac{1}{2}\end{matrix}\right]\begin{pmatrix}5\\1\end{pmatrix}=\begin{pmatrix}3\\2\end{pmatrix}.\] En consecuencia, \([v]_{\mathcal B}=\begin{pmatrix}3\\2\end{pmatrix}\) y \(P_{\mathcal B}[v]_{\mathcal B}=\begin{pmatrix}5\\1\end{pmatrix}\).
+
+\paragraph{Ejercicio E19 (intermedio).}
+La matriz de base es \(P_{\mathcal B}=\left[\begin{matrix}1 & 2\\0 & 1\end{matrix}\right]\), con \(\det P_{\mathcal B}=1\neq0\). Resolvemos \(P_{\mathcal B}c=v\): \[c=P_{\mathcal B}^{-1}v=\left[\begin{matrix}1 & -2\\0 & 1\end{matrix}\right]\begin{pmatrix}5\\3\end{pmatrix}=\begin{pmatrix}-1\\3\end{pmatrix}.\] En consecuencia, \([v]_{\mathcal B}=\begin{pmatrix}-1\\3\end{pmatrix}\) y \(P_{\mathcal B}[v]_{\mathcal B}=\begin{pmatrix}5\\3\end{pmatrix}\).
+
+\paragraph{Ejercicio E21 (intermedio).}
+Las matrices canónicas de las bases son \(P_{\mathcal B}=\left[\begin{matrix}1 & 1\\1 & -1\end{matrix}\right]\) y \(P_{\mathcal C}=\left[\begin{matrix}1 & 0\\1 & 1\end{matrix}\right]\). Luego \[P_{\mathcal C\leftarrow\mathcal B}=P_{\mathcal C}^{-1}P_{\mathcal B}=\left[\begin{matrix}1 & 1\\0 & -2\end{matrix}\right].\] Aplicando la matriz de transición, \[[v]_{\mathcal C}=\left[\begin{matrix}1 & 1\\0 & -2\end{matrix}\right]\begin{pmatrix}3\\1\end{pmatrix}=\begin{pmatrix}4\\-2\end{pmatrix}.\] Comprobación: ambas coordenadas reconstruyen \(v=\begin{pmatrix}4\\2\end{pmatrix}\).
+
+\paragraph{Ejercicio E23 (avanzado).}
+Las matrices canónicas de las bases son \(P_{\mathcal B}=\left[\begin{matrix}1 & 2\\0 & 1\end{matrix}\right]\) y \(P_{\mathcal C}=\left[\begin{matrix}0 & 1\\1 & 1\end{matrix}\right]\). Luego \[P_{\mathcal C\leftarrow\mathcal B}=P_{\mathcal C}^{-1}P_{\mathcal B}=\left[\begin{matrix}-1 & -1\\1 & 2\end{matrix}\right].\] Aplicando la matriz de transición, \[[v]_{\mathcal C}=\left[\begin{matrix}-1 & -1\\1 & 2\end{matrix}\right]\begin{pmatrix}-2\\4\end{pmatrix}=\begin{pmatrix}-2\\6\end{pmatrix}.\] Comprobación: ambas coordenadas reconstruyen \(v=\begin{pmatrix}6\\4\end{pmatrix}\).
+
+\subsection*{Bloque D. Matrices asociadas y linealidad en $\mathbb R^2$}
+\paragraph{Ejercicio E25 (básico).}
+Por ser \(T(v)=Av\) con \(A=\left[\begin{matrix}2 & -1\\1 & 3\end{matrix}\right]\), se cumple \(T(au+bv)=aT(u)+bT(v)\). Además \(T(e_1)=\begin{pmatrix}2\\1\end{pmatrix}\) y \(T(e_2)=\begin{pmatrix}-1\\3\end{pmatrix}\), así \([T]_\mathcal E=[T(e_1)\ T(e_2)]=\left[\begin{matrix}2 & -1\\1 & 3\end{matrix}\right]\).
+
+\paragraph{Ejercicio E27 (intermedio).}
+Se obtiene \(F(0,0)=(1,2)\ne(0,0)\). Toda transformación lineal debe llevar el cero al cero; por tanto \(F\) no es lineal.
+
+\paragraph{Ejercicio E29 (intermedio).}
+Formamos \(P_\mathcal B=\left[\begin{matrix}1 & 1\\1 & -1\end{matrix}\right]\) y \(Y=\left[\begin{matrix}2 & 0\\1 & 3\end{matrix}\right]\). Dado que \(AP_\mathcal B=Y\), tenemos \[A=YP_\mathcal B^{-1}=\left[\begin{matrix}1 & 1\\2 & -1\end{matrix}\right].\] Por tanto \(T(x,y)=\begin{pmatrix}x + y\\2 x - y\end{pmatrix}\).
+
+\paragraph{Ejercicio E31 (avanzado).}
+La matriz es \(R=\left[\begin{matrix}0 & -1\\1 & 0\end{matrix}\right]\) y \(Rv=\begin{pmatrix}3\\2\end{pmatrix}\). Se verifica \(\|v\|^2=2^2+(-3)^2=13\) y \(\|Rv\|^2=13=13\).
+
+\subsection*{Bloque E. Núcleo, imagen, rango y nulidad en $\mathbb R^2$}
+\paragraph{Ejercicio E33 (básico).}
+La reducción de Gauss--Jordan produce \[A\sim \left[\begin{matrix}1 & 2\\0 & 0\end{matrix}\right].\] Por tanto hay 1 pivotes y \(\operatorname{rg}(A)=1\). Las columnas pivote de la matriz original forman una base de la imagen: \[\mathcal B_{\operatorname{Im}A}=\operatorname{span}\left\{\begin{pmatrix}1\\2\end{pmatrix}\right\}.\] Resolviendo \(A\mathbf x=\mathbf 0\) se obtiene \[\operatorname{Ker}(A)=\operatorname{span}\left\{\begin{pmatrix}-2\\1\end{pmatrix}\right\},\qquad\operatorname{nul}(A)=1.\] Comprobación: \(1+1=2\), el número de columnas.
+
+\paragraph{Ejercicio E35 (intermedio).}
+La reducción de Gauss--Jordan produce \[A\sim \left[\begin{matrix}1 & -1\\0 & 0\end{matrix}\right].\] Por tanto hay 1 pivotes y \(\operatorname{rg}(A)=1\). Las columnas pivote de la matriz original forman una base de la imagen: \[\mathcal B_{\operatorname{Im}A}=\operatorname{span}\left\{\begin{pmatrix}1\\-1\end{pmatrix}\right\}.\] Resolviendo \(A\mathbf x=\mathbf 0\) se obtiene \[\operatorname{Ker}(A)=\operatorname{span}\left\{\begin{pmatrix}1\\1\end{pmatrix}\right\},\qquad\operatorname{nul}(A)=1.\] Comprobación: \(1+1=2\), el número de columnas.
+
+\paragraph{Ejercicio E37 (intermedio).}
+La reducción de Gauss--Jordan produce \[A\sim \left[\begin{matrix}1 & 0\\0 & 0\end{matrix}\right].\] Por tanto hay 1 pivotes y \(\operatorname{rg}(A)=1\). Las columnas pivote de la matriz original forman una base de la imagen: \[\mathcal B_{\operatorname{Im}A}=\operatorname{span}\left\{\begin{pmatrix}3\\0\end{pmatrix}\right\}.\] Resolviendo \(A\mathbf x=\mathbf 0\) se obtiene \[\operatorname{Ker}(A)=\operatorname{span}\left\{\begin{pmatrix}0\\1\end{pmatrix}\right\},\qquad\operatorname{nul}(A)=1.\] Comprobación: \(1+1=2\), el número de columnas.
+
+\paragraph{Ejercicio E39 (avanzado).}
+La reducción de Gauss--Jordan produce \[A\sim \left[\begin{matrix}1 & 0\\0 & 1\end{matrix}\right].\] Por tanto hay 2 pivotes y \(\operatorname{rg}(A)=2\). Las columnas pivote de la matriz original forman una base de la imagen: \[\mathcal B_{\operatorname{Im}A}=\operatorname{span}\left\{\begin{pmatrix}1\\0\end{pmatrix},\;\begin{pmatrix}0\\1\end{pmatrix}\right\}.\] Resolviendo \(A\mathbf x=\mathbf 0\) se obtiene \[\operatorname{Ker}(A)=\{\mathbf0\},\qquad\operatorname{nul}(A)=0.\] Comprobación: \(2+0=2\), el número de columnas.
+
+\subsection*{Bloque F. Composición, inversas y semejanza en $\mathbb R^2$}
+\paragraph{Ejercicio E41 (básico).}
+Por la composición, \([S\circ T]=CA=\left[\begin{matrix}0 & -1\\1 & 1\end{matrix}\right]\), mientras \([T\circ S]=AC=\left[\begin{matrix}1 & -1\\1 & 0\end{matrix}\right]\). Los productos difieren: el orden de composición sí importa.
+
+\paragraph{Ejercicio E43 (intermedio).}
+Como \(\det A=1\ne0\), es un isomorfismo. \(A^{-1}=\left[\begin{matrix}1 & -1\\-1 & 2\end{matrix}\right]\). La verificación \(AA^{-1}=I\) garantiza que \(T^{-1}(v)=A^{-1}v\).
+
+\paragraph{Ejercicio E45 (intermedio).}
+La matriz de base \(P=\left[\begin{matrix}1 & 1\\1 & -1\end{matrix}\right]\) es invertible. La representación se obtiene por semejanza: \[[T]_{\mathcal B\leftarrow\mathcal B}=P^{-1}AP=\left[\begin{matrix}3 & -1\\0 & 2\end{matrix}\right].\] Los determinantes coinciden: \(\det A=6=\det(P^{-1}AP)\).
+
+\paragraph{Ejercicio E47 (avanzado).}
+Multiplicamos: \(A^2=\left[\begin{matrix}1 & 2\\0 & 1\end{matrix}\right]\) y \(A^3=\left[\begin{matrix}1 & 3\\0 & 1\end{matrix}\right]\). Como \(A^2\neq A\), no es una proyección.
+
+\subsection*{Bloque G. Operaciones vectoriales y geometría en $\mathbb R^3$}
+\paragraph{Ejercicio E49 (básico).}
+La suma es \(u+v=\begin{pmatrix}3\\1\\2\end{pmatrix}\). El producto punto es \(u\cdot v=-3\). Usando el determinante de productos cruzados, \(u\times v=\begin{pmatrix}5\\-5\\-5\end{pmatrix}\). La verificación da \((u\times v)\cdot u=0\) y \((u\times v)\cdot v=0\).
+
+\paragraph{Ejercicio E51 (intermedio).}
+Por el producto cruz, \(u\times v=\begin{pmatrix}-6\\-1\\3\end{pmatrix}\), así el área del paralelogramo es \(\|u\times v\|=\sqrt{46}\); el área del triángulo es \(\tfrac12\|u\times v\|=\frac{\sqrt{46}}{2}\).
+
+\paragraph{Ejercicio E53 (intermedio).}
+Aplicamos \(\operatorname{proj}_w(v)=\frac{v\cdot w}{w\cdot w}w\). Por tanto \(v_\parallel=\begin{pmatrix}\frac{5}{2}\\\frac{5}{2}\\0\end{pmatrix}\), \(v_\perp=v-v_\parallel=\begin{pmatrix}- \frac{1}{2}\\\frac{1}{2}\\4\end{pmatrix}\) y \(v_\perp\cdot w=0\).
+
+\paragraph{Ejercicio E55 (avanzado).}
+El producto mixto es \(u\cdot(v\times w)=\det[u\ v\ w]=-4\). El volumen es \(4\). Dado que el determinante no es cero, forman una base.
+
+\subsection*{Bloque H. Rectas, planos y subespacios en $\mathbb R^3$}
+\paragraph{Ejercicio E57 (básico).}
+Es el núcleo de la transformación lineal \(f(x,y,z)=1x+(2)y+(-1)z\); por ello es subespacio. Reduciendo la fila \(\left[\begin{matrix}1 & 2 & -1\end{matrix}\right]\) se obtiene \(U=\operatorname{span}\left\{\begin{pmatrix}-2\\1\\0\end{pmatrix},\;\begin{pmatrix}1\\0\\1\end{pmatrix}\right\}\). Su dimensión es \(2\) y \(n=\begin{pmatrix}1\\2\\-1\end{pmatrix}\) es un vector normal.
+
+\paragraph{Ejercicio E59 (intermedio).}
+El origen no pertenece al conjunto, pues \(0\neq 1\). Es un plano afín que no contiene al origen, por lo tanto no es subespacio.
+
+\paragraph{Ejercicio E61 (intermedio).}
+Aplicando Gauss--Jordan, \(A\sim \left[\begin{matrix}1 & 0 & -1\\0 & 1 & 1\end{matrix}\right]\). Los vectores solución generan \(\operatorname{span}\left\{\begin{pmatrix}1\\-1\\1\end{pmatrix}\right\}\). La intersección tiene dimensión \(1\) y es una recta por el origen.
+
+\paragraph{Ejercicio E63 (avanzado).}
+Los vectores son independientes porque \(u\times v=\begin{pmatrix}-1\\-1\\1\end{pmatrix}\ne0\). Un vector normal es \(n=\begin{pmatrix}-1\\-1\\1\end{pmatrix}\), por lo que la ecuación es \(-1x+(-1)y+(1)z=0\). La dimensión es \(2\).
+
+\subsection*{Bloque I. Bases, coordenadas y ortogonalidad en $\mathbb R^3$}
+\paragraph{Ejercicio E65 (básico).}
+La matriz de base \(P=\left[\begin{matrix}1 & 0 & 1\\0 & 1 & 1\\0 & 0 & 1\end{matrix}\right]\) tiene determinante \(1\ne0\). Resolviendo \(Pc=v\), resulta \(c=P^{-1}v=\begin{pmatrix}2\\1\\1\end{pmatrix}\). La reconstrucción \(Pc=\begin{pmatrix}3\\2\\1\end{pmatrix}\) confirma las coordenadas.
+
+\paragraph{Ejercicio E67 (intermedio).}
+El determinante de \([b_1\ b_2\ b_3]\) es \(\det P=1\). Al ser no nulo, la familia es linealmente independiente y genera \(\mathbb R^3\).
+
+\paragraph{Ejercicio E69 (intermedio).}
+La matriz de transición es \(P_\mathcal C^{-1}P_\mathcal B=\left[\begin{matrix}1 & -1 & 1\\0 & 1 & 0\\0 & 0 & 1\end{matrix}\right]\). En consecuencia, \([v]_\mathcal C=\left[\begin{matrix}1 & -1 & 1\\0 & 1 & 0\\0 & 0 & 1\end{matrix}\right]\begin{pmatrix}2\\-1\\3\end{pmatrix}=\begin{pmatrix}6\\-1\\3\end{pmatrix}\). Ambas bases representan el vector canónico \(\begin{pmatrix}5\\-1\\3\end{pmatrix}\).
+
+\paragraph{Ejercicio E71 (avanzado).}
+Conservamos \(u_1=u\) y calculamos \(u_2=v-\frac{v\cdot u}{u\cdot u}u=\begin{pmatrix}1\\-1\\0\end{pmatrix}\). Como \(u\cdot u_2=0\), los vectores obtenidos son ortogonales. Si se requiere base ortonormal, dividir cada uno entre su norma.
+
+\subsection*{Bloque J. Transformaciones geométricas y matrices en $\mathbb R^3$}
+\paragraph{Ejercicio E73 (básico).}
+La acción sobre un vector es \(T(2,-1,3)=\begin{pmatrix}2\\-1\\0\end{pmatrix}\). El núcleo es \(\operatorname{span}\left\{\begin{pmatrix}0\\0\\1\end{pmatrix}\right\}\), y la imagen \(\operatorname{span}\left\{\begin{pmatrix}1\\0\\0\end{pmatrix},\;\begin{pmatrix}0\\1\\0\end{pmatrix}\right\}\). Es la proyección ortogonal sobre el plano xy.
+
+\paragraph{Ejercicio E75 (intermedio).}
+Se obtiene \(R(1,2,3)^t=\begin{pmatrix}-2\\1\\3\end{pmatrix}\). En efecto \(R^tR=\left[\begin{matrix}1 & 0 & 0\\0 & 1 & 0\\0 & 0 & 1\end{matrix}\right]=I\), por lo cual preserva longitudes y ángulos. El determinante es \(\det R=1\), de modo que preserva orientación.
+
+\paragraph{Ejercicio E77 (intermedio).}
+Las imágenes son las columnas \(T(e_1)=\begin{pmatrix}2\\0\\0\end{pmatrix}, T(e_2)=\begin{pmatrix}0\\1\\0\end{pmatrix}, T(e_3)=\begin{pmatrix}0\\0\\3\end{pmatrix}\). El factor absoluto de volumen es \(|\det A|=6\). Se trata de un escalamiento anisótropo.
+
+\paragraph{Ejercicio E79 (avanzado).}
+Calculamos \(A^2=\left[\begin{matrix}1 & 0 & 0\\0 & 0 & 0\\0 & 0 & 1\end{matrix}\right]\). Como \(A^2=A\), es una proyección.
+
+\subsection*{Bloque K. Núcleo, imagen y rango de matrices rectangulares}
+\paragraph{Ejercicio E81 (básico).}
+La reducción de Gauss--Jordan produce \[A\sim \left[\begin{matrix}1 & 0 & -2\\0 & 1 & 1\end{matrix}\right].\] Por tanto hay 2 pivotes y \(\operatorname{rg}(A)=2\). Las columnas pivote de la matriz original forman una base de la imagen: \[\mathcal B_{\operatorname{Im}A}=\operatorname{span}\left\{\begin{pmatrix}1\\0\end{pmatrix},\;\begin{pmatrix}2\\1\end{pmatrix}\right\}.\] Resolviendo \(A\mathbf x=\mathbf 0\) se obtiene \[\operatorname{Ker}(A)=\operatorname{span}\left\{\begin{pmatrix}2\\-1\\1\end{pmatrix}\right\},\qquad\operatorname{nul}(A)=1.\] Comprobación: \(2+1=3\), el número de columnas.
+
+\paragraph{Ejercicio E83 (intermedio).}
+La reducción de Gauss--Jordan produce \[A\sim \left[\begin{matrix}1 & 0 & 2\\0 & 1 & -1\\0 & 0 & 0\end{matrix}\right].\] Por tanto hay 2 pivotes y \(\operatorname{rg}(A)=2\). Las columnas pivote de la matriz original forman una base de la imagen: \[\mathcal B_{\operatorname{Im}A}=\operatorname{span}\left\{\begin{pmatrix}1\\0\\1\end{pmatrix},\;\begin{pmatrix}0\\1\\1\end{pmatrix}\right\}.\] Resolviendo \(A\mathbf x=\mathbf 0\) se obtiene \[\operatorname{Ker}(A)=\operatorname{span}\left\{\begin{pmatrix}-2\\1\\1\end{pmatrix}\right\},\qquad\operatorname{nul}(A)=1.\] Comprobación: \(2+1=3\), el número de columnas.
+
+\paragraph{Ejercicio E85 (intermedio).}
+La reducción de Gauss--Jordan produce \[A\sim \left[\begin{matrix}1 & 0 & 0 & 0\\0 & 0 & 1 & 0\\0 & 0 & 0 & 1\end{matrix}\right].\] Por tanto hay 3 pivotes y \(\operatorname{rg}(A)=3\). Las columnas pivote de la matriz original forman una base de la imagen: \[\mathcal B_{\operatorname{Im}A}=\operatorname{span}\left\{\begin{pmatrix}1\\0\\0\end{pmatrix},\;\begin{pmatrix}0\\1\\0\end{pmatrix},\;\begin{pmatrix}0\\0\\1\end{pmatrix}\right\}.\] Resolviendo \(A\mathbf x=\mathbf 0\) se obtiene \[\operatorname{Ker}(A)=\operatorname{span}\left\{\begin{pmatrix}0\\1\\0\\0\end{pmatrix}\right\},\qquad\operatorname{nul}(A)=1.\] Comprobación: \(3+1=4\), el número de columnas.
+
+\paragraph{Ejercicio E87 (avanzado).}
+La reducción de Gauss--Jordan produce \[A\sim \left[\begin{matrix}1 & 0 & -1\\0 & 1 & 1\\0 & 0 & 0\\0 & 0 & 0\end{matrix}\right].\] Por tanto hay 2 pivotes y \(\operatorname{rg}(A)=2\). Las columnas pivote de la matriz original forman una base de la imagen: \[\mathcal B_{\operatorname{Im}A}=\operatorname{span}\left\{\begin{pmatrix}1\\0\\1\\0\end{pmatrix},\;\begin{pmatrix}1\\1\\2\\0\end{pmatrix}\right\}.\] Resolviendo \(A\mathbf x=\mathbf 0\) se obtiene \[\operatorname{Ker}(A)=\operatorname{span}\left\{\begin{pmatrix}1\\-1\\1\end{pmatrix}\right\},\qquad\operatorname{nul}(A)=1.\] Comprobación: \(2+1=3\), el número de columnas.
+
+\subsection*{Bloque L. Cambios de base y matrices asociadas en $\mathbb R^3$}
+\paragraph{Ejercicio E89 (básico).}
+La matriz correcta es \(P_\mathcal B^{-1}AP_\mathcal B=\left[\begin{matrix}1 & 0 & 1\\0 & 1 & 1\\0 & 0 & 0\end{matrix}\right]\). En particular \(T(b_1)=A\begin{pmatrix}1\\0\\0\end{pmatrix}=\begin{pmatrix}1\\0\\0\end{pmatrix}\), cuyas coordenadas en \(\mathcal B\) son \(\begin{pmatrix}1\\0\\0\end{pmatrix}\): primera columna de la matriz asociada.
+
+\paragraph{Ejercicio E91 (intermedio).}
+No se usa semejanza porque dominio y codominio tienen dimensiones distintas. Aplicamos directamente \[[T]_{\mathcal C\leftarrow\mathcal B}=P_\mathcal C^{-1}AP_\mathcal B=\left[\begin{matrix}1 & 1 & 3\\0 & 1 & 0\end{matrix}\right].\] La matriz resultante tiene orden \(2\times3\), como debe ser.
+
+\paragraph{Ejercicio E93 (intermedio).}
+La representación nueva es \(H=P_\mathcal B^{-1}AP_\mathcal B=\left[\begin{matrix}1 & 0 & 1\\0 & 1 & 1\\0 & 0 & 0\end{matrix}\right]\). La semejanza preserva rango: \(\operatorname{rg}H=2=\operatorname{rg}A\). No cambia el mapa geométrico, sólo sus coordenadas.
+
+\paragraph{Ejercicio E95 (avanzado).}
+\([S\circ T]=CA=\left[\begin{matrix}1 & 0 & 0\\0 & 0 & -1\\0 & 0 & 0\end{matrix}\right]\) y \([T\circ S]=AC=\left[\begin{matrix}1 & 0 & 0\\0 & 0 & 0\\0 & 1 & 0\end{matrix}\right]\). El núcleo de la primera composición se obtiene de \(CAx=0\): \(\operatorname{span}\left\{\begin{pmatrix}0\\1\\0\end{pmatrix}\right\}\). El rango es \(2\).
+
